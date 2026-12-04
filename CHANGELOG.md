@@ -1,5 +1,29 @@
 # Changelog
 
+## 2.1.0 (2026-12-04)
+
+Built from the author's tree of 2026-12-04. The lead, figures and the layers inside a section have new rules. The rule numbers are otherwise stable (O23 and S81 are retired).
+
+**The lead is the reader's map of the piece**
+- FICCVoice.md C03 and FICCOutline.md O08, O10, O20, O76, O84: the lead says why the question matters, the answer, the mechanism as one chain and what each part does for the answer. It no longer restates the parts' numbers.
+- New reference: `references/lead-patterns.md`, seven lead patterns (P1–P7) with fit, paragraph skeleton, examples and common faults. The outline picks one or two on N0's `排法` row before drafting. Thirteen examples from an unpublished lecture of the author are left out, and their function labels stay.
+
+**Layers inside a section**
+- FICCOutline.md O57: a leaf with two or more top `段k` rows fills `分担`. An opening row `段0` carries the judgment of a leaf with two or more trunk rows, and what only serves one row goes one level down as `段k.j`.
+- FICCVoice.md V29: two questions decide whether a note stays in the body, goes into parentheses or moves to a table note or appendix. I12: before writing, each sentence must name the judgment above it that it serves.
+- FICCStructure.md S18, S74: an inference of the text's own needs an anchor for each premise. A stated cause, funding source or dependency still needs a source sentence that links both ends.
+
+**Figures by default at key points**
+- FICCOutline.md O92 (the `配图表`), dispatch-notes.md 8 and relay step ③b. ficc-hand records the source figures it read.
+
+**Checks**
+- The heading list and N0's main claim get one counter-read before relations are set (O40).
+- `outline_slice.py` 1.6.2: new hard gates for the lead, the `排法` row and the paragraph layer; `chain` prints a position card, and `skeleton` prints the tree of claims. **An outline written before 2.1.0 fails `check-0to1` in most cases.** Name the nodes you are writing now with `--for-nodes` to keep the new leaf gates off the others.
+- `voice_check.py` 4.10.2 `--clarity`: `骨架` (first sentences by layer) and `导语线索`, both report only. H1 and `--names` now also read table cells and appendix text, and a new advisory checks the figures in sentences that point to an appendix.
+- `inline_guards.py` 1.3.3 and `heading_list.py` 1.1.0: unit comparison and the no-heading rule.
+
+**Release rules**: new rules C36–C42, W38–W51, L1 and L2 remove task-record names and the lecture quotes. W10 follows the new text.
+
 ## 2.0.1 (2026-11-21)
 
 Built from the same author's tree as 2.0.0. Only the release rules changed, and no script behaves differently.

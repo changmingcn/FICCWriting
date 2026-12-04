@@ -2,11 +2,11 @@
 
 “The user” means the author; “you”, the agent applying the rule. Before any body text, build the tree in the piece's one live file, `<文稿>-提纲.md` (§4.2), and pass the Outline Gate (§9).
 
-- The outline agent (ficc-outliner) alone builds the tree: question card, name table, renumber list, node ids and, per node, 〔标题〕, 主旨, 任务, 顺序, 展开, 收尾, 事实, 算式, 消歧 and 段. It decides placement, selection and order (§5, §6).
+- The outline agent (ficc-outliner) alone builds the tree: question card, name table, 配图表, renumber list, node ids and, per node, 〔标题〕, 主旨, 任务, 顺序, 展开, 收尾, 事实, 算式, 消歧, 段 and 图. It decides placement, selection and order (§5, §6).
 - The relation agent (ficc-structurer) writes the relation slots of the same file (接前, 分担, 边, 关键边表) per FICCStructure.md §6.
 - FICCVoice.md governs how a settled node's paragraphs open, carry over, unfold and close, and the wording.
 
-Examples: references/examples-and-rewrites.md, filed by this file's section numbers. Rationale: references/FICCOutline-rationale.md.
+Examples: references/examples-and-rewrites.md, filed by this file's section numbers.
 
 ## 1 The outline is a tree
 
@@ -32,9 +32,9 @@ Examples: references/examples-and-rewrites.md, filed by this file's section numb
 
 ### 2.1 The question card: define the question, then judge
 
-- **O08** **Define the question first, then form the judgment.** `研究问题：<对象>｜<期间与统计口径>｜<核心追问>`; say which phenomenon is explained, who chose what under which constraints, and how we judge from that. Check: a card that only names a topic has no main line yet.
+- **O08** **Define the question first, then form the judgment.** `研究问题：<对象>｜<期间与统计口径>｜<核心追问>`; say which phenomenon is explained, who chose what under which constraints, and how we judge from that. Check: a card that only names a topic has no main line yet. Add `为何重要：<…>@<出处>`: the larger question it belongs to and why it must be answered now, from the author's text, the brief or anchored material, never invented. A stake inferred from anchored material is marked 推定 and written as our own judgment, never as the author's earlier view or a market consensus; none is 未给 (O38), and the lead then enters the question directly. One that still holds with another topic swapped in is no stake.
 - **O09** **When the center is not settled, write the open question (O21) or a provisional center first,** with what it rests on and where the uncertainty lies.
-- **O10** **Lock up to four reader start-work questions (`开工问`) in sub-slots before building branches.** Each `Q` asks for **one** decision judgment a domain reader must make after reading the title and `N0` alone. Record `必带判据` in three sub-slots: `门槛<value+unit>｜分母<name+base@anchor>｜窗口<check period or trigger>`, plus `删去后会答错什么` (naming the concrete misreading, never a bare “yes”). Every `% / x / 倍 / 率` threshold with an empty `分母` fails the gate; state explicitly whether a new issuance also enters its own denominator. When sources leave two readings open (O21), state the unresolved step and separating observation in `若材料未决`. `任务头` holds the rest of the brief (task type, title and goal, genre, audience, length, must-keep content, what the reader should understand and believe; a story: feel; a method: be able to do), `范围排除` what is left out. Uncommissioned to recommend trades: no “采取什么行动” in the goal, no invented closing advice. An item the user did not give stays blank and marked (O38). *Self-check: Cover the body tree; can a domain reader write down the threshold, its denominator, and the check window for every `Q` from `N0` alone?*
+- **O10** **Lock up to four reader start-work questions (`开工问`) in sub-slots before building branches.** Each `Q` asks for **one** decision judgment a domain reader must make after reading the title and `N0` alone. Each `Q` names `答于：<node>`, the one node below N0 that writes body text (never N0, never a node that publishes only its heading) where its answer and `必带判据` are written in full (O51); the lead answers it in words (FICCVoice.md §1 C03). Record `必带判据` in three sub-slots: `门槛<value+unit>｜分母<name+base@anchor>｜窗口<check period or trigger>`, plus `删去后会答错什么` (naming the concrete misreading, never a bare “yes”). Every `% / x / 倍 / 率` threshold with an empty `分母` fails the gate; state explicitly whether a new issuance also enters its own denominator. When sources leave two readings open (O21), state the unresolved step and separating observation in `若材料未决`. `任务头` holds the rest of the brief (task type, title and goal, genre, audience, length, must-keep content, what the reader should understand and believe; a story: feel; a method: be able to do), `范围排除` what is left out. Uncommissioned to recommend trades: no “采取什么行动” in the goal, no invented closing advice. An item the user did not give stays blank and marked (O38). *Self-check: Cover the body tree; from N0 alone, can a domain reader say each Q's answer and which reading would change it; and does each 答于 node exist and carry its threshold, denominator and period?*
 - **O11** **Choose the overall structure and say in one or two sentences why, tied to the root claim.** Build-then-refute, chronological, by participant, Q&A and others. You may open with a popular claim and turn to the mechanism it misses; set up a target only for a claim worth rebutting.
 - **O12** **For the storytelling branch, still hang the center on the judgment above it.** Case scripts, first-hand hooks, a diary's or series' story branch: who met what, where, and how it changed. The claim line says what it shows; conflict, change or thread go in 展开. On the page: FICCVoice.md §2 C01, C16 and FICCVoice.md §1 C19.
 
@@ -58,17 +58,13 @@ Examples: references/examples-and-rewrites.md, filed by this file's section numb
 
 ### 3.2 The claim has content and covers everything
 
-- **O20** **Write every node's `主旨` in four slots (`判断｜因｜限｜性质与把握`) and separate identifiers from metrics by the swap test.** Change the number inside a token: if it names a different object (a contract series or reporting quarter), it is an identifier and may stand in `判断` or `因`. If the object stays the same and only its size changes—or if it carries any unit (`$ / % / x / bp / 倍 / 亿 / GW`), even inside a nickname—it is a metric and is barred from `判断` and `因`. `N0`'s `限` cites `Q1…Qk`; part `限` holds `<=2` removal-tested conditions, section `限` `<=1`. `性质与把握` holds only speaker class, probability word/interval, and governed clause. `判断` is one proposition with content; a tone-setting sentence (only a stance, a way to read, a topic, a count, an evaluation or the block's task) never stands alone: a carry-over completing the view follows at once (FICCVoice.md §2 C02). Check: the information test (O86). *Self-check: Run the swap test on every digit in `判断` and `因`, and state the exact misreading caused by removing any item in `限`.*
+- **O20** **Write every node's `主旨` in four slots (`判断｜因｜限｜性质与把握`) and separate identifiers from metrics by the swap test.** Change the number inside a token: if it names a different object (a contract series or reporting quarter), it is an identifier and may stand in `判断` or `因`. If the object stays the same and only its size changes—or if it carries any unit (`$ / % / x / bp / 倍 / 亿 / GW`), even inside a nickname—it is a metric and is barred from `判断` and `因`. `N0`'s `限` holds only limits whose removal, loosening or rounding would make the reader mistake the root claim's object, scope, direction or side of a decision line, then cites `Q1…Qk`; part `限` holds `<=2` removal-tested conditions, section `限` `<=1`. `性质与把握` holds only speaker class, probability word/interval, and governed clause. `判断` is one proposition with content that answers the parent's question in one short sentence, never a `；` list; dates that identify nothing, exceptions and scope notes go to `限`, basis notes to `消歧` or `事实`, and a condition past the `限` cap stays in `判断` when it carries no number, else in `限` beyond the cap; a tone-setting sentence (only a stance, a way to read, a topic, a count, an evaluation or the block's task) never stands alone: a carry-over completing the view follows at once (FICCVoice.md §2 C02). Check: the information test (O86). *Self-check: Run the swap test on every digit in `判断` and `因`, and state the exact misreading caused by removing any item in `限`.*
 - **O21** **When the evidence cannot yet separate the views, let one question govern.** In the claim or the carry-over right after it, write at which step the disagreement sticks and which observation could separate the views. Do not invent a conclusion for an open question to pass a test or for an elegant main line.
 - **O22** **Make the claim cover all child nodes, and state nothing more strongly than the body text.** Do not summarize only the first sub-point.
 
-### 3.3 Record the vertical and the horizontal on the outline
+### 3.3 Unfold only as far as needed
 
-- **O23** **What the outline records vertically and horizontally, and who records it: see O31.**
-
-### 3.4 Unfold only as far as needed
-
-- **O24** **Unfold the outline until it is enough to guide the writing, then stop.** Planning may stop at parts or sections; a section about to be written unfolds to paragraph groups and paragraphs, sentences when needed. Depth follows content: no equal depths or child counts for neatness, no splitting to fill layers; when heading levels run out, still sort out the relations inside. Check: from the outline you know what each paragraph says, which material it uses and how it joins its neighbours.
+- **O24** **Unfold the outline until it is enough to guide the writing, then stop.** Planning may stop at parts or sections; a section about to be written unfolds to paragraph groups and paragraphs. Depth follows content: no equal depths or child counts for neatness, no splitting to fill layers; when heading levels run out, still sort out the relations inside. Check: from the outline you know what each paragraph says, which link of the parent's claim it carries, which material it uses and how it joins its neighbours.
 
 ## 4 Build the outline top-down
 
@@ -80,17 +76,17 @@ Examples: references/examples-and-rewrites.md, filed by this file's section numb
 - **O27** **Check that the trunk sub-points together make up the root claim.** Not too much: nothing they cannot support. Not too little: no orphan (O43). No mismatch of strength (O42). Grouping: O45. The result feeds N0's `分担` row (FICCStructure.md S32).
 - **O28** **When a layer has too many nodes, add another layer.** Keep a level within ten nodes as far as possible; above twelve (lists of names excepted), split and regroup (FICCStructure.md S25).
 - **O29** **Tell satellites from the trunk by whether the parent claim can stand alone:** cover the node; if the parent's claim still stands, it is a satellite (cover test, FICCStructure.md S08).
-- **O30** **At each layer, first settle this place's trunk and attachment, then the relations within the level.** Chaining parts in a carry-over paragraph: FICCVoice.md §1 C04.
+- **O30** **At each layer, first settle this place's trunk and attachment, then the relations within the level.**
 
 ### 4.2 The living outline file `<文稿>-提纲.md` and its template
 
-- **O31** **Keep the piece's whole plan in one live file, `<文稿>-提纲.md`, and give every node its slot lines.** What the outline records vertically and horizontally, and who records it: O18, O19, O31, O63.
-  - In order: the H1 with its revisions (`树r<k>` tree, `材料r<m>` material, `截至` date), `## 1. 问题与开工必判卡` (O08, O10), `## 2. 名字表` (O33), `## 3. 关键边表` (FICCStructure.md S74), `## 4. 改号表` (an id is never reused; a re-hung node gets a new one), `## 5. 提纲树`. No separate relation sheet and, in new writing, no separate placement record (O50): every seat works in this file, in its own slots.
-  - Per node, after 〔标题〕 (O81) and `- **主旨**：` (O20): `任务` (the link of the parent's claim it carries, in the parent's word), `顺序` (O19; final order is the outline agent's), relation slots `接前`, `分担`, `边` (FICCStructure.md §6), `展开` (children, cap, counting method, what this unit writes; O44), `收尾`, fact rows `事实`, `算式`, `消歧`, `段` (§5.5).
+- **O31** **Keep the piece's whole plan in one live file, `<文稿>-提纲.md`, and give every node its slot lines.**
+  - In order: the H1 with its revisions (`树r<k>` tree, `材料r<m>` material, `截至` date), `## 1. 问题与开工必判卡` (O08, O10), `## 2. 名字表` (O33), `## 3. 关键边表` (FICCStructure.md S74), `## 配图表` (O92), `## 4. 改号表` (an id is never reused; a re-hung node gets a new one), `## 5. 提纲树`. No separate relation sheet and, in new writing, no separate placement record (O50): every seat works in this file, in its own slots.
+  - Per node, after 〔标题〕 (O81) and `- **主旨**：` (O20): `任务` (the link of the parent's claim it carries, in the parent's word), `顺序` (O19; final order is the outline agent's), relation slots `接前`, `分担` (parents, and leaves per O57), `边` (FICCStructure.md §6), `展开` (children, cap, counting method, what this unit writes; O44), `收尾`, fact rows `事实`, `算式`, `消歧`, `段` (§5.5), `图` (O92).
   - `收尾：<节点编号>｜<收拢什么，交出什么>` is required on every node with three or more children, N0 included, naming the descendant whose unit writes the close; a last paragraph doubling as the close counts. A waiver `收尾：不设（<裁定>）` needs a ruling and never applies to N0 (FICCVoice.md §1 C17). Check: `scripts/outline_slice.py nodes <提纲> --check --closes`.
   - Near the leaves lines may merge; at paragraph-group level 任务 and 顺序 become one sentence on its hanging (挂法). Do not write the argument on the outline.
 
-The template is a generic sample, to be replaced by the piece's own content. `outline_slice.py fields` reads exactly this grammar and the sample passes `check-0to1`; slots the gates accept stay `<…>`, the rest carry sample values.
+The template is a sample. `outline_slice.py fields` reads exactly this grammar and the sample passes `check-0to1`; slots the gates accept stay `<…>`, the rest carry sample values.
 
 ```markdown
 # <文稿名>-提纲｜树r<k>｜材料r<m>｜截至<YYYY-MM-DD>
@@ -98,9 +94,10 @@ The template is a generic sample, to be replaced by the piece's own content. `ou
 ## 1. 问题与开工必判卡
 - 研究问题：<研究对象>｜<期间与统计口径>｜<核心追问>
 - 任务头：<新写／核对／补材料／重组>｜<题目与目标>｜<体裁·读者·约略篇幅>｜必留：<内容与约束>｜读后：<理解与相信什么；故事写感受，方法写能做什么>
+- 为何重要：<连着哪件更大的事、此刻为何要答>@<作者原文、任务书或材料锚点；据材料推定标“推定”；未给填“未给”>
 - 目标读者：<具备FICC基础的专业读者>｜读完导语即可启动的决策动作：<……>
-- 开工问（至多4问，每问只作1个判断，生人仅读标题＋N0导语即可答齐，比率型门槛必填分母）：
-  - Q1｜甲公司一年内到期债务能否靠不受限现金兑付｜必带判据：门槛不受限现金覆盖1.0倍｜分母一年内到期债务30.0亿元@A档:L30，新增发行不入分母｜窗口本期年报至下期中报｜删去后会答错什么：会把账面总现金当成可动用现金｜若材料未决：卡在受限现金口径，看下期附注受限资产表
+- 开工问（规则见O10）：
+  - Q1｜甲公司一年内到期债务能否靠不受限现金兑付｜必带判据：门槛不受限现金覆盖1.0倍｜分母一年内到期债务30.0亿元@A档:L30，新增发行不入分母｜窗口本期年报至下期中报｜删去后会答错什么：会把账面总现金当成可动用现金｜若材料未决：卡在受限现金口径，看下期附注受限资产表｜答于：N1.1
 - 范围排除（不做什么）：<……>
 
 ## 2. 名字表
@@ -108,23 +105,36 @@ The template is a generic sample, to be replaced by the piece's own content. `ou
 |---|---|---|---|
 | <规范简称> | <法定主体层级、合并范围或指标定义@锚点> | <唯一允许写法，禁含金额单位> | <易混俗称或跨口径混称> |
 
-## 3. 关键边表（跨枝、不相邻或有争议接缝，按排序端点对立键，一条命题只裁一次）
+## 3. 关键边表
 | 边ID | 端点对（排序键） | 关系类（S18）与作用方向 | 连接句凭据@原件锚点 | 状态（已定／待据／不成立） | 两端禁写边界 | 判于版本 |
 |---|---|---|---|---|---|---|
 | X01 | N1.1—N2 | 铺垫与回应（N1.1→N2伏笔） | E031@A档:L120（同一条款连起两端） | 已定 | N1.1只摆到期分布，兑付推论留N2写透 | r1 |
 | X02 | N1.2—N2 | 拟议依赖（N1.2再融资→N2兑付） | A档@L120与B档@L450各述一端，无资金用途连接句 | 待据（转核源） | 两端各自陈述披露事实，禁写成偿债来源 | r1 |
 
-## 4. 改号表（节点号永不复用，改挂时发新号并由脚本同步全树引用）
+## 配图表
+候选清单：<资料索引第4节，或图候选文件>
+
+| 图号 | 关键点（类：内容） | 取自，或理由 | 节点 |
+|---|---|---|---|
+| 图1 | 全景数据：<甲公司债务到期分布> | 原图：<F01>，或 自画：<数据文件> | N1.1 |
+| 不设图 | 重要变化：<……> | <四种理由之一> | N2 |
+| 未用 | F02 | <理由> | — |
+
+## 4. 改号表
 - <无，或 旧号→新号｜树r<k>>
 
 ## 5. 提纲树
 
 ### N0 导语
 - 〔标题〕无（导语不设标题）
-- **主旨**：<全篇总判断>｜因：<核心传导机制或主依据>｜限：见问题卡Q1…Qk｜性质与把握：<披露／我们自算／我们推断·概率词与区间及各自管辖分句>
+- **主旨**：<全篇总判断>｜因：<核心传导机制，写成一条链；无机制写主依据>｜限：<拿走即答错主问题的限定>；见问题卡Q1…Qk｜性质与把握：<披露／我们自算／我们推断·概率词与区间及各自管辖分句>
 - 分担：“一年内到期压力”→N1·主干｜“缺口靠再融资补”→N2·链环｜遮住任一部少哪一步：<……>｜无人担：无｜重复担：无｜子项合计仍证不出：无〔判于r<k>〕
-- 展开：上限<N>字｜本单元写：全篇导语（最迟第3段首句亮出主判断，结束前答齐Q1…Qk，除至多1处单数钩子外禁带白名单外度量值）
+- 展开：上限<N>字（先于段行定，约正文一成，至多2000）｜本单元写：全篇导语（按N0的槽与段行写，最迟第3段首句亮出主判断，各Q用文字作答，数取量级并回指，各部读数与判据留写全处或答于节点）
 - 收尾：N2｜收拢全篇各环结论并交付可核检验窗口与改判条件〔填末部末节号〕
+- 排法：P7（理由：<对上“适用”的哪一条，如跟踪更新、读者已知框架>；无可证的流行说法，P7段3并进段2、段4作段3）
+- 段1：<本期主判断与主因；比上期变了什么>｜接前：承题｜事实：回指 <锚点（写全处N…）＝在导语的用途>
+- 段2：<为何重要一句；因写成一条链，列成立条件，点出最可能不满足的一条与观察项>｜接前：段1·解说｜事实：回指 <锚点（写全处N…）>
+- 段3：<各部按链的顺序各担哪一环、结论对主判断意味着什么（章号）>，如N1担“一年内到期压力”、N2担“缺口靠再融资补”；<改判读数与时间>｜接前：段2·递进
 
 ### N1 <第一部分工作标题>
 - 〔标题〕<发表用一级标题，直给本部核心判断>
@@ -143,13 +153,17 @@ The template is a generic sample, to be replaced by the piece's own content. `ou
 - 任务：担N1主旨中“到期集中”这一环
 - 顺序：<……>
 - 接前：<承N1题，或 N前兄弟号·S18关系类·凭据@原件锚点>
+- 分担：“到期分布”→段1·主干｜“受限现金”→段2·主干｜遮住测试：<……>｜无人担：无｜重复担：无｜子项合计仍证不出：无〔判于r<k>〕
 - 边：X01
 - 展开：上限<N>字｜本单元写：节首＋正文〔若父节点收尾指派本节，切包器自动加“＋代收N1收尾”〕
 - 事实：写全 E012@A档:L30、E013@A档:L22｜回指 <锚点（写全处N号）>｜留表 <锚点（入表m，正文禁复述分档明细）>
 - 算式：资金缺口＝一年内到期债务30.0亿元@A档:L30－不受限现金24.0亿元@A档:L22＝6.0亿元｜方向：缺口｜合并口径、本期末、亿元｜假设：受限现金按附注全额扣除｜复算闭合值：6.0亿元｜签认：核对席·2026-01-31
 - 消歧：<无（六类已查），或 类名（同名／算式／两步／方向／条件／缺口或否定反查）｜锚点｜“原件字面子串”或 反查：“检索词”@全文0次（已核条款范围）→固定写法｜禁写：……>
-- 段1：<本段唯一主判断>｜接前：承节题｜事实：<写全陈述锚点<=5条>
+- 段0：<本节判断，两段怎样分工>｜接前：承节题｜事实：无
+- 段1：<本段唯一主判断>｜接前：承段0｜事实：<写全陈述锚点<=5条>
 - 段2：<本段唯一主判断>｜接前：<本节点内S18关系类，因果或推断必填“凭：@原件锚点”>｜事实：<写全陈述锚点<=5条>
+- 段2.1：<只服务段2的解释、例证或限定>｜接前：段2·解说｜事实：<……>
+- 图：图1｜段2后｜看：<读者该看出什么>｜据：<来源（含图号）、图片路径或数据文件、截至日、不能怎样读>
 
 #### N1.2 <叶节点工作标题>
 - **主旨**：<本节核心判断>｜因：<……>｜限：无｜性质与把握：<……>
@@ -171,7 +185,7 @@ The template is a generic sample, to be replaced by the piece's own content. `ou
 - **O34** **Word every claim line and 〔标题〕 line per the name table, always in plain language.** Each number with its indicator name, each comparison with its object and base period; no coined labels for indicators, series or groups. The piece's one follow-the-money metaphor enters these lines only where this node introduces it and the body explains it on the spot, or after earlier text has used and explained it. Labels in lead and body: FICCVoice.md V32, V35.
 - **O35** **When the article cites external material, set up one source-list node at the end.** One writer writes it; it does not count toward length. Each entry: institution, the date printed in the report's body, report title. Checking the body against it after assembly: SKILL.md.
 - **O37** **When the user gives only body text or material and no outline, build a temporary outline first** from the body or the goal, marking the nodes you inferred. Only the few gaps that would change the center, structure or attachment go to T0 as open questions; for the rest, state your assumption and carry on.
-- **O38** **Write the outline with indentation, numbering and fixed marks.** Node headings carry dotted positional ids (`N0` the root, `N1.2` under `N1`). Mark missing content “待补充”, facts to confirm “待核实”. Labels are exactly as the scripts read them: `- **主旨**：`, `顺序：`, `接前：` and the other slots of O31; the name table is the first table with 名字 and 不许用 columns (`## 2. 名字表`). Compatibility: an older `关系：` line (`关系：和<节点编号>，通过<什么内容>，是<关系库哪一类>`) still reads, one from before 2026-10-17 as order and relation together; split it into `顺序：` and `接前：` when you maintain the node. Invent no story details, motives, quotations, data or sources; carry no model text's numbers, facts, legal readings or experiences into a new topic. The outline and its marks stay out of the body text.
+- **O38** **Write the outline with indentation, numbering and fixed marks.** Node headings carry dotted positional ids (`N0` the root, `N1.2` under `N1`). Mark missing content “待补充”, facts to confirm “待核实”. Labels are exactly as the scripts read them: `- **主旨**：`, `顺序：`, `接前：` and the other slots of O31; the name table is the first table with 名字 and 不许用 columns (`## 2. 名字表`). An older `关系：` line is split into `顺序：` and `接前：` when you maintain the node. Invent no story details, motives, quotations, data or sources; carry no model text's numbers, facts, legal readings or experiences into a new topic. The outline and its marks stay out of the body text.
 - **O39** **When building or checking an outline, hand back in a fixed order:** center and organizing approach; the tree (提纲 path and revision); notes on important relations; structural problems, each as location, what the reader would mistake for what, and an action class (改挂／拆／并／删／补环／收窄／改序／补行) or an open-question number, never a model-written replacement sentence (references/clarity-acceptance.md A01); material to supply. A simple task returns only what it needs. Invent no relations or problems to fill the format; raise only those that affect the writing.
 - **O91** **Claim lines speak the article's language.** 主旨, 任务, 展开 lines and name-table rows are written as the article will say it. Research vocabulary from rulings, ledgers or dissent maps (读法, 判别读数, 对手假设, 反例, 口径 used as a thing) is translated into who thinks what and which number is watched before it enters a line; the name table admits no name for an interpretive move of ours. A ruling that arrives in research vocabulary is carried out in article language and the translation is noted in the hand-back (O39). Check: grep the outline's claim lines for `读法|判别读数|对手假设|反例`; zero hits.
 
@@ -210,12 +224,24 @@ The template is a generic sample, to be replaced by the piece's own content. `ou
 ### 5.5 Facts on the tree: 事实 three states, 算式, 消歧, 段
 
 - **O51** **Let each fact and each sub-point live in the one node it directly supports, cited and never copied.**
-  - 只引不抄: a `事实` entry cites the fact by its 资料索引.md number or a source anchor (`E012@A档:L85`); a disputed or pending fact adds its question number (I-nn, defined in ~/.claude/skills/research-agent/references/analysis.md). The outline never copies a fact; the dispatch packet attaches the readable excerpt.
+  - 只引不抄: a `事实` entry cites the fact by its 资料索引.md number or a source anchor (`E012@A档:L85`); a quote's note gives the date and line printed in its own source (`（引语·08-26@B档:L3）`), or `（引语·日期原文没给）` and no date is written; a disputed or pending fact adds its question number (I-nn, defined in ~/.claude/skills/research-agent/references/analysis.md). The outline never copies a fact; the dispatch packet attaches the readable excerpt.
   - Three states, one owner: each fact (a number with indicator name and base period, a definition, a judgment) has exactly one `写全` node in the whole tree. Every other node, lead, summaries, closes and changes table included, writes `回指 <锚点>（写全处N…）` (the conclusion, at most one number, and its new use there) or `留表 <锚点>（入表m）` (in the table, never retold in prose). A used fact with no owner, or two, fails Z-FACT.
   - 算式: every number not read straight off a source (share, gap, multiple, sum, difference) needs a signed row before a leaf may use it: `结果名＝<操作数与值@原件直出锚点>…｜方向：缺口／盈余／净流向｜<层级、期间、单位、口径对齐>｜假设：…｜复算闭合值：…｜签认：<席或脚本·日期>`, with `分母：` for a ratio. Operands cite primary-source anchors, never a summary or a card. Two bases stand side by side, each named, never averaged or spliced into one series; a cross-layer ratio names the institutional layer of numerator and of denominator. An unsigned row attests nothing (Z-SIGN); a missing row is reported, never computed in the head.
   - 消歧: six classes are checked: 同名, 算式, 两步, 方向, 条件, 缺口或否定反查. Write `消歧：无（六类已查）` or one row per hazard, `类名｜锚点｜“原件字面子串”→固定写法：…｜禁写：…`, the quote a verbatim substring of the anchored source (Z-QUOTE); a gap or negation records `反查：“检索词”@全文0次（已核条款范围）`. Holders and negations lock here: `or`, `at the option of`, `not company guidance`, `no more than` take their fixed wording from the literal substring. A negated or disjunctive qualifier (`not A or B`, `neither A nor B`, `A or B`) keeps every limb in the fixed wording; two limbs never shrink to one. Numerator and denominator from different tiers or scopes (group and subsidiary, a total and one part of it) get a signed 算式 row naming both mismatches or a `算式`/`同名` row saying why the direct division is invalid; never drop them unfenced. Keep the source's granularity: a monthly report never becomes a quarterly one.
 - **O57** **Make facts, interpretation, and conclusions connect.** Write what the material says, how far we infer, and on what grounds; where each function's material goes, with its bases, qualifiers and evidence: FICCStructure.md S14. A heavy node (more than five 写全 statements, a multi-dimensional comparison grid, or any 算式 or inference) lists its paragraphs before packing: `段k：<本段唯一主判断>｜接前：<S18关系类；因果或推断带“凭：@原件锚点”>｜事实：<写全陈述锚点>`, at most five statements per 段. A switch of population, denominator or holder within a 段 means a new 段 or a table. A light node writes `段：不拆（写全陈述<=5条、无多维比较网格、无算式或推断）`; on a heavy node that fails Z-PARA.
+  - A leaf (no child node, not N0) with two or more top `段k` rows fills `分担`, mapping its 主旨 to each row as ·主干 or ·链环, never ·卫星. What only serves one row goes one level down as `段k.j`, an unindented bullet and one paragraph; the first names its row in 接前 (`段k·解说` or `承段k`). One level is the limit: a group with three parallel sub-rows or needing its own 分担, or a section over 2000 characters, becomes a child node with `〔标题〕不设小标题`.
+  - Two or more ·主干 rows need an opening row `段0` (§4.2): the judgment and how the rows divide it, one to three sentences, no item's numbers, no share in 分担. A single top row or a pure ·链环 chain needs none; a narrative, case or step sequence marks its rows ·链环, step by step.
 - **O58** **Delete material within your permissions, and record each deleted fact item by item.** Large sets of reference figures may stay in existing tables, notes or source positions. When the user requires complete information, keep it by regrouping and layering; never delete unique information for structural neatness. New writing with authority to select deletes material that neither advances the trunk nor carries a necessary explanation; no automatic appendices. A fact the tree keeps (写全, 回指 or 留表) is later compressed only in wording and detail (FICCVoice.md §2 C12). When a fact really must go, re-examine its placement within the task's selection scope, record the deletion on its node (`标注：删 <锚点>｜<理由>`; outside new writing, in the placement record) and apply it. Relation changes go through T0 to the relation agent, who updates the relation slots (FICCStructure.md §6).
+
+### 5.6 Figures on the tree: 配图表
+
+- **O92** **Give every key point a figure by default, recorded in 配图表: 宏观脉络, 资金流动脉络, 市场作用机制, 全景数据, 重要变化 and the like (等等).** Figures by default, originals first: user, FC81; the other details are T0's.
+  - `原图` comes first; `自画` where no original fits, for a mechanism, or where newer data exist, also beside the original. No quota or cap: drop only a repeat of another's message.
+  - `不设图` needs one of four reasons: no fitting original and no data to draw from (say where you looked); only one or two numbers; another figure, named, already shows it; any figure would claim more than the evidence. “文字已说清” is not one.
+  - Each candidate (SKILL.md 4, item 18) has a figure's row, or a 未用 row with the reason.
+  - A figure replaces no fact, and a number taken from it needs its entry (O51).
+  - Its node carries the `图` line (under `段：不拆`, 节末 replaces 段k后); its `据` (§4.2) is the writer's material on it. Number in reading order before ③ packs; a later change: one replacement spec over outline, text and figure plan (references/dispatch-notes.md 8).
+  - A style-only edit or register conversion adds no figures and keeps existing ones in place (O69).
 
 ## 6 Maintaining the outline
 
@@ -229,7 +255,7 @@ The template is a generic sample, to be replaced by the piece's own content. `ou
 ### 6.2 When new material changes the judgment, change the tree
 
 - **O62** **When new material changes the judgment, change the tree first, then the text.** A missed question gets a node with its four things; a changed judgment of a branch or the piece changes that branch or the root first, then dependents and later text. Never force new material into the old tree with one “但也要注意”; a better organization it offers is adopted. Bump `树r` (`材料r` for new material), hand back the revised partial outline, within the rewrite permissions (O69). In a source-revision pass (`材料r<m>`) a node outside the traced impact list (O50) stays byte-identical, with no wording, punctuation or status edit: the diff touches only traced nodes, the 问题卡, the 关键边表, the 改号表 and the head's revision counters.
-- **O63** **The outline agent applies its own placement changes in the living 提纲; the relation agent writes back only the relation slots.** Hand back the revised outline and renumbering (`改号表`); do not re-judge relations the slots settle. A substantial change to a settled claim, content or order is listed for T0, who sends it to the relation agent for the affected relations only.
+- **O63** **The outline agent applies its own placement changes in the living 提纲; the relation agent writes back only the relation slots.** Hand back the revised outline and renumbering (`改号表`); do not re-judge relations the slots settle. A substantial change to a settled claim, content or order is listed for T0, who sends it to the relation agent for the affected relations only. Before applying a ruling that moves an amount's holder or subject, grep the old name through the whole outline (name table, 关键边表 grounds); fix your hits, list relation-slot hits for T0.
 
 ### 6.3 Cross-branch edges go to the 关键边表
 
@@ -250,7 +276,7 @@ The template is a generic sample, to be replaced by the piece's own content. `ou
 
 ## 8 Onto the page: the lead and headings
 
-- **O76** **The outline's root becomes the lead. Its second layer becomes headings and section opening sentences.** The lead's three arrangements: FICCVoice.md §1 C03; in all three the heading states a judgment. Headings: O79; length cap: O82.
+- **O76** **The outline's root becomes the lead. Its second layer becomes headings and section opening sentences.** Over three or more parts N0 always has 段 rows, planned from its own slots and the card, not the parts' facts: each row one judgment and its relation; together they carry why the question matters, the answer, the mechanism as one chain (`因`), the link each part carries (`分担`; in the chain's order) and what is unseen (`限`). Before its 段 rows N0 records 排法：P<n>（理由：…）: the lead pattern, one or a main and a secondary, chosen from references/lead-patterns.md by its 适用 line; the rows follow that pattern's 骨架, merged or reordered only with a stated reason. No row summarizes a part; rows never run one per part, account or `Q`. N0 cites facts only as 回指 with their use here (O51). Where the parts do not add up, its `判断` says what keeps them apart or which question governs (O21). Set the cap before the rows (the template's default share of the body, at most 2000 characters: O44); never raise it to seat a part's reading or a `Q`'s criteria. Arrangements: FICCVoice.md §1 C03; in all three the heading states a judgment. Short pieces keep the answer and its main reason (O66); a list month: O78. Headings: O79; length cap: O82.
 
 ### 8.1 The lead
 
@@ -260,35 +286,39 @@ The template is a generic sample, to be replaced by the piece's own content. `ou
 
 - **O79** **Prefer writing a heading as this block's claim, but do not let it replace the claim paragraph.** Headings follow the content relations; openings: FICCVoice.md §1 C01. Check: the judgment headings alone show this part's progression.
 - **O80** **Let each heading answer one question only, concretely and recognizably.** No two half-sentences in one heading; a noun phrase, statement or question may serve. Not vague, no meaning sacrificed for antithesis; siblings cover comparable parts of one higher question, and the content delivers on the heading.
-- **O81** **The outline agent writes heading text into the node's 〔标题〕 line on the outline.** The writer copies it; the relation agent only reports problems. Check: after any 〔标题〕 change and before hand-over, copy all 〔标题〕 lines by level into a headings-only markdown file (levels marked with #) and run scripts/voice_check.py on it with `--names <提纲文件>`; an antithetical heading is a hard error. This run is without `--clarity`; at the finished-draft stage `--clarity` only lists headings for review (references/clarity-acceptance.md §3). The two stages differ on purpose.
+- **O81** **The outline agent writes heading text into the node's 〔标题〕 line on the outline.** The writer copies it; the relation agent only reports problems. Check: after any 〔标题〕 change and before hand-over, copy all 〔标题〕 lines by level into a headings-only markdown file (levels marked with #) and run scripts/voice_check.py on it with `--names <提纲文件>`; an antithetical heading is a hard error. Run it without `--clarity`, which only lists headings for review (references/clarity-acceptance.md §3).
 
 ### 8.3 Sections and ordinals
 
 - **O82** **Start a new section once a knowledge point is finished.** Such a section is one sub-point; its claim states the point's conclusion (what it is, what it shows). A lowest-level prose section stays within 2000 characters in principle; near the cap, divide at a question or argument boundary by sub-point, never mechanically or by topic. A chapter holding several subsections is not bound by this cap.
-- **O83** **Number headings by depth with numerals: “1”, “1.1”, “1.1.1”, “1.1.1.1”, “1.1.1.1.1”; no dot after a single-level number; one half-width space between the ordinal and the text. Keep it consistent within a level. Do not skip levels or numbers.** Five heading levels at most (Markdown `##` to `######`; `#` is the title); deeper logical layers get no heading and are sorted out inside the section (O24). The 〔标题〕 line carries the ordinal (O81). `## 结语` takes no ordinal. Appendices form their own series after it: `## 附录1 …`, `## 附录2 …`, inside `### 附录1.1 …`. User ruling 2026-11-07, replacing “一、（一）1.（1）”. Paragraph organization: FICCVoice.md §2 C10. Keep long numbering from becoming a reading burden. Check: O87. Format details: references/format-and-maintenance.md.
+- **O83** **Number headings by depth with numerals: “1”, “1.1”, “1.1.1”, “1.1.1.1”, “1.1.1.1.1”; no dot after a single-level number; one half-width space between the ordinal and the text. Keep it consistent within a level. Do not skip levels or numbers.** Five heading levels at most (Markdown `##` to `######`; `#` is the title); deeper logical layers get no heading and are sorted out inside the section (O24). The 〔标题〕 line carries the ordinal (O81). `## 结语` takes no ordinal. Appendices form their own series after it: `## 附录1 …`, `## 附录2 …`, inside `### 附录1.1 …`. Keep long numbering from becoming a reading burden. Check: O87. Format details: references/format-and-maintenance.md.
 
 ## 9 Outline Gate: write only after the tree passes
 
-- **O40** **Save the outline, check it, and post it before writing the body text.** T0 sets the save path (SKILL.md) and writes it in the packet. After saving, gate it per this section. Post it in the conversation, then write; by default, do not wait for approval. When the user says they want to see the outline first, wait for the user's reply before writing; T0 handles this step.
-- **O84** **Before writing the body text, check only the outline, in this order, and pass the gate.** Criterion: cover the children and read only `N0` and the question card; can a stranger say, for every `Q`, the threshold, its denominator and the period to watch, and what the reader would mistake for what if any item of `限` were removed? Then: one question (O85); information test and claim extraction (O86, O87); eight faults (O88); each fact's attachment carries out the placement (§5.3, §5.5). Check that each layer's opening reads as a conclusion with content, not whether all nodes are present. Script gate: `scripts/outline_slice.py check-0to1 <提纲> --sources <档名>=<路径> …` exits 2 on any hard finding:
+- **O40** **Save the outline, check it, and post it before writing the body text.** T0 sets the save path (SKILL.md) and writes it in the packet. After saving, gate it per this section; T0 then has the 〔标题〕 list and N0's 主旨 counter-read before relations are set (SKILL.md §2, row ①). T0 posts it and handles approval (SKILL.md §4, item 1).
+- **O84** **Before writing the body text, check only the outline, in this order, and pass the gate.** Criterion, two reads. Cover the children and read only `N0`: can a stranger say why the question matters, each `Q`'s answer, the mechanism as one chain, the link each part carries, and what the reader would mistake for what if any item of `限` were removed? Then the card, by O10's self-check. Then: one question (O85); information test and claim extraction (O86, O87); eight faults (O88); each fact's attachment carries out the placement (§5.3, §5.5); 配图表 and the 图 lines meet O92, each 不设图 by one of its reasons; author's 估计/推断/自算 need signed 算式 rows in any appendix cited; sourced ones keep anchors. Check that each layer's opening reads as a conclusion with content, not whether all nodes are present. Script gate: `scripts/outline_slice.py check-0to1 <提纲> --sources <档名>=<路径> …` exits 2 on any hard finding:
   - Z-SWAP: a metric in a 主旨 `判断` or `因` slot, N0 included (a bare number: warning Z-SWAP?).
+  - Z-GIST: a `判断` holding a `；`.
   - Z-DENOM: a ratio `门槛` whose `分母` is empty or `<…>`.
-  - Z-Q: no Q row, more than four, or a `门槛`, `窗口` or `删去后会答错什么` that is empty, `<…>` or a bare 会／是／无.
+  - Z-Q: no Q row, more than four, or a `门槛`, `窗口` or `删去后会答错什么` that is empty, `<…>` or a bare 会／是／无, or a `答于` missing, naming no node, or naming N0 or a heading-only node (O10); Z-Q? (warning): a `答于` naming two or more nodes.
   - Z-FACT: one anchor `写全` in two nodes, or a `回指` whose anchor is written in full nowhere or under another 写全处.
   - Z-QUOTE: a 消歧 quote not a verbatim substring of its anchored source; without `--sources`, Z-QUOTE-SKIP leaves the quotes unchecked.
-  - Z-PARA: a heavy node (more than five 写全 facts, or any 算式) without `段k` rows (`段：不拆` does not excuse it), or a 段 row citing more than five facts.
+  - Z-PARA: a heavy node (O57, by 写全 count or 算式) without `段k` rows (`段：不拆` does not excuse it), or a 段 row citing more than five facts; an unread 段 line (indented, misnumbered, or a note before the colon, `段3（…）：`); `段：不拆` beside numbered rows; a reused number; 段0 not first; a 段k.j with no 段k row, under 段0, more than one level down, outside its 段k's group, or first in it without a 接前 opening on `段k` or `承段k`; a top row outside N0 whose 接前 reads 解说; two or more ·主干 without 段0, or a 段0 citing a 写全 fact; or N0 over three or more trunk parts (appendices and source lists not counted) with no `段k` row (`段：不拆` included), no 排法 row, or a 排法 number not in references/lead-patterns.md.
   - Z-SIGN (warning): an unsigned 算式 row, whose numbers no leaf may use.
-  - Z-SHARE and Z-EDGE belong to the Structure Gate (FICCStructure.md S32, S74; FICCStructure.md §7). No leaf is packed while any hard finding stands. Drafting halves (a new metric number in a draft, a paragraph of 30 or more number strings): references/clarity-acceptance.md §3. Openings on the finished draft: FICCVoice.md §4 C23.
+  - Z-SHARE?, Z-DEPTH? (warnings): three or more top rows, the later ones all joined by 承接, 并列·附加 or 承段0; more than five top rows with no 段k.j.
+  - `--for-nodes <ids>`, for an outline begun before 2026-12-04: leaf Z-SHARE, Z-GIST and Z-PARA's row checks stay hard on the nodes named and only warn elsewhere (Z-PARA? etc.).
+  - Z-LEAD? (warning): two or more N0 段 rows whose cited facts each sit in one part; a part no N0 row names or cites; N0's 展开 or 段 rows still carrying the retired lead wording (every Q answered in the lead, a metric cap, one sentence or digest per part or account); N0's 排法 with no reason, more than two patterns, or two entrance patterns.
+  - Z-SHARE and Z-EDGE belong to the Structure Gate (FICCStructure.md S32, S74; FICCStructure.md §7). No leaf is packed while any hard finding stands.
 
 ### 9.1 Center and openings
 
 - **O85** **First see whether the whole piece and each part really advance one question or one clear set of questions.** Check: when a part no longer answers the root question, fix the outline first. Do not check further.
-- **O86** **Information test: read only the opening of each layer, and restate the block's conclusion and main reasons.** On the outline: cover the lower layers, read only the claim lines. Pass: you restate conclusion and main reasons (a non-argument node: its conclusion alone, the exception in FICCVoice.md §2 C01). Only tone-setting (O20) fails: rewrite. Check claim and 〔标题〕 lines per O34. An opening stronger than the body, or covering only the first child, is the commonest fault: check it first (O22). Check signal-to-noise as well: a claim line that will open the lead, a part or section, or a paragraph states the unit's own claim first (in an argument, with its main reason), with no sample list, gloss, source date or roadmap (FICCVoice.md §1/§2 C01); N0's 展开 holds the lead to its main judgment by the first sentence of its third paragraph and to answering every `Q` before it ends.
+- **O86** **Information test: read only the opening of each layer, and restate the block's conclusion and main reasons.** On the outline: cover the lower layers, read only the claim lines. Pass: you restate conclusion and main reasons (a non-argument node: its conclusion alone, the exception in FICCVoice.md §2 C01). Only tone-setting (O20) fails: rewrite. Check claim and 〔标题〕 lines per O34. An opening stronger than the body, or covering only the first child, is the commonest fault: check it first (O22). Check signal-to-noise as well: a claim line that will open the lead, a part or section, or a paragraph states the unit's own claim first (in an argument, with its main reason), with no sample list, gloss, source date or roadmap (FICCVoice.md §1/§2 C01).
 - **O87** **Extract the claims and delete the satellites. What you read should be the whole text abridged at this layer's grain.** Read in order only each node's opening, down to a chosen layer (with the carry-over after a tone-setting first sentence). Check: headings plus lead give a one-paragraph abstract; plus section openings, a one-page summary; down to each paragraph's claim, an abridged argument. Tone-setting strings (O20), or “this section has a company, a figure, a report” without what they show together, mean rewrite. Putting the children back supplies explanation, evidence and boundaries; never delete important counter-evidence and qualifiers because the text reads more smoothly without them.
 
 ### 9.2 Eight faults
 
-- **O88** **Check the outline one by one for the eight most common faults.** For each, give the exact location, what the reader would mistake for what, and an action class (O39), never a model-written rewrite (references/clarity-acceptance.md A01). Center drift: a part no longer answers the root question. Mixed levels: overall judgments, local causes and examples at one level. Duplicated function: two nodes do one job for the level above. Logical leap: a missing step leapt with “所以” (O15). Insufficient support: judgment or inference outruns the material below. Missing links: an explanation, argument, mechanism, counter-view or qualifier absent. Awkward order: no reason for this block first, or transitions and cross-branch edges missing. Length imbalance: shares out of line with importance and difficulty. Check: can each sibling pair's placement and order reasons be restated from the neighbours' content?
+- **O88** **Check the outline one by one for the eight most common faults.** Report each per O39. Center drift: a part no longer answers the root question. Mixed levels: overall judgments, local causes and examples at one level. Duplicated function: two nodes do one job for the level above. Logical leap: a missing step leapt with “所以” (O15). Insufficient support: judgment or inference outruns the material below. Missing links: an explanation, argument, mechanism, counter-view or qualifier absent. Awkward order: no reason for this block first, or transitions and cross-branch edges missing. Length imbalance: shares out of line with importance and difficulty. Check: can each sibling pair's placement and order reasons be restated from the neighbours' content?
 
 ### 9.3 Write only after the outline passes
 
@@ -309,6 +339,6 @@ Rewriting an existing draft is not the main line; it enters here under these rul
 
 ## 11 Appendix: sources and on-demand references
 
-- Rule history, the origin of user rulings and the date marks removed from the body: the Appendix of references/FICCOutline-rationale.md. Grounds of user rulings: references/dev-notes.md.
+- Rule history and the origin of user rulings: the Appendix of references/FICCOutline-rationale.md. Grounds of user rulings: references/dev-notes.md.
 - The author's original texts excerpted in the development document are for reference only. Do not compare against them while writing.
-- **O90** **Write each later user correction to the outline as a rule in the section that governs it.** Record the date and the gist of the original words in the Appendix of references/FICCOutline-rationale.md, and the original words verbatim in the development document. Grounds: dev-notes.md section 11（二十二）.
+- **O90** **Write each later user correction to the outline as a rule in the section that governs it.** Record the date and the gist of the original words in the Appendix of references/FICCOutline-rationale.md, and the original words verbatim in the development document.

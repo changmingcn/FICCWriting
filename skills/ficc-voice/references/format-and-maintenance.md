@@ -8,7 +8,7 @@ Core levels and section-length requirements: [FICCOutline.md](../FICCOutline.md)
 
 Section length counts only prose, not table rows, fenced code blocks, or image reference lines. Verification ledgers, source lists, and comparison records under `## 附录N ……` are not subject to the 2000-character limit; neither are list-dominated parts where numbered or bulleted lines make up 35% or more of the non-empty lines. A knowledge point that runs to 1500 characters need not be cut by force; two knowledge points squeezed into 800 characters may be split.
 
-Figures: no numbers; under each figure, note the measurement basis and the source.
+Figures the text points to are numbered 图1, 图2 … (FICCOutline.md O92). After its paragraph come the image, the title (`图N …`) and a note: measurement basis, data cutoff and source (institution, report, date; an original's own figure number and page). The docx and its image check: deliver-to-drive (Before uploading a document). `scripts/inline-seat/build_docx.py` embeds no images: use pandoc or python-docx.
 
 Chinese punctuation conversion must protect the following:
 

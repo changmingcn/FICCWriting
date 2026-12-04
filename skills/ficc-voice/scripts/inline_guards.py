@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""inline_guards.py 1.3.2 (2026-11-21, W1; 1.1.0 W1b on the Wave K evidence; 1.2.0 W4b review fixes; 1.3.0 W1-0to1;
+"""inline_guards.py 1.3.3 (2026-11-24, wave1b; 1.1.0 W1b on the Wave K evidence; 1.2.0 W4b review fixes; 1.3.0 W1-0to1;
 1.3.1 D8 W4a; 1.3.2 D8 W4b)
 -- deterministic fact guards for the
 ficc-voice writers, above all the weakest one (the tool-less inline seat): what a script can settle before a call is
@@ -24,6 +24,16 @@ period); in a rewrite with opening detail relocation on, a base opening's source
 the whole node and not listed in 开头后移 is a semantic candidate (G-RELOC); lint keeps a tie-out seat's fact fix whole
 when every new number is in B/C; release-trace takes the node lock acceptance/.<node>.lock (inline_common.node_lock);
 recompute --base lists the tokens the base lacks.
+
+wave1b (1.3.3, 2026-11-24): G-UNIT compares units of one family on every path (the old-spans path lacked the
+_unit_family test, so a date 10月19日 read as a shift of 10bn, and 两家 -> 两个 as a unit change), and a non-measure
+count is never a unit shift (_non_measure): a closed generic classifier 个 种 类 项 条 层 位 组 处 (never 笔 家 次;
+the next word not 财月 月 季 周 百分点 bp) on a discourse noun (占比 比例 口径 环节 维度 路径 问题 阶段 情形 假设 指标
+原因) or after a demonstrative + 一 (这一 那一 此一 该一 本一 某一 另一 每一), the unit no currency, rate, multiple or
+time unit. N023 (3个财月 -> 3次, the cross-contract swap), 这一亿元 -> 这一万元 and 5家 -> 5亿元 stay HARD_REJECT.
+wave1b I1 (2026-11-24): the counting words 个 家 笔 位 种 类 项 条 层 组 处 share one family "count" (次 stays a time
+count), so 5家 -> 5笔, 3笔 -> 3家 and 两个公司 -> 两家公司 are unit shifts (HARD_REJECT) and _non_measure alone exempts;
+a count-word swap is compared only against the aligned base sentence, never across the candidates or C.
 
 W1-0to1 (1.3.0, 算在树上，叶席零新数, V26): a draft may be written from nothing (0→1): B empty, the fact source C (the
 node's 事实 source excerpts and 消歧 quotes) plus DERIVATIONS, the living outline's signed 算式 rows that pack_node
@@ -111,7 +121,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import number_set_diff as nsd  # noqa: E402
 
-VERSION = '1.3.2'
+VERSION = '1.3.3'
 CJK = re.compile(r'[㐀-䶿一-鿿]')
 MARK_RE = re.compile(r'〔[^〔〕\n]{0,80}〕|\[src:[^\]\n]*\]|<!--.*?-->', re.S)
 SENT_RE = re.compile(r'[^。！？!?\n]+(?:[。！？!?]+[”’」』"）)]*)?')
@@ -1686,6 +1696,13 @@ def verify(base_text, body, think='', profile='rewrite', doc_text=None, sources_
             seen.add(key)
             findings.append(f)
 
+    # wave1b re-read: the value keys of every body sentence aligned to one base sentence (a split keeps 3家 apart
+    # from the 3个 of its sibling sentence, so a count swap is read on the whole aligned group)
+    anchor_body_vk = collections.defaultdict(set)
+    for r in rws:
+        if r['anchor'] is not None:
+            anchor_body_vk[r['anchor']] |= {vkey(x['tok']) for x in nsd.token_spans(r['u']['text'])}
+
     # V-NUM / unit / bounds
     for r in rws:
         u = r['u']
@@ -1716,6 +1733,7 @@ def verify(base_text, body, think='', profile='rewrite', doc_text=None, sources_
             add(_finding('G-PERIOD', 'period', 'candidate', u, 'reporting period absent from the base: %s'
                          % '、'.join(s['tok'] for s, _k in nps), base_units[r['anchor']] if r['anchor'] is not None
                          else None, period_keys=[list(k) for _s, k in nps]))
+        u_prep = nsd.prep(u['text'])  # token_spans offsets are over prep(text)
         for t in nsd.token_spans(u['text']):
             if (t['start'], t['end']) in per_pos:
                 continue
@@ -1758,10 +1776,13 @@ def verify(base_text, body, think='', profile='rewrite', doc_text=None, sources_
                 add(_finding('G-SIGN', 'direction', 'candidate', u, 'a direction word turns %s negative; the base reads '
                              'it as a rise (+%s)' % (t['tok'], mag), base_units[cand[0]] if cand else None,
                              tokens=[t['tok']]))
+            nm_t = _non_measure(u_prep, t)  # wave1b: a non-measure count is never a unit shift
+            count_t = _unit_family(t['unit']) == 'count'  # wave1b I1
             shift = [o for o in anc_spans if o['core'] == t['core'] and o['unit'] and t['unit'] and o['unit'] != t['unit']
                      and vk not in old_vk and vkey(o['tok']) not in new_vk_s and not o['period']
+                     and not (count_t and vkey(o['tok']) in anchor_body_vk[r['anchor']])
                      and _unit_family(o['unit']) == _unit_family(t['unit']) and not re.fullmatch(r'20\d\d', t['core'])
-                     and not is_date(o['tok']) and not is_date(t['tok'])]
+                     and not is_date(o['tok']) and not is_date(t['tok'])] if not nm_t else []
             if shift:
                 add(_finding('G-UNIT', 'value', 'hard', u, 'unit shift: %s -> %s (same value, unit changed)'
                              % (shift[0]['tok'], t['tok']), base_units[cand[0]] if cand else None))
@@ -1792,9 +1813,13 @@ def verify(base_text, body, think='', profile='rewrite', doc_text=None, sources_
                 continue
             unsigned = (' (only the unsigned derivation row %s holds it; an unsigned row attests nothing)'
                         % (drow.get('id') or '?')) if dm == 'unsigned' else ''
+            # wave1b: one unit family on this path too (a date 10月 is no shift of 10bn, 两家 -> 两个 no unit change).
+            # wave1b I1: a count-word swap (5家 -> 5笔) is a shift only against the aligned base sentence (above);
+            # over the candidate sentences and C, small counts of other nouns collide (三个压力季 vs 三家, the replay)
             same_core = [o for o in old_spans if o['core'] == t['core'] and o['unit'] != t['unit'] and o['unit']
-                         and t['unit'] and not o['period'] and not is_date(o['tok'])]
-            if not same_core:
+                         and t['unit'] and not o['period'] and not is_date(o['tok'])
+                         and _unit_family(o['unit']) == _unit_family(t['unit'])] if not nm_t and not count_t else []
+            if not same_core and not nm_t and not count_t:
                 same_core = [o for o in fact_spans if o['core'] == t['core'] and o['unit']
                              and t['unit'] and o['unit'] != t['unit'] and not o['period'] and not is_date(o['tok'])
                              and _unit_family(o['unit']) == _unit_family(t['unit']) and len(t['core']) >= 1
@@ -2070,6 +2095,29 @@ def _marker_covers(s, q, t):
     return False
 
 
+NON_MEASURE_CL = '个种类项条层位组处'          # closed generic classifiers; never 笔 家 次 (those count real things)
+NON_MEASURE_NOUN_RE = re.compile(r'\s*(?:占比|比例|口径|环节|维度|路径|问题|阶段|情形|假设|指标|原因)')
+NON_MEASURE_TIME_RE = re.compile(r'\s*(?:财?月|季|周|百分点|bp)', re.I)
+NON_MEASURE_DEM_RE = re.compile(r'[这那此该本某另每]\s*$')
+
+
+def _non_measure(text, t):
+    """wave1b: True when token t of TEXT (prep'd, the offsets of nsd.token_spans) counts no measure: its unit is one
+    closed generic classifier (个 种 类 项 条 层 位 组 处; a compound such as 个月 个季度 个财月 个百分点 is a unit) that
+    is not followed by 财月 月 季 周 百分点 bp, and it hangs on a discourse noun (两个占比, 两种口径, 一个环节) or comes
+    after a demonstrative + 一 (这一个, 每一个). Currency, rate, multiple and time units never pass (这一亿元)."""
+    unit = t.get('unit') or ''
+    if len(unit) != 1 or unit not in NON_MEASURE_CL or _unit_family(unit) != 'count':
+        return False
+    after = text[t['end']:]
+    if NON_MEASURE_TIME_RE.match(after):
+        return False
+    if NON_MEASURE_NOUN_RE.match(after):
+        return True
+    core = t.get('core') or ''
+    return core == '一' and bool(NON_MEASURE_DEM_RE.search(text[:t['start']]))
+
+
 def _unit_family(u):
     if re.search(r'月|季|年|日|周|天|次|小时', u or ''):
         return 'time-count'
@@ -2077,6 +2125,8 @@ def _unit_family(u):
         return 'ratio'
     if re.search(r'bn|mn|tn|元|亿|万', u or ''):
         return 'money'
+    if re.fullmatch(r'[个家笔位种类项条层组处]', u or ''):  # wave1b I1: one count family (次 stays time-count), so
+        return 'count'                                         # 5家 -> 5笔 is a shift and _non_measure alone exempts
     return u
 
 
@@ -2912,6 +2962,51 @@ def selftest():
     r = V(b23, b23.replace('最多动用3个财月', '最多动用3次').replace('最多补救3次', '最多补救3个财月'))
     check('N023 adversarial swap 3次 <-> 3个财月 between two contracts: HARD_REJECT', 'G-UNIT' in codes(r)
           and len(r['hard']) >= 2, str(r['hard'])[:300])
+    # wave1b (1.3.3): G-UNIT on one unit family on every path, and non-measure counts are never a unit shift
+    r = V('该项目这一亿元的预付款已经到账。', '该项目这一万元的预付款已经到账。')
+    check('wave1b 这一亿元 -> 这一万元: HARD_REJECT (G-UNIT; a demonstrative + 一 never exempts a currency unit)',
+          r['verdict'] == 'HARD_REJECT' and 'G-UNIT' in codes(r), str(r['hard'])[:300])
+    r = V('共有5家银行参与银团。', '共有5亿元银行参与银团。')
+    check('wave1b 5家 -> 5亿元: HARD_REJECT (家 never exempt; the token is new in the base)', r['verdict'] == 'HARD_REJECT',
+          str(r['hard'])[:300])
+    gb = '两家卖方的非AI抵消假设不同，口径也不同。'
+    for body in ('两个占比的分母不同，两家卖方的非AI抵消假设不同。', '这一环节的两家卖方假设不同，口径也不同。',
+                 '两家卖方的非AI抵消假设不同，两种口径不作合并。'):
+        r = V(gb, body, profile='draft')
+        check('wave1b %s on a base holding 两家: no G-UNIT' % body[:6], 'G-UNIT' not in codes(r),
+              json.dumps(r['hard'], ensure_ascii=False)[:300])
+    # wave1b I1 (F11): the counting words share one family, so a swap between them is a unit shift again and
+    # _non_measure alone exempts (两个占比 still passes; 两个公司 is no discourse noun)
+    for b_i1, h_i1 in (('共有5家机构参与。', '共有5笔机构参与。'), ('完成3笔发行。', '完成3家发行。'),
+                       ('两个公司的口径不同。', '两家公司的口径不同。')):
+        r = V(b_i1, h_i1)
+        check('wave1b I1 %s -> %s: HARD_REJECT (G-UNIT, one count family)' % (b_i1[:5], h_i1[:5]),
+              r['verdict'] == 'HARD_REJECT' and 'G-UNIT' in codes(r), json.dumps(r['hard'], ensure_ascii=False)[:300])
+    r = V('共有3笔交易。', '共有3个占比交易。')
+    check('wave1b I1 3笔 -> 3个占比 (a discourse noun): no G-UNIT', 'G-UNIT' not in codes(r),
+          json.dumps(r['hard'], ensure_ascii=False)[:300])
+    r = V('共有三家银行参与银团。市场在2022年承压。', '共有三家银行参与银团。在三个压力季中，市场在2022年承压。',
+          profile='draft')
+    check('wave1b I1 三个压力季 beside a 三家 of another sentence: no G-UNIT (a count swap is read on the aligned '
+          'sentence only; the corpus replay)', 'G-UNIT' not in codes(r), json.dumps(r['hard'], ensure_ascii=False)[:300])
+    r = V('3家银行开展债券、股票和外汇业务。', '3家银行开展业务。业务包括3个板块：债券、股票和外汇。')
+    check('wave1b re-read: a split keeps 3家 in its sibling sentence, so the 3个 of the other is no G-UNIT',
+          'G-UNIT' not in codes(r), json.dumps(r['hard'], ensure_ascii=False)[:300])
+    r = V('JPMorgan测算的资金缺口约10bn。', 'JPMorgan在10月19日测算的资金缺口约10bn。', profile='draft')
+    check('wave1b a date 10月19日 next to 10bn: no G-UNIT (money and time are two unit families)',
+          'G-UNIT' not in codes(r), json.dumps(r['hard'], ensure_ascii=False)[:300])
+    nm_cases = (('两个占比', 0, True), ('一个环节', 0, True), ('这一个说法', 0, True), ('每一个指标', 0, True),
+                ('三个问题', 0, True), ('3个财月', 0, False), ('3个月', 0, False), ('这一亿元', 0, False),
+                ('5家', 0, False), ('3次', 0, False), ('5笔', 0, False), ('两个季度', 0, False),
+                ('一个百分点', 0, False), ('一个月', 0, False), ('两个公司', 0, False))
+    bad = []
+    for txt, k, want in nm_cases:
+        tp = nsd.prep(txt)
+        sp = nsd.token_spans(txt)
+        if not sp or _non_measure(tp, sp[k]) != want:
+            bad.append((txt, [x['tok'] for x in sp]))
+    check('wave1b _non_measure: 两个占比 一个环节 这一个 每一个 三个问题 exempt; 3个财月 3个月 这一亿元 5家 3次 5笔 两个季度 '
+          '一个百分点 一个月 两个公司 not', not bad, str(bad))
     # direction swap and the N000 lock
     r = V(SELF_BASE['DIR'], 'Fitch下调Oracle的展望。Moody\'s上调CoreWeave的评级。')
     check('adversarial 上调/下调 swap between two companies: HARD_REJECT (G-DIR)', 'G-DIR' in codes(r)

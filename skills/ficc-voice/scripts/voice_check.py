@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""voice_check.py v4.7 (2026-11-21) -- FICCVoice fingerprint report.
+"""voice_check.py v4.10.2 (2026-12-03) -- FICCVoice fingerprint report.
 
 Default mode keeps six hard checks (H1-H6) and the existing result schema;
 semantic_reviews holds H7, the H10 hint and 重段待处置 in both modes (v4.7).
@@ -72,6 +72,34 @@ Checks (H2-H4 are hard only in the compatibility default):
      of two or more sentences packs >= 4 number strings, or >= 2 parenthetical
      asides, or opens an argument paragraph with raw source compilation
      (据…披露/统计/季报/报告) or a roadmap (本节/下文/接下来…); report only
+  导语线索 (--clarity only, v4.8; FICCVoice C03, clarity-acceptance §3; JSON
+     "lead_clues", report only, no threshold, exit code unchanged) the lead runs
+     from the title line (a level-1 heading before any prose) to the first
+     '## ' heading, else 导语边界未核; it lists the lead's CJK against N0's
+     上限<N>字 (--names outline), with three or more parts the parts it never
+     points to (第k章, k节, k.k节, 第k部分), asides other than pointers (下称…,
+     chapter, section, figure, table, appendix numbers) with place and count per
+     hundred CJK, sentences with two or more non-date numbers, and H7 pairs of a
+     lead paragraph with a part's first paragraph (逐部镜像候选 when three or
+     more lead paragraphs each pair with a different part).  v4.8 also stops a
+     title H1 from marking the first paragraph as a section opening.  v4.8.1
+     (review round 1): parts headed 附录/出处/参考文献/参考资料 are left out by
+     outline_slice.PART_SKIP_RE (one test with the outline gates and the pack);
+     第1、2章 and 第1至3章 point to each chapter they cover; a four-digit amount
+     (2000亿元) or a range (10-20亿元) followed by a unit is no date; the mirror
+     clue needs three or more different parts paired
+  表格与附录 (v4.9, both modes; JSON "scope_spans") H1 also reads table cells
+     (body and appendix) and appendix prose lines (hard, span table/appendix),
+     名字表禁用词 (--names) also reads table cells, appendix prose and appendix
+     headings; one report line names the tables (count, rows) and the appendix
+     headings the other checks skip (H6 keeps the V07 table exception)
+  附录回指核数 (v4.9, both modes, advisory, exit code unchanged; JSON
+     "appendix_refs") a sentence pointing to 附录N lists its $-figures and
+     percentages that appendix N does not hold
+  骨架 (v4.10, --clarity only; JSON "skeleton") the headings and the first sentence of
+     every body paragraph, level by level, with the paragraph count of each section:
+     read it after the cold read.  定义句 and 括注过长过密 (hazard list, --clarity only) are
+     clues for notes that interrupt the argument.  None of them touches the exit code
 Current review: FICCVoice.md V02/V11/V13/V25/V37-V40, rule C01
 and references/clarity-acceptance.md.  H1 also follows FICCOutline.md 4.2;
 H5 follows references/format-and-maintenance.md 1 (user ruling 2026-10-12:
@@ -88,8 +116,11 @@ import re
 import sys
 import unicodedata
 
-VERSION = '4.7'
-VERSION_DATE = '2026-11-21'
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from outline_slice import PART_SKIP_RE  # noqa: E402  (v4.8.1: the one 附录/出处 part test, shared with the gates)
+
+VERSION = '4.10.2'
+VERSION_DATE = '2026-12-03'
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL_DIR = os.path.dirname(HERE)
 CORPUS_DIR = os.path.join(SKILL_DIR, 'references', 'corpus')
@@ -203,10 +234,11 @@ HEAD_ORD_RE = re.compile(
 
 class Line(object):
     __slots__ = ('no', 'raw', 'kind', 'content', 'quote', 'level', 'title',
-                 'otype', 'starter', 'rest')
+                 'otype', 'starter', 'rest', 'appx')
 
     def __init__(self, no, raw, kind, content='', quote=False):
         self.no, self.raw, self.kind, self.content, self.quote = no, raw, kind, content, quote
+        self.appx = False  # v4.9: at or after the first 附 heading (classify(..., whole=True) only)
         self.level = 0
         self.title = ''
         self.otype = ''
@@ -244,14 +276,20 @@ def split_starter(content):
     return norm[:m.end()].strip(), rest
 
 
-def classify(text):
+def classify(text, whole=False):
+    """Line model of the body (up to the first 附 heading).  whole=True (v4.9) reads the whole file and marks the
+    lines at and after that heading with .appx; the body checks keep using the default call, so their scope is
+    unchanged."""
     text = text.lstrip('﻿').replace('\r\n', '\n').replace('\r', '\n')
     text = re.sub(r'<!--.*?-->', lambda m: '\n' * m.group(0).count('\n'), text, flags=re.S)
     lines = []
     in_code = False
+    appx_no = None
     for no, ln in enumerate(text.split('\n'), 1):
-        if not in_code and APPENDIX_RE.match(ln):
-            break
+        if not in_code and appx_no is None and APPENDIX_RE.match(ln):
+            if not whole:
+                break
+            appx_no = no
         if FENCE_RE.match(ln):
             in_code = not in_code
             lines.append(Line(no, ln, 'code'))
@@ -316,6 +354,9 @@ def classify(text):
             for L in group:
                 L.kind = 'heading'
         i = j
+    if appx_no is not None:
+        for L in lines:
+            L.appx = L.no >= appx_no
     return lines
 
 
@@ -360,23 +401,28 @@ def snippet(s, n=60):
     return s if len(s) <= n else s[:n] + '…'
 
 
+def h1_hits(c):
+    hits = []
+    m = H1_TAG_RE.search(c)
+    if m:
+        hits.append(m.group(0))
+    m = H1_SRC_RE.search(c)
+    if m:
+        hits.append('[src:')
+    for bm in H1_BRACKET_RE.finditer(c):
+        inner = bm.group(1)
+        if H1_FILE_RE.search(inner) or H1_LINE_RE.search(inner):
+            hits.append(bm.group(0))
+    return hits
+
+
 def check_h1(lines):
     out = []
     for L in lines:
         if L.kind != 'prose':
             continue
         c = L.content
-        hits = []
-        m = H1_TAG_RE.search(c)
-        if m:
-            hits.append(m.group(0))
-        m = H1_SRC_RE.search(c)
-        if m:
-            hits.append('[src:')
-        for bm in H1_BRACKET_RE.finditer(c):
-            inner = bm.group(1)
-            if H1_FILE_RE.search(inner) or H1_LINE_RE.search(inner):
-                hits.append(bm.group(0))
+        hits = h1_hits(c)
         if hits:
             out.append({'code': 'H1', 'line': L.no, 'quote': L.quote,
                         'desc': '正文出现内部标签：' + '、'.join(hits[:4]),
@@ -800,6 +846,9 @@ HAZARD_NOTES = {
     '名字表禁用词': '名字表“不许用”一栏的说法，改成正名',
     '段首信噪比': '导语、部分或小节开头段、多句段的首句堆了数字、括注、材料出处或路线图，核能否让判断先出、明细后移（--clarity）',
 }
+NOTE_KINDS = ['定义句', '括注过长过密']       # v4.10, --clarity only: the default report does not name them
+HAZARD_NOTES['定义句'] = '单立一句下定义，核它能否改成紧贴那个词的短括注，或移到图表注'
+HAZARD_NOTES['括注过长过密'] = '一处括注超过 30 个汉字，或一段有三处以上括注（短的来源、回指括注不计），核哪些该留正文、哪些该移到图表注或附录'
 HAZARD_ENUM_KEY = '分句过多（列举句，未列）'
 HAZARD_COND_MAX = 10  # conditional 名字表 hits listed in the text report
 HAZARD_LIST_MAX = 40
@@ -1070,11 +1119,11 @@ def hz_names(L, t, names, out):
         out.append(it)
 
 
-def find_hazards(lines, names=None, clarity=False):
+def find_hazards(lines, names=None, clarity=False, span=None):
     out, skipped = [], {HAZARD_ENUM_KEY: 0}
     use_names = bool(names and names.get('terms'))
     if clarity:
-        out += snr_hazards(lines)
+        out += snr_hazards(lines) + note_hazards(lines)
     for L in lines:
         if L.kind == 'prose':
             t = hz_clean(L.content)
@@ -1083,9 +1132,24 @@ def find_hazards(lines, names=None, clarity=False):
                 hz_names(L, t, names, out)
         elif L.kind == 'heading' and use_names:
             hz_names(L, hz_clean(HZ_HEAD_RE.sub('', L.content)), names, out)
-    order = dict((k, i) for i, k in enumerate(HAZARD_KINDS))
+    # v4.9: 名字表禁用词 also reads table cells, appendix prose and appendix headings (span_lines)
+    for L in (span or []) if use_names else []:
+        if L.kind == 'table':
+            t = hz_clean(' ｜ '.join(c for c in names_cells(L.content) if c))
+        elif L.kind == 'prose':
+            t = hz_clean(L.content)
+        elif L.kind == 'heading':
+            t = hz_clean(HZ_HEAD_RE.sub('', L.content))
+        else:
+            continue
+        n0 = len(out)
+        hz_names(L, t, names, out)
+        for h in out[n0:]:
+            h['span'] = span_of(L)
+    kinds = HAZARD_KINDS + (NOTE_KINDS if clarity else [])
+    order = dict((k, i) for i, k in enumerate(kinds))
     out.sort(key=lambda h: (h['line'], order[h['kind']]))
-    counts = dict((k, 0) for k in HAZARD_KINDS)
+    counts = dict((k, 0) for k in kinds)
     hist, ncond = {}, 0
     for h in out:
         if h['kind'] == '分句过多':
@@ -1304,7 +1368,11 @@ def body_paragraphs(lines):
     """-> [dict(line, end_line, text, opens)] of body prose paragraphs; opens is 'lead' (before the first heading),
     'section' (the first paragraph after a heading) or '' (any later paragraph)."""
     paras, cur, seen_head, after_head = [], None, False, True
+    title = next((L for L in lines if L.kind in ('heading', 'prose', 'cand')), None)   # v4.8: a title H1 opens no section
+    title = title if title is not None and title.kind == 'heading' and title.level == 1 else None
     for L in lines:
+        if L is title:
+            continue
         if L.kind == 'prose' and not L.quote and not H6_LIST_RE.match(L.content):
             if cur is not None:
                 cur['end_line'], cur['text'] = L.no, cur['text'] + L.content.strip()
@@ -1397,12 +1465,613 @@ def snr_hazards(lines):
     return out
 
 
-def analyze(text, name, lecture=False, baseline=None, names=None, clarity=False, max_para_cjk=None):
+# v4.10 (2026-12-03): the skeleton and the note clues, --clarity only, report only
+NOTE_PAREN_CJK = 30      # one （…） with more Chinese characters than this
+NOTE_PAREN_MAX = 3       # this many （…） in one paragraph, short sources and pointers aside
+# v4.10.1: a source closing its sentence (V27: 据HSBC，11月23日) or a pointer (见1.1) is no note.  v4.10.2: the whole bracket
+# must be one: a condition that holds a date (仅含11月23日之后到期债券, 截至9月30日) is a note
+NOTE_SRC_CJK = 20
+NOTE_DAY = r'(?:(?:\d{4}\s*年\s*)?\d{1,2}\s*月\s*\d{1,2}\s*日|\d{4}[-/.]\d{1,2}[-/.]\d{1,2})'
+NOTE_DATE = r'(?:%s|\d{4}\s*年\s*\d{1,2}\s*月)' % NOTE_DAY
+NOTE_COND = r'(?!.*(?:仅|只[含计算限]|不[含计]|截[至止]|之[前后]|以[前后内])|[含除限若])'
+NOTE_NUM = r'[\d一二三四五六七八九十]+(?:[.\-–]\d+)*'
+NOTE_REF = (r'(?:[上下前后][文节章图表]|本[章节]|附录\s*(?:[A-Za-z]|%s)?|附?[图表]\s*%s|第?\s*%s\s*(?:章|节|部分|页)?)'
+            % ((NOTE_NUM,) * 3))
+NOTE_SRC_RE = re.compile(
+    r'^(?:据(?!此).+|(?:参|详|另|推算|金额)?见\s*{ref}(?:\s*[、，,和与及至]\s*{ref})*'
+    r'|{cond}(?:.*(?<![未已须需])申报|.*原文(?:\s*第?\s*{num}\s*[页段章节条])?'
+    r'|(?:[^%％$＄]+?(?:[，,]\s*|(?<=[A-Za-z])\s+)(?:[期季年]末\s*)?{date}|{day})\s*(?:收录|报告|发布)?))$'
+    .replace('{ref}', NOTE_REF).replace('{cond}', NOTE_COND).replace('{num}', NOTE_NUM).replace('{date}', NOTE_DATE)
+    .replace('{day}', NOTE_DAY))
+DEF_RE = re.compile(r'(?:这里|文中|本文|下文|本节)(?:所说|所谓|说)?的?“[^”\n]{1,40}”[，,]?(?:是|只|专|就)?指'
+                    r'|把[^。！？\n]{1,60}?减去[^。！？\n]{1,60}?就是')
+CAPTION_RE = re.compile(r'^[图表]\s*\d+(?:[-.–]\d+)*(?:[\s：:.、]|$)')
+NOTE_LINE_RE = re.compile(r'^(?:口径|来源|资料来源|数据来源|注|补充)\s*\d*\s*[：:]|^【[^】]*】$')
+
+
+def argument_lines(lines):
+    """LINES with captions, 口径/来源/注/补充 lines and picture placeholders turned into breaks, so that what is left as
+    prose is the argument.  A caption carries no sentence end; 图9显示……。 is body text."""
+    out = []
+    for L in lines:
+        s = EMPH_RE.sub('', L.content).strip() if L.kind == 'prose' else ''
+        if s and (NOTE_LINE_RE.match(s) or (CAPTION_RE.match(s) and not re.search(r'[。！？]$', s))):
+            L = Line(L.no, L.raw, 'blank')
+        out.append(L)
+    return out
+
+
+def body_skeleton(lines):
+    """[dict(line, depth, title, paragraphs [{line, first}])]: every section (导语 for the text before the first
+    heading) with the first sentence of each of its own body paragraphs, in order."""
+    lines = argument_lines(lines)
+    out, atx = [dict(line=None, depth=0, title='导语', paragraphs=[])], -1
+    heads = []
+    for L in lines:
+        if L.kind == 'heading' and L.level != 1:
+            atx = L.level - 2 if L.level <= 6 else atx
+            heads.append((L.no, atx if L.level <= 6 else atx + 1 + L.level - 11, L.title))
+    for no, d, title in heads:
+        out.append(dict(line=no, depth=d, title=title, paragraphs=[]))
+    for p in body_paragraphs(lines):
+        ss = para_sentence_list(p['text'])
+        sec = [s for s in out if s['line'] is None or s['line'] < p['line']][-1]
+        sec['paragraphs'].append({'line': p['line'], 'first': ss[0] if ss else p['text']})
+    return out if out[0]['paragraphs'] else out[1:]
+
+
+def render_skeleton(r):
+    out = ['骨架（只报；冷读之后再看，对照你自己从正文重建的各层首句；不含图表题、口径、来源、注、补充、表格、清单与附录）']
+    for s in r['skeleton']:
+        pad_ = '  ' * (s['depth'] + 1)
+        out.append('%s%s（%d 段）' % (pad_, s['title'], len(s['paragraphs'])))
+        out += ['%s  · L%d %s' % (pad_, p['line'], p['first']) for p in s['paragraphs']]
+    return '\n'.join(out)
+
+
+def note_hazards(lines):
+    out = []
+    for p in body_paragraphs(argument_lines(lines)):
+        t = hz_clean(p['text'])
+        for m in DEF_RE.finditer(t):
+            a = max([t.rfind(c, 0, m.start()) for c in '。！？'] + [-1]) + 1
+            out.append({'line': p['line'], 'kind': '定义句', 'text': snippet(t[a:], HZ_SNIP), 'hit': m.group(0),
+                        'note': HAZARD_NOTES['定义句'], 'quote': False})
+        spans, stack = [], []
+        for i, ch in enumerate(t):                     # outermost （…） pairs
+            if ch == '（':
+                stack.append(i)
+            elif ch == '）' and stack:
+                s = stack.pop()
+                if not stack:
+                    spans.append(t[s + 1:i])
+        spans = [x for x in spans if cjk(x) > NOTE_SRC_CJK or not NOTE_SRC_RE.match(x.strip())]
+        long_ = [x for x in spans if cjk(x) > NOTE_PAREN_CJK]
+        why = ['%d 汉字的括注' % cjk(x) for x in long_] + (['一段 %d 处括注' % len(spans)]
+                                                       if len(spans) >= NOTE_PAREN_MAX else [])
+        if why:
+            out.append({'line': p['line'], 'kind': '括注过长过密', 'text': snippet('（%s）' % (long_ or spans)[0], HZ_SNIP),
+                        'hit': '、'.join(why), 'note': '、'.join(why), 'quote': False})
+    return out
+
+
+# 导语线索 (--clarity, v4.8 2026-11-26; FICCVoice.md C03, references/clarity-acceptance.md §3): report-only clues on
+# the whole-piece lead, no threshold and no exit code.  Boundary: the paragraphs after the title line (a level-1
+# heading before any prose) and before the first '## ' heading; no '## ' heading or no paragraph there reads
+# 导语边界未核.  Clues: length against N0's 上限<N>字 (--names outline); with three or more parts, the parts the lead
+# never points to (第k章, k节, k.k节, 第k部分); asides other than pointers (下称…, chapter, section, figure, table or
+# appendix numbers) with their place and count per hundred CJK; sentences holding two or more non-date numbers; H7
+# pairs of a lead paragraph and a part's first paragraph (H7_MIN_RUN run or H7_ECHO_RATIO sentence echo), and
+# 逐部镜像候选 when three or more lead paragraphs each pair with a different part.
+LEAD_SKIP_PART_RE = PART_SKIP_RE   # v4.8.1: outline_slice's test (附录/出处/参考文献/参考资料, after any numbering)
+# v4.8.1: a number followed by a unit is an amount or a range, never a date (2000亿元, 10-20亿元, 2000.5亿元)
+LEAD_UNIT_AFTER = r'(?!\s*(?:[万亿千百元人家只个笔手股份张倍吨桶条项次户多余]|美元|港元|欧元|日元|基点|bp|BP|%|％))'
+LEAD_ASIDE_RE = re.compile(r'（([^（）\n]{1,200})）|\(([^()\n]{1,200})\)')
+LEAD_REF_TOKEN_RE = re.compile(
+    r'^(?:第?\s*[\d一二三四五六七八九十]+(?:\.\d+)*\s*(?:章|节|部分|部)(?:\s*第?\s*[\d一二三四五六七八九十]+\s*节)?'
+    r'|\d+(?:\.\d+)+|[图表]\s*[\d一二三四五六七八九十]+(?:[.\-－]\d+)*|附录\s*[\dA-Z一二三四五六七八九十]*)$')
+LEAD_DATE_RES = [re.compile(p) for p in (
+    r'(?:19|20)\d{2}\s*[-/.]\s*\d{1,2}(?:\s*[-/.]\s*\d{1,2})?(?![\d.])' + LEAD_UNIT_AFTER,
+    r'(?:19|20)\d{2}\s*年(?:\s*\d{1,2}\s*月(?:\s*\d{1,2}\s*[日号])?)?',
+    r'\d{1,2}\s*月\s*\d{1,2}\s*[日号]', r'(?<![\d.])\d{1,2}\s*月(?!\s*\d)', r'(?<![\d.])\d{1,2}\s*[日号]',
+    r'(?<![\d.])(?:19|20)\d{2}(?:\s*(?:Q[1-4]|H[12]|财年))?(?![\d.%])' + LEAD_UNIT_AFTER,
+    r'(?<![\d.])\d{1,2}-\d{1,2}(?![\d.])' + LEAD_UNIT_AFTER, r'第?\s*\d+(?:\.\d+)*\s*(?:章|节|部分)', r'[图表]\s*\d+(?:[.\-－]\d+)*',
+    r'(?<![A-Za-z])[QHW]\d{1,2}(?!\d)')]
+LEAD_NUM_RE = re.compile(r'\d+(?:[.,]\d+)*')
+CN_DIGITS = {'一': 1, '二': 2, '两': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9}
+
+
+def cn_int(s):
+    """一..九十九 or digits -> int, else None."""
+    s = (s or '').strip()
+    if s.isdigit():
+        return int(s)
+    if not s or any(ch not in CN_DIGITS and ch != '十' for ch in s):
+        return None
+    if '十' in s:
+        a, _, b = s.partition('十')
+        return (CN_DIGITS.get(a, 1) if a else 1) * 10 + (CN_DIGITS.get(b, 0) if b else 0)
+    return CN_DIGITS.get(s) if len(s) == 1 else None
+
+
+def n0_cap(outline_text):
+    """N0's 上限<N>字 from its 展开 line in the outline (FICCOutline template), or None."""
+    if not outline_text:
+        return None
+    m = re.search(r'^#{2,6}\s*N0(?![\d.])[^\n]*\n(.*?)(?=^#{1,6}\s*N\d|\Z)', outline_text, re.M | re.S)
+    for ln in (m.group(1).split('\n') if m else []):
+        if '展开' in ln:
+            c = re.search(r'上限\s*([0-9][0-9,，]*)\s*字', ln)
+            if c:
+                return int(re.sub(r'[,，]', '', c.group(1)))
+    return None
+
+
+def lead_aside_pointer(c):
+    c = c.strip()
+    if c.startswith('下称') or c.startswith('以下简称') or c.startswith('简称'):
+        return True
+    c = re.sub(r'^(?:见|详见|参见|参看|另见)\s*', '', c)
+    toks = [t for t in re.split(r'\s*[、，,和与及；;]\s*|\s*[至–—~～]\s*', c) if t]
+    return bool(toks) and all(LEAD_REF_TOKEN_RE.match(t) for t in toks)
+
+
+def lead_numbers(s):
+    t = LEAD_ASIDE_RE.sub(lambda m: m.group(0) if not lead_aside_pointer(m.group(1) or m.group(2)) else ' ', s)
+    t = LEAD_PTR_RE.sub(' ', t)   # v4.8.1: 第1、2章 / 第1至3章 are pointers, not numbers
+    for rx in LEAD_DATE_RES:
+        t = rx.sub(' ', t)
+    return LEAD_NUM_RE.findall(t)
+
+
+def lead_parts(lines, after):
+    """[(ordinal k, heading line, title)] of the level-2 headings after line AFTER (附录/出处/参考 parts aside); k from
+    the title's 第k章 / k、 / k. numbering, else its position."""
+    out = []
+    for L in lines:
+        if L.kind == 'heading' and L.level == 2 and L.no > after and not LEAD_SKIP_PART_RE.match(L.title):
+            m = re.match(r'^(?:第\s*([\d一二三四五六七八九十]+)\s*[章部]|([\d一二三四五六七八九十]+)\s*[、.．\s])', L.title)
+            k = cn_int((m.group(1) or m.group(2)) if m else '')
+            out.append((k or len(out) + 1, L.no, L.title))
+    return out
+
+
+LEAD_PTR_NUM = r'[\d一二两三四五六七八九十]+'
+LEAD_PTR_SEP = r'\s*(?:[、和与及]|至|到|[–—~～\-])\s*'
+LEAD_PTR_RE = re.compile(r'第\s*(%s(?:%s第?\s*%s)*)\s*(?:章|部分|部)' % (LEAD_PTR_NUM, LEAD_PTR_SEP, LEAD_PTR_NUM))
+
+
+def lead_pointer_set(text):
+    """v4.8.1: the chapter numbers 第k章 / 第k部分 pointers cover, lists (第1、2章) and ranges (第1至3章) expanded."""
+    ks = set()
+    for m in LEAD_PTR_RE.finditer(text):
+        toks = re.split(r'\s*([、和与及]|至|到|[–—~～\-])\s*', m.group(1))
+        nums = [cn_int(x.lstrip('第').strip()) for x in toks[0::2]]
+        for i, n in enumerate(nums):
+            if n is None:
+                continue
+            if i and nums[i - 1] and toks[2 * i - 1] not in '、和与及' and nums[i - 1] <= n <= nums[i - 1] + 20:
+                ks |= set(range(nums[i - 1], n + 1))
+            ks.add(n)
+    return ks
+
+
+def lead_points_to(text, k):
+    return k in lead_pointer_set(text) or bool(re.search(r'(?<![\d.])%d(?:\.\d+)?\s*节' % k, text))
+
+
+def lead_echo(a, b):
+    """H7 pairing of two paragraph texts: ('run', n) for a shared run >= H7_MIN_RUN counted characters, ('echo', r) for
+    a sentence pair at ratio >= H7_ECHO_RATIO (or contained), else None."""
+    ca, cb = h7_counted(H7_STRIP_RE.sub('', a))[0], h7_counted(H7_STRIP_RE.sub('', b))[0]
+    if not ca or not cb:
+        return None
+    m = difflib.SequenceMatcher(None, ca, cb, autojunk=False).find_longest_match(0, len(ca), 0, len(cb))
+    if m.size >= H7_MIN_RUN:
+        return ('run', m.size)
+    best = None
+    for sa in H7_SENT_RE.split(a):
+        xa = h7_counted(H7_STRIP_RE.sub('', sa))[0]
+        if len(xa) < H7_ECHO_MIN:
+            continue
+        for sb in H7_SENT_RE.split(b):
+            xb = h7_counted(H7_STRIP_RE.sub('', sb))[0]
+            if len(xb) < H7_ECHO_MIN:
+                continue
+            r = 1.0 if (xa in xb or xb in xa) else difflib.SequenceMatcher(None, xa, xb, autojunk=False).ratio()
+            if r >= H7_ECHO_RATIO and (best is None or r > best[1]):
+                best = ('echo', round(r, 2))
+    return best
+
+
+def lead_clues(lines, outline_text=None):
+    paras = body_paragraphs(lines)
+    title = next((L.no for L in lines if L.kind == 'heading' and L.level == 1), 0)
+    first_prose = next((L.no for L in lines if L.kind == 'prose'), None)
+    if title and first_prose is not None and first_prose < title:
+        title = 0
+    h2 = next((L.no for L in lines if L.kind == 'heading' and L.level == 2 and L.no > title), None)
+    cap = n0_cap(outline_text)
+    out = {'status': 'unchecked', 'why': None, 'lines': None, 'paragraphs': 0, 'cjk': 0, 'cap': cap,
+           'over_cap': None, 'parts': 0, 'parts_unpointed': [], 'asides': [], 'asides_per_100': None,
+           'num_sentences': [], 'echo_pairs': [], 'mirror': False}
+    if h2 is None:
+        out['why'] = '全文没有 ## 标题'
+        return out
+    lead = [p for p in paras if title < p['line'] < h2]
+    if not lead:
+        out['why'] = '题目行与第一个 ## 标题之间没有正文段'
+        return out
+    text = ''.join(p['text'] for p in lead)
+    c = cjk(text)
+    out.update(status='checked', lines=[lead[0]['line'], lead[-1]['end_line']], paragraphs=len(lead), cjk=c,
+               over_cap=(c - cap) if cap else None)
+    parts = lead_parts(lines, h2 - 1)
+    out['parts'] = len(parts)
+    if len(parts) >= 3:
+        out['parts_unpointed'] = [{'k': k, 'line': no, 'title': t} for k, no, t in parts if not lead_points_to(text, k)]
+    for p in lead:
+        for m in LEAD_ASIDE_RE.finditer(p['text']):
+            if not lead_aside_pointer(m.group(1) or m.group(2)):
+                out['asides'].append({'line': p['line'], 'text': snippet(m.group(0), 40)})
+        for i, s in enumerate(para_sentence_list(p['text']), 1):
+            nums = lead_numbers(s)
+            if len(nums) >= 2:
+                out['num_sentences'].append({'line': p['line'], 'sentence': i, 'count': len(nums),
+                                             'numbers': nums, 'text': snippet(s, 50)})
+    out['asides_per_100'] = round(len(out['asides']) * 100.0 / c, 2) if c else None
+    bounds = [no for _, no, _ in parts] + [10 ** 9]
+    openings = []
+    for j, (k, no, t) in enumerate(parts):
+        first = next((p for p in paras if no < p['line'] < bounds[j + 1]), None)
+        if first:
+            openings.append((k, t, first))
+    used = set()
+    for p in lead:
+        best = None
+        for k, t, f in openings:
+            e = lead_echo(p['text'], f['text'])
+            if e and (best is None or e[1] > best[1][1] or (e[0] == 'run' and best[1][0] == 'echo')):
+                best = ((k, t, f), e)
+        if best:
+            (k, t, f), e = best
+            out['echo_pairs'].append({'lead_line': p['line'], 'part': k, 'part_title': t, 'part_line': f['line'],
+                                      'how': '%s %s' % e})
+            used.add(k)
+    out['mirror'] = len(used) >= 3   # v4.8.1: three or more lead paragraphs paired with different parts
+    return out
+
+
+def render_lead_clues(r):
+    lc = r.get('lead_clues')
+    if not lc:
+        return ''
+    out = ['导语线索（--clarity，只报不拦、无阈值，属复核候选；FICCVoice C03，clarity-acceptance §3）：']
+    if lc['status'] != 'checked':
+        out.append('  导语边界未核：%s' % lc['why'])
+        return '\n'.join(out)
+    out.append('  边界 L%d–L%d，%d 段，%d 汉字' % (lc['lines'][0], lc['lines'][1], lc['paragraphs'], lc['cjk'])
+               + ('；N0 上限 %d 字，%s' % (lc['cap'], ('超出 %d 字' % lc['over_cap']) if lc['over_cap'] > 0
+                                          else '在上限内') if lc['cap'] else
+                  ('；N0 上限未读到（--names 提纲的 N0 展开行无“上限N字”）' if r.get('names') is not None else '')))
+    if lc['parts'] >= 3:
+        out.append('  未被导语指到的部（共 %d 部）：%s' % (lc['parts'], '、'.join(
+            '第%d部 L%d %s' % (x['k'], x['line'], x['title']) for x in lc['parts_unpointed']) or '无'))
+    out.append('  非指路括注 %d 处（每百汉字 %s）%s' % (len(lc['asides']), lc['asides_per_100'], ''.join(
+        '\n    L%d %s' % (x['line'], x['text']) for x in lc['asides'])))
+    out.append('  带两个以上非日期数的句子 %d 句%s' % (len(lc['num_sentences']), ''.join(
+        '\n    L%d 第%d句（%d 个：%s）%s' % (x['line'], x['sentence'], x['count'], '、'.join(x['numbers'][:6]), x['text'])
+        for x in lc['num_sentences'])))
+    out.append('  导语段与各部首段的 H7 配对 %d 对%s%s' % (len(lc['echo_pairs']), ''.join(
+        '\n    导语 L%d ↔ 第%d部首段 L%d（%s）' % (x['lead_line'], x['part'], x['part_line'], x['how'])
+        for x in lc['echo_pairs']), '\n  逐部镜像候选：三段以上导语段各对一个不同的部' if lc['mirror'] else ''))
+    return '\n'.join(out)
+
+
+def selftest_lead():
+    print('== 导语线索自检（--clarity，只报不拦，v4.8）')
+    ok = True
+    doc = ('# 题目\n\n散户这一侧没有转卖，主因是按规则的卖盘（见第1章）。BofA私人客户合计是52周均值的4.0倍'
+           '（基数是相抵后的小数），TQQQ净申购占比75%。2026年11月20日那周照旧。\n\n'
+           '第一章交代卖方，2节交代钱。\n\n'
+           '## 一、卖方\n\n卖方首段只写卖方。\n\n## 二、钱\n\n钱的首段只写钱。\n\n## 三、标名账\n\n标名账首段只写账。\n')
+    outline = '## 5. 提纲树\n\n### N0 导语\n- 展开：上限50字｜本单元写：全篇导语\n\n### N1 卖方\n- 展开：上限900字\n'
+    r = analyze(doc, 'synthetic', clarity=True, outline_text=outline)
+    lc = r['lead_clues']
+    good = (lc['status'] == 'checked' and lc['lines'] == [3, 5] and lc['paragraphs'] == 2 and lc['cap'] == 50
+            and lc['over_cap'] == lc['cjk'] - 50 and [x['k'] for x in lc['parts_unpointed']] == [3]
+            and [x['text'] for x in lc['asides']] == ['（基数是相抵后的小数）']
+            and [(x['sentence'], x['count']) for x in lc['num_sentences']] == [(2, 3)]
+            and not lc['echo_pairs'] and not lc['mirror'] and r['exit_code'] == 0 and not r['hard']
+            and r['paragraphs'][0]['opens'] == 'lead' and '导语线索' in render(r))
+    ok &= good
+    print('  %s 题目行后到第一个 ## 为导语（H1 后首段标 lead）；字数对 N0 上限；第三部未被指到；指路括注与日期放过，'
+          '非指路括注 1 处、三个数的句子 1 句；退出码不变；得到 %s' % ('通过' if good else '不通过',
+                                                         json.dumps({k: lc[k] for k in ('lines', 'cjk', 'cap')},
+                                                                    ensure_ascii=False)))
+    mirror = ('# 题目\n\n散户没有转卖，按规则的卖盘才是主因。\n\n卖方是收盘再平衡与只做多机构这几类按公式下单的账户。\n\n'
+              '钱的一面是十月净入金加上动用现金余额。\n\n标名账一面是私人客户卖个股买基金。\n\n'
+              '## 一、卖方\n\n卖方是收盘再平衡与只做多机构这几类按公式下单的账户。\n\n'
+              '## 二、钱\n\n钱的一面是十月净入金加上动用现金余额。\n\n## 三、标名账\n\n标名账一面是私人客户卖个股买基金。\n')
+    lm = analyze(mirror, 'synthetic', clarity=True)['lead_clues']
+    good = lm['mirror'] and [x['part'] for x in lm['echo_pairs']] == [1, 2, 3] and lm['cap'] is None
+    ok &= good
+    print('  %s 三段导语各镜像一部首段：逐部镜像候选；得到 %s' % ('通过' if good else '不通过',
+                                                  [(x['lead_line'], x['part'], x['how']) for x in lm['echo_pairs']]))
+    lm2 = analyze(mirror.replace('标名账一面是私人客户卖个股买基金。\n\n## 一',
+                                 '标名账一面是私人客户卖个股买基金。\n\n卖方是收盘再平衡与只做多机构这几类按公式下单的账户。\n\n## 一'),
+                  'synthetic', clarity=True)['lead_clues']
+    good = lm2['mirror'] and [x['part'] for x in lm2['echo_pairs']] == [1, 2, 3, 1]
+    ok &= good
+    print('  %s v4.8.1 镜像按不同的部计：配对 [1,2,3,1] 仍是逐部镜像候选；得到 %s' % (
+        '通过' if good else '不通过', [x['part'] for x in lm2['echo_pairs']]))
+    ptr = ('# 题目\n\n散户没有转卖，卖方见第1、2章，钱见第3至4章。规模为2000亿元，另有3000亿元。成本为10-20亿元，'
+           '收入为30亿元。2026年11月20日与11-20两日照旧。\n\n'
+           '## 一、卖方\n\n甲。\n\n## 二、钱\n\n乙。\n\n## 三、标名账\n\n丙。\n\n## 四、参考利率\n\n丁。\n\n'
+           '## 附录1 旧版判断\n\n戊。\n\n## 七、参考文献\n\n己。\n')
+    lp = analyze(ptr, 'synthetic', clarity=True)['lead_clues']
+    good = (lp['parts'] == 4 and lp['parts_unpointed'] == []
+            and [x['numbers'] for x in lp['num_sentences']] == [['2000', '3000'], ['10', '20', '30']]
+            and lead_numbers('2026年11月20日与11-20两日，2025Q3。') == [] and sorted(lead_pointer_set('第一、二章')) == [1, 2])
+    ok &= good
+    print('  %s v4.8.1 第1、2章与第3至4章指到各章；附录、参考文献不算部（参考利率算）；2000亿元、10-20亿元是数不是日期，'
+          '日期照旧掩掉；得到 %s' % ('通过' if good else '不通过', json.dumps(
+              {'parts': lp['parts'], 'unpointed': lp['parts_unpointed'],
+               'nums': [x['numbers'] for x in lp['num_sentences']]}, ensure_ascii=False)))
+    nohead = analyze('# 题目\n\n只有一段，没有二级标题。\n', 'synthetic', clarity=True)
+    plain = analyze(doc, 'synthetic')
+    good = (nohead['lead_clues']['status'] == 'unchecked' and '没有 ## 标题' in nohead['lead_clues']['why']
+            and '导语边界未核' in render(nohead) and 'lead_clues' not in plain)
+    ok &= good
+    print('  %s 认不出导语边界报“导语边界未核”；默认模式不出导语线索' % ('通过' if good else '不通过'))
+    return ok
+
+
+# ---------------------------------------------------------------------------
+# v4.9 (2026-11-28): tables and appendix sections.  Lesson of the NVDA 1119AiOff piece: 11 tables and 5 appendices
+# sat outside every check while --clarity read exit 0.  Now H1 also reads table cells (body and appendix) and
+# appendix prose lines, and 名字表禁用词 (--names) also reads table cells, appendix prose and appendix headings; both
+# report under their usual code / kind, with span 'table' or 'appendix'.  H5 already reads the whole file.  The
+# other checks keep the body scope (H6: tables are excepted by V07 and the appendix stays outside it), and the
+# report names what they skipped: the tables with their row count and the headings of the appendix region
+# (scope_spans; one line in the text report).
+# 附录回指核数 (advisory, never the exit code, both modes): a sentence that points to 附录N (见附录N, 推算链在附录N,
+# （附录N）; 本附录 and a pointer to the appendix the sentence sits in are not counted) should carry only $-figures
+# and percentages that appendix N also holds.  Appendix N runs from its heading (附录N, digits or 一..九十九) to the
+# next heading of the same or a higher level.  A figure counts as found when its normalized form (spaces and
+# thousands commas dropped, 至/到 and a dash between two figures read as one range mark, a leading minus kept with
+# its Unicode forms read as one, plus signs and trailing decimal zeros dropped) is in the appendix, or is one end
+# of an appendix range, or, for a range, when both ends are there.  The figures not found are listed
+# (appendix_refs).  Heuristic: a unit change ($61,650mn against $61.65bn), or a fall put in words against a signed
+# figure (下降2% against −2%), reads as not found.
+# ---------------------------------------------------------------------------
+SPAN_CHECKED = 'H1 与名字表禁用词（--names）照查表格单元格、附录正文（名字表另查附录标题），H5 本就查全文'
+SPAN_SKIPPED = 'H2–H4、H6（表格按 V07 例外，附录不在范围）、H7、H9、H10、密度、其余隐患类、段首信噪比、导语线索'
+APPX_HEAD_RE = re.compile(r'^附录\s*([0-9]{1,2}|[一二三四五六七八九十]{1,3})(?![0-9.．])')
+APPX_PTR_RE = re.compile(r'(?<!本)附录\s*([0-9]{1,2}|[一二三四五六七八九十]{1,3})(?![0-9])')
+FIG_NUM = r'\d[\d,]*(?:\.\d+)?'
+FIG_UNIT = r'(?:\s?(?:bn|mn|tn|trn|billion|million|trillion|万亿|亿|万|[kKBMT](?![A-Za-z])))?'
+# A minus as typed or typeset: U+2212, -, U+FF0D, U+FE63, U+2010 to U+2013.
+FIG_SIGN = r'[−\-－﹣‐‑‒–]'
+# A range mark: —, ~, 至 or 到, or one of those dashes with no space before it or a space after it.  With a space
+# before it and none after, as in $10bn -2%, the dash is a minus.
+FIG_DASH = r'(?:\s?[—~～至到]\s?|\s?' + FIG_SIGN + r'\s|' + FIG_SIGN + r')'
+FIG_USD_RE = re.compile(r'(?:' + FIG_SIGN + r'(?:US)?)?\$\s?' + FIG_SIGN + '?' + FIG_NUM + FIG_UNIT
+                        + r'(?:' + FIG_DASH + r'(?:' + FIG_SIGN + r'|[＋+])?\$?\s?' + FIG_SIGN + '?' + FIG_NUM
+                        + FIG_UNIT + r')?')
+FIG_PCT_RE = re.compile(r'(?<![\d.,])' + FIG_SIGN + r'?\d+(?:\.\d+)?(?:\s?[%％])?(?:' + FIG_DASH + FIG_SIGN
+                        + r'?\d+(?:\.\d+)?)?\s?[%％]')
+# The text before a dash ends in a figure and its unit (5bps-8%, 10倍-12%): the dash joins two figures.
+FIG_LEFT_RE = re.compile(r'\d(?:\s?(?:[%％]|[bmt]n|trn|billion|million|trillion|bps?|ppts?|pp|pct|x|[kKBMT]|万亿|亿|万|美元|元|倍'
+                         r'|个?(?:百分点|基点|点)))?$')
+APPX_REF_LIST_MAX = 40
+
+
+def span_lines(wlines):
+    """Lines the body checks never read: table rows anywhere and every line at or after the first 附 heading."""
+    return [L for L in wlines if L.kind == 'table' or L.appx]
+
+
+def span_of(L):
+    return 'table' if L.kind == 'table' else 'appendix'
+
+
+def check_h1_spans(wlines):
+    out = []
+    for L in span_lines(wlines):
+        if L.kind not in ('table', 'prose'):
+            continue
+        hits = h1_hits(L.content)
+        if hits:
+            where = ('附录表格单元格' if L.appx else '表格单元格') if L.kind == 'table' else '附录'
+            out.append({'code': 'H1', 'line': L.no, 'quote': L.quote, 'span': span_of(L),
+                        'desc': where + '出现内部标签：' + '、'.join(hits[:4]), 'text': snippet(L.content)})
+    return out
+
+
+def appendix_sections(wlines):
+    """Level-1/2 headings at or after the first 附 heading: [{'line', 'end_line', 'level', 'title'}]."""
+    heads = [L for L in wlines if L.appx and L.kind == 'heading' and 1 <= L.level <= 2]
+    last = wlines[-1].no if wlines else 0
+    out = []
+    for i, L in enumerate(heads):
+        end = heads[i + 1].no - 1 if i + 1 < len(heads) else last
+        out.append({'line': L.no, 'end_line': end, 'level': L.level, 'title': EMPH_RE.sub('', L.title).strip()})
+    return out
+
+
+def scope_spans(wlines):
+    tables, prev = [], False
+    for L in wlines:
+        if L.kind == 'table':
+            if not prev:
+                tables.append({'line': L.no, 'end_line': L.no, 'rows': 0, 'appendix': L.appx})
+            tables[-1]['end_line'] = L.no
+            tables[-1]['rows'] += 1
+        prev = L.kind == 'table'
+    start = next((L.no for L in wlines if L.appx), None)
+    return {'tables': len(tables), 'tables_body': sum(1 for t in tables if not t['appendix']),
+            'tables_appendix': sum(1 for t in tables if t['appendix']),
+            'table_rows': sum(t['rows'] for t in tables), 'table_list': tables,
+            'appendix_start': start, 'appendix_sections': appendix_sections(wlines),
+            'checked': SPAN_CHECKED, 'not_checked': SPAN_SKIPPED}
+
+
+def fig_norm(s):
+    s = re.sub(r'\s+', '', s).replace('％', '%').replace('US$', '$')
+    s = re.sub(r'(?<=\d),(?=\d{3})', '', s)
+    s = re.sub(r'(?<=[0-9A-Za-z%亿万])(?:' + FIG_SIGN + r'|[—~～至到])', '~', s)  # after a figure: a range mark
+    s = re.sub(FIG_SIGN, '-', s).replace('$-', '-$')  # any other dash is a minus
+    s = re.sub(r'[＋+]', '', s)
+    s = re.sub(r'(\d+\.\d*?)0+(?!\d)', r'\1', s)
+    return re.sub(r'\.(?!\d)', '', s)
+
+
+def fig_ends(n):
+    """The two ends of a normalized range, each with its own sign and the unit, % and $ carried over; [] for a
+    single figure."""
+    m = re.match(r'^(-?)(\$?)([\d.]+)([^\d~$]*)~(-?)(\$?)([\d.]+)(.*)$', n)
+    if not m:
+        return []
+    s1, p1, a, u1, s2, p2, b, u2 = m.groups()
+    pre = p1 or p2
+    return [s1 + pre + a + (u1 or u2), s2 + pre + b + (u2 or u1)]
+
+
+def figures(t):
+    """$-figures and percentages in t, in order, as written, a leading minus included (never a range mark)."""
+    spans = []
+    for rx in (FIG_USD_RE, FIG_PCT_RE):
+        for m in rx.finditer(t):
+            s, e = m.start(), m.end()
+            if any(s < y and x < e for x, y, _ in spans):
+                continue
+            if re.match(FIG_SIGN, t[s]) and FIG_LEFT_RE.search(t[max(0, s - 16):s]):
+                s += 1
+            spans.append((s, e, t[s:e].strip()))
+    return [g for _, _, g in sorted(spans)]
+
+
+def appendix_refs(wlines):
+    secs = []
+    heads = [L for L in wlines if L.kind == 'heading']
+    for i, L in enumerate(heads):
+        m = APPX_HEAD_RE.match(EMPH_RE.sub('', L.title).strip())
+        if not m or cn_int(m.group(1)) is None:
+            continue
+        end = next((H.no - 1 for H in heads[i + 1:] if H.level <= L.level), wlines[-1].no)
+        secs.append({'n': cn_int(m.group(1)), 'line': L.no, 'end_line': end, 'title': EMPH_RE.sub('', L.title).strip()})
+    by_n = {}
+    for sec in secs:
+        by_n.setdefault(sec['n'], sec)
+    figset = {}
+    for n, sec in by_n.items():
+        text = '\n'.join(L.content for L in wlines if sec['line'] <= L.no <= sec['end_line'])
+        got = set()
+        for f in figures(text):
+            nf = fig_norm(f)
+            got.add(nf)
+            got.update(fig_ends(nf))
+        figset[n] = got
+    items, n_sent, n_fig_sent, n_fig, n_miss = [], 0, 0, 0, 0
+    for L in wlines:
+        if L.kind not in ('prose', 'table'):
+            continue
+        home = next((sec['n'] for sec in secs if sec['line'] <= L.no <= sec['end_line']), None)
+        units = [c for c in names_cells(L.content) if c] if L.kind == 'table' else [L.content]
+        for u in units:
+            t = hz_clean(u)
+            if '附录' not in t:
+                continue
+            for a, b in hz_sentences(t, hz_inside(t)):
+                sent = t[a:b]
+                nums = []
+                for m in APPX_PTR_RE.finditer(sent):
+                    k = cn_int(m.group(1))
+                    if k is not None and k != home and k not in nums:
+                        nums.append(k)
+                if not nums:
+                    continue
+                n_sent += 1
+                figs = figures(sent)
+                if not figs:
+                    continue
+                n_fig_sent += 1
+                n_fig += len(figs)
+                absent = [k for k in nums if k not in by_n]
+                pool = set()
+                for k in nums:
+                    pool |= figset.get(k, set())
+                missing = []
+                for f in figs:
+                    nf = fig_norm(f)
+                    ends = fig_ends(nf)
+                    if nf in pool or (ends and all(x in pool for x in ends)):
+                        continue
+                    if f not in missing:
+                        missing.append(f)
+                n_miss += len(missing)
+                if missing or absent:
+                    items.append({'line': L.no, 'span': 'table' if L.kind == 'table' else (
+                        'appendix' if L.appx else 'body'), 'appendices': nums, 'absent_appendices': absent,
+                        'figures': figs, 'missing': missing, 'text': snippet(sent, 70)})
+    return {'appendices': [dict((k, s[k]) for k in ('n', 'line', 'end_line', 'title')) for s in by_n.values()],
+            'pointer_sentences': n_sent, 'sentences_with_figures': n_fig_sent, 'figures': n_fig,
+            'missing': n_miss, 'items': items}
+
+
+def render_scope_line(r):
+    sp = r.get('scope_spans')
+    if not sp:
+        return ''
+    if sp['tables']:
+        tb = '表格 %d 张（正文 %d 张、附录 %d 张，共 %d 行）' % (sp['tables'], sp['tables_body'],
+                                                         sp['tables_appendix'], sp['table_rows'])
+    else:
+        tb = '无表格'
+    if sp['appendix_sections']:
+        ap = '附录区 %d 节（自 L%d 起）：%s' % (len(sp['appendix_sections']), sp['appendix_start'], '、'.join(
+            'L%d“%s”' % (s['line'], snippet(s['title'], 16)) for s in sp['appendix_sections']))
+    elif sp['appendix_start']:
+        ap = '附录区自 L%d 起' % sp['appendix_start']
+    else:
+        ap = '无附录'
+    if not sp['tables'] and not sp['appendix_start']:
+        return '表格与附录：%s、%s。' % (tb, ap)
+    return '表格与附录：%s；%s。%s；不查这些范围的：%s。' % (tb, ap, SPAN_CHECKED, SPAN_SKIPPED)
+
+
+def render_appendix_refs(r):
+    ar = r.get('appendix_refs')
+    if not ar or not (ar['appendices'] or ar['pointer_sentences']):
+        return ''
+    out = ['附录回指核数（只报，不改退出码）：回指附录的句子 %d 句，其中带 $ 数或百分比的 %d 句、共 %d 个数，'
+           '在所指附录里没找到的 %d 个（%d 句）%s'
+           % (ar['pointer_sentences'], ar['sentences_with_figures'], ar['figures'], ar['missing'],
+              sum(1 for h in ar['items'] if h['missing']),
+              '；核所指附录是否写出了这些数，或改回指' if ar['items'] else '')]
+    for h in ar['items'][:APPX_REF_LIST_MAX]:
+        where = {'table': '〔表格〕', 'appendix': '〔附录〕'}.get(h['span'], '')
+        parts = []
+        if h['absent_appendices']:
+            parts.append('文中没有附录%s' % '、'.join(str(k) for k in h['absent_appendices']))
+        if h['missing']:
+            parts.append('未见 ' + '、'.join(h['missing']))
+        out.append('  L%d%s → 附录%s %s｜%s' % (h['line'], where, '、'.join(str(k) for k in h['appendices']),
+                                              '；'.join(parts), h['text']))
+    if len(ar['items']) > APPX_REF_LIST_MAX:
+        out.append('  另有 %d 句，--json 全列' % (len(ar['items']) - APPX_REF_LIST_MAX))
+    return '\n'.join(out)
+
+
+def analyze(text, name, lecture=False, baseline=None, names=None, clarity=False, max_para_cjk=None, outline_text=None):
     baseline = BASELINE if baseline is None else baseline
     lines = classify(text)
+    wlines = classify(text, whole=True)  # v4.9: tables and the appendix region, read apart from the body checks
+    span = span_lines(wlines)
     pstats = paragraph_stats(lines, max_para_cjk)
     hard = (check_h1(lines) + check_h2(lines) + check_h3(lines) + check_h4(lines)
-            + check_h5(text) + check_h6(lines))
+            + check_h5(text) + check_h6(lines) + check_h1_spans(wlines))
     hard.sort(key=lambda h: (h['line'], h['code']))
     reviews = []
     if clarity:
@@ -1429,7 +2098,7 @@ def analyze(text, name, lecture=False, baseline=None, names=None, clarity=False,
                 inq[k] += pc[k]
         for k, qs in para_hits(body).items():
             dhits[k] += [{'line': L.no, 'quote': q} for q in qs]
-    hazards, hcounts, hskipped, hextra = find_hazards(lines, names, clarity)
+    hazards, hcounts, hskipped, hextra = find_hazards(lines, names, clarity, span=span)
     rows, flags = [], 0
     for k, label in METRICS:
         dens = total[k] * 10000.0 / n_cjk if n_cjk else 0.0
@@ -1457,9 +2126,11 @@ def analyze(text, name, lecture=False, baseline=None, names=None, clarity=False,
                                   'over_10_sentences': sum(p['over_10_sentences'] for p in pstats),
                                   'over_30_numbers': sum(p['over_30_numbers'] for p in pstats),
                                   'over_cjk_cap': sum(p['over_cjk_cap'] for p in pstats),
-                                  'max_para_cjk': max_para_cjk}}
+                                  'max_para_cjk': max_para_cjk},
+            'scope_spans': scope_spans(wlines), 'appendix_refs': appendix_refs(wlines)}
     if clarity:
-        result.update(mode='clarity')
+        result.update(mode='clarity', lead_clues=lead_clues(lines, outline_text),  # v4.8: report only
+                      skeleton=body_skeleton(lines))                       # v4.10: report only
     return result
 
 
@@ -1479,6 +2150,8 @@ def render(r, hazards=True):
                    '重段待处置（数字串 ≥%d）另列、必须处置但不改退出码；退出码不证明清晰。' % PARA_NUM_HEAVY)
     out.append('正文 %d 汉字（查到第一个「## 附」为止；跳过围栏代码、表格行、图片行；'
                '引用块照查并标注；标题行只查 H4；H6、H7 另跳过清单行）' % r['chinese_chars'])
+    if r.get('scope_spans'):
+        out.append(render_scope_line(r))
     if r['short_text']:
         out.append('提示：正文不足 %d 汉字，密度只作参考。' % SHORT_TEXT)
     out.append('')
@@ -1487,12 +2160,19 @@ def render(r, hazards=True):
         for h in r['hard']:
             loc = 'L%d' % h['line'] + ('–L%d' % h['end_line'] if h.get('end_line') else '')
             q = '〔引用块〕' if h.get('quote') else ''
+            q += {'table': '〔表格〕', 'appendix': '〔附录〕'}.get(h.get('span'), '')
             out.append('  %s %s %s%s｜%s' % (h['code'], loc, h['desc'], q, h['text']))
     else:
         out.append('硬伤 0')
     out.append('')
     out.append(render_semantic_reviews(r))
     out.append('')
+    if r.get('lead_clues'):
+        out.append(render_lead_clues(r))
+        out.append('')
+    if render_appendix_refs(r):
+        out.append(render_appendix_refs(r))
+        out.append('')
     out.append('密度记录（每万汉字；括号里是原始次数；！＝高于作者 90 分位且不少于 %d 处）'
                % FLAG_MIN_COUNT)
     out.append('“不是……而是”、破折号两行标“！”的，按references/clarity-acceptance.md交稿前处理；其余只报数。'
@@ -1518,6 +2198,8 @@ def render(r, hazards=True):
     if hazards and 'hazards' in r:
         out.append(render_hazards(r))
         out.append('')
+    if r.get('skeleton') and hazards:
+        out += [render_skeleton(r), '']
     n_heavy = sum(1 for h in r['semantic_reviews'] if h['code'] == HEAVY_PARA_CODE)
     out.append('结论：硬伤 %d，退出码 %d；高于作者 90 分位 %d 项（两项风格清理按上述说明处理）%s。'
                % (len(r['hard']), r['exit_code'], r['over_p90_count'],
@@ -1805,7 +2487,7 @@ def selftest_hazards():
 def hazard_count_line(r):
     return '隐患清单（只报）：' + '、'.join(
         '%s %s' % (k, '—' if r['hazard_counts'][k] is None else r['hazard_counts'][k])
-        for k in HAZARD_KINDS)
+        for k in HAZARD_KINDS + [k for k in NOTE_KINDS if k in r['hazard_counts']])
 
 
 def render_semantic_reviews(r):
@@ -1831,11 +2513,13 @@ def render_semantic_reviews(r):
 
 def render_hazards(r):
     out = ['隐患清单（冷读候选，只报不拦；见 FICCVoice.md V37–V40、references/clarity-acceptance.md）',
-           '范围同报数项；名字表禁用词另查标题行；[src:…] 等内部标签先剥掉再查（它们归 H1）。']
+           '范围同报数项；名字表禁用词另查标题行；[src:…] 等内部标签先剥掉再查（它们归 H1）。',
+           '名字表禁用词另查表格单元格、附录正文与附录标题（v4.9，标〔表格〕〔附录〕）；其余各类只查正文。']
     cnt, nm = r['hazard_counts'], r.get('names')
+    kinds = HAZARD_KINDS + [k for k in NOTE_KINDS if k in cnt]
     w = 16
     out.append(pad('类别', w) + '命中')
-    for k in HAZARD_KINDS:
+    for k in kinds:
         v = cnt.get(k)
         if v is not None:
             cell = str(v)
@@ -1856,7 +2540,7 @@ def render_hazards(r):
     if nm and cnt.get('名字表禁用词') is not None:
         out.append('名字表：%s，%d 行，“不许用”说法 %d 个（其中有条件的 %d 个）；《》书名号里的不报。'
                    % (nm['file'], nm['rows'], len(nm['terms']), len(nm.get('conditional_terms') or [])))
-    for k in HAZARD_KINDS:
+    for k in kinds:
         items = [h for h in r['hazards'] if h['kind'] == k and not h.get('conditional')
                  and not (k == '分句过多' and h['clauses'] < HZ_CLAUSE_LIST_MIN)]
         if not items:
@@ -1865,6 +2549,7 @@ def render_hazards(r):
         out.append('%s %d 条：%s' % (k, len(items), HAZARD_NOTES[k]))
         for h in items[:HAZARD_LIST_MAX]:
             q = '〔引用块〕' if h['quote'] else ''
+            q += {'table': '〔表格〕', 'appendix': '〔附录〕'}.get(h.get('span'), '')
             tail = '｜' + h['note'] if h['note'] != HAZARD_NOTES[k] else ''
             out.append('  L%d 〔%s〕%s %s%s' % (h['line'], k, q, h['text'], tail))
         if len(items) > HAZARD_LIST_MAX:
@@ -1875,6 +2560,7 @@ def render_hazards(r):
         out.append('有条件的禁用词（按表里限定人工判）%d 条：表里给这个说法加了括号限定，命中不一定违规' % len(cond))
         for h in cond[:HAZARD_COND_MAX]:
             q = '〔引用块〕' if h['quote'] else ''
+            q += {'table': '〔表格〕', 'appendix': '〔附录〕'}.get(h.get('span'), '')
             out.append('  L%d 〔名字表禁用词·有条件〕%s %s｜%s' % (h['line'], q, h['text'], h['note']))
         if len(cond) > HAZARD_COND_MAX:
             out.append('  另有 %d 条，--json 全列' % (len(cond) - HAZARD_COND_MAX))
@@ -2120,6 +2806,132 @@ def selftest_density(clarity=False):
     return good
 
 
+# v4.9 fixtures: a body with one table, an appendix with prose and a table.  SPAN_BODY never changes the body
+# findings; H1 in a cell or in appendix prose is hard; a ； in a cell or in the appendix stays outside H6; the
+# name-table ban reads cells, appendix prose and appendix headings; 附录回指核数 lists the figure the appendix lacks
+# and never the ones it holds (single figure, range ends, thousands comma, 至 for a dash, trailing .0).
+SPAN_NAMES = '| # | 名字 | 不许用 |\n|---|---|---|\n| 1 | 超大云厂 | 巨头 |\n'
+SPAN_BODY = ('# 标题\n\n美元融资成本在九月抬升，推算见附录1。我们估计直接回流约$14.5bn、约占收入3.4%，区间$20–23bn，'
+             '推算见附录1。市值以$3,634bn为分母，冲击约−10%至−25%（见附录1）。上沿$31.0bn见附录1。'
+             '另一处约$7bn见附录9。\n\n'
+             '| 项目 | 说明 |\n|---|---|\n| 巨头 | 走阔；利率下行，估计见附录1：约$99bn |\n\n')
+SPAN_APPX = ('## 附录1 推算链\n\n直接回流$14.5bn，2028财年$20–23bn，分母$3634bn，冲击−10%至−25%，上沿$31bn。'
+             '巨头的说法不用；附录里的分号不算。\n\n| 估计项 | 值 |\n|---|---|\n| 回流 | $14.5bn |\n\n'
+             '## 附录2 巨头一览\n\n本附录不含数。见附录1的$14.5bn与$5bn。\n')
+
+# (figure in the body, text of 附录1, the figures reported missing)
+SIGN_CASES = (
+    ('2%', '−2%', ['2%']), ('−2%', '2%', ['−2%']), ('$5bn', '−$5bn', ['$5bn']), ('−$5bn', '$5bn', ['−$5bn']),
+    ('10%至25%', '−10%至−25%', ['10%至25%']), ('-2%', '0–2%', ['-2%']), ('−0%', '0–2%', ['−0%']),
+    ('−2%', '-2%', []), ('－2%', '−2%', []), ('–2%', '‑2%', []), ('−$5.0bn', '$−5bn', []), ('−US$5bn', '-$5bn', []),
+    ('−10%至−25%', '−10%，或−25%', []), ('−25%', '−10%-−25%', []), ('-2%至3%', '−2%～3%', []),
+    ('2%', '0–2%', []), ('2%', '0-2%', []), ('3−5%', '3%至5%', []), ('3 – 5%', '3-5%', []), ('$20−23bn', '$20bn–$23bn', []),
+    ('8%', '5bps-8%', []), ('12%', '10倍–12%', []), ('$8bn', '5bn-$8bn', []), ('$10bn −2%', '$10bn，−2%', []),
+    ('$10bn -2%', '$10bn，2%', ['-2%']),
+)
+
+
+def selftest_skeleton():
+    print('== v4.10 骨架与注解线索自检（只在 --clarity 下出，只报不拦）')
+    text = ('# 题\n\n导语第一句。第二句。\n\n## 1 甲\n\n甲段首句，答甲。后一句。\n\n【图片占位】\n\n图1 甲的读数\n\n口径：合并。来源：年报。\n\n'
+            '图1显示甲在涨。再一句。\n\n| a | b |\n|---|---|\n\n```\n代码。\n```\n\n### 1.1 乙\n\n乙段首句。\n\n补充：另一口径。\n\n## 2 丙\n\n')
+    r = analyze(text, 'skeleton', clarity=True)
+    d = analyze(text, 'skeleton')
+    got = [(s['title'], s['depth'], [p['first'] for p in s['paragraphs']]) for s in r['skeleton']]
+    good = got == [('导语', 0, ['导语第一句。']), ('1 甲', 0, ['甲段首句，答甲。', '图1显示甲在涨。']), ('1.1 乙', 1, ['乙段首句。']),
+                   ('2 丙', 0, [])] and '  1 甲（2 段）' in render(r)
+    good &= 'skeleton' not in d and '骨架' not in render(d) and r['exit_code'] == d['exit_code'] == 0
+    print('  %s 骨架：标题分层、段首句与段数；图表题、口径、占位、表格、代码不算段；默认模式没有' % ('通过' if good else '不通过'))
+    ok = good
+    long_ = '长' * 31
+    cases = [('定义句', 1, '这里的“净供给”指扣掉到期之后的部分。'), ('定义句', 1, '把发行减去到期，就是净供给。'),
+             ('定义句', 0, '净供给（发行减去到期）在涨。'), ('括注过长过密', 1, '供给在涨（%s）。' % long_),
+             ('括注过长过密', 0, '供给在涨（%s）。' % long_[1:]), ('括注过长过密', 1, '甲（一）、乙（二）、丙（三）都在涨。'),
+             ('括注过长过密', 0, '甲（一）、乙（二）都在涨。'), ('括注过长过密', 0, '口径：甲（一）、乙（二）、丙（三）。'),
+             # v4.10.1: V27 sources and pointers are not counted, glosses beside them are; a long one still is
+             ('括注过长过密', 0, '甲在涨（据HSBC，11月23日）。乙在涨（Meta 10-Q，2026-09-30）。丙在涨（2026-11-23申报）。丁也是（见1.1）。'),
+             ('括注过长过密', 0, '甲在涨（见第3章）、乙（一）、丙（二）、丁在涨（原文第4页）。'),
+             ('括注过长过密', 1, '甲在涨（据HSBC，11月23日）、乙（一）、丙（二）、丁（三）。'),
+             ('括注过长过密', 1, '甲（数据中心）、乙（商业票据）、丙（锚定美元）都在涨。'),
+             # v4.10.2: the whole bracket is the source or pointer; a condition holding a date is a note
+             ('括注过长过密', 0, '甲在涨（HSBC，2026/11/23）。乙在涨（HSBC，2026-11-23）。丙在涨（HSBC，11月23日）。'),
+             ('括注过长过密', 0, '甲在涨（见附录A）。乙在涨（见上文）。丙在涨（参见图一）。'),
+             ('括注过长过密', 0, '甲在涨（据年报）。乙在涨（SEC申报）。丙在涨（年报原文）。丁在涨（Citi，11月20日、HSBC，11月23日）。'),
+             ('括注过长过密', 1, '甲（仅含11月23日之后到期债券）、乙（仅含11月24日之后到期债券）、丙（仅含11月25日之后到期债券）都在涨。'),
+             ('括注过长过密', 1, '甲（截至9月30日）、乙（截至6月30日）、丙（截至2026-03-31）都在涨。'),
+             ('括注过长过密', 1, '供给在涨（据HSBC，%s）。' % long_),
+             ('括注过长过密', 1, '甲（据%s）、乙（据%s）、丙（据%s）都在涨。' % ((long_[:21],) * 3))]
+    for kind, want, s in cases:
+        c, p = analyze(s, 'x', clarity=True), analyze(s, 'x')
+        good = (c['hazard_counts'][kind] == want and kind not in p['hazard_counts'] and c['exit_code'] == 0
+                and not any(h['kind'] == kind for h in p['hazards']))
+        ok &= good
+        print('  %s 〔%s〕期望 %d，得到 %d｜%s' % ('通过' if good else '不通过', kind, want, c['hazard_counts'][kind], s[:40]))
+    return ok
+
+
+def selftest_spans():
+    print('== v4.9 表格与附录自检（H1 与名字表照查表格、附录；其余项不查并写明；附录回指核数只报）')
+    names = parse_names(SPAN_NAMES, 'outline.md')
+    ok = True
+    base = analyze(SPAN_BODY, 'body', clarity=True)
+    full = analyze(SPAN_BODY + SPAN_APPX, 'full', clarity=True, names=names)
+    body_only = [h for h in full['hard'] if not h.get('span')]
+    good = (body_only == base['hard'] and full['semantic_reviews'] == base['semantic_reviews']
+            and full['metrics'] == base['metrics'] and full['exit_code'] == 0
+            and not any(h['code'] == 'H6' for h in full['hard']))
+    ok &= good
+    print('  %s 正文结论不变、表格与附录的分号不进 H6：硬伤 %s' % ('通过' if good else '不通过',
+                                                   [h['code'] for h in full['hard']] or '无'))
+    sp = full['scope_spans']
+    line = render_scope_line(full)
+    good = (sp['tables'] == 2 and sp['tables_body'] == 1 and sp['tables_appendix'] == 1
+            and [x['title'] for x in sp['appendix_sections']] == ['附录1 推算链', '附录2 巨头一览']
+            and '表格 2 张' in line and '附录1 推算链' in line and 'H6' in line and line in render(full))
+    ok &= good
+    print('  %s 跳过范围写明：%s' % ('通过' if good else '不通过', snippet(line, 50)))
+    ban = [(h['line'], h.get('span')) for h in full['hazards'] if h['kind'] == '名字表禁用词']
+    want = [(7, 'table'), (11, 'appendix'), (17, 'appendix')]
+    good = ban == want and full['hazard_counts']['名字表禁用词'] == 3
+    ok &= good
+    print('  %s 名字表禁用词读表格单元格、附录正文与附录标题：%s（期望 %s）' % ('通过' if good else '不通过', ban, want))
+    for label, extra in (('附录表格单元格', '| 来源 | 〔notes.md〕 |\n|---|---|\n'), ('附录正文', '数据见〔L120〕。\n')):
+        r = analyze(SPAN_BODY + SPAN_APPX + '\n' + extra, label, clarity=True)
+        d = analyze(SPAN_BODY + SPAN_APPX + '\n' + extra, label)
+        hit = [h for h in r['hard'] if h['code'] == 'H1']
+        good = (len(hit) == 1 and hit[0]['span'] == ('table' if '|' in extra else 'appendix')
+                and r['exit_code'] == 1 and d['exit_code'] == 1 and '〔%s〕' % ('表格' if '|' in extra else '附录')
+                in render(r))
+        ok &= good
+        print('  %s %s里的内部标签是 H1 硬伤（两种模式退出码 %d/%d）' % ('通过' if good else '不通过', label,
+                                                         d['exit_code'], r['exit_code']))
+    ar = full['appendix_refs']
+    got = [(h['line'], h['appendices'], h['missing'], h['absent_appendices']) for h in ar['items']]
+    want = [(3, [1], ['3.4%'], []), (3, [9], ['$7bn'], [9]), (7, [1], ['$99bn'], []), (19, [1], ['$5bn'], [])]
+    good = (got == want and ar['pointer_sentences'] == 7 and ar['missing'] == 4 and full['exit_code'] == 0
+            and '未见 3.4%' in render(full) and '文中没有附录9' in render(full))
+    ok &= good
+    print('  %s 附录回指核数：%s（期望 %s），退出码 %d' % ('通过' if good else '不通过', got, want, full['exit_code']))
+    # a leading minus is part of the figure, in any of its forms; a dash between two figures is a range mark
+    bad, n_fig = [], 0
+    for body, appx, want in SIGN_CASES:
+        r = analyze('# 标题\n\n变动为%s，见附录1。\n\n## 附录1 推算\n\n变动为%s。\n' % (body, appx), 'sign', clarity=True)
+        got = [f for h in r['appendix_refs']['items'] for f in h['missing']]
+        n_fig += r['appendix_refs']['figures']
+        if got != want or r['exit_code'] != 0:
+            bad.append((body, appx, got, want, r['exit_code']))
+    good = not bad and n_fig >= len(SIGN_CASES)
+    ok &= good
+    print('  %s 附录回指核数的负号与区间号：%d 例%s' % ('通过' if good else '不通过', len(SIGN_CASES),
+                                            '' if good else '，不符 %s（读到 %d 个数）' % (bad, n_fig)))
+    plain = analyze('一句话。\n', 'plain', clarity=True)
+    good = (render_scope_line(plain) == '表格与附录：无表格、无附录。' and render_appendix_refs(plain) == ''
+            and plain['exit_code'] == 0)
+    ok &= good
+    print('  %s 无表格、无附录时只留一行：%s' % ('通过' if good else '不通过', render_scope_line(plain)))
+    return ok
+
+
 def selftest(letters, clarity=False):
     ok = True
     print('== 规则自检（合成样例：H1/H5/H6 保留硬伤，H2–H4 转语义复核）' if clarity else
@@ -2153,8 +2965,13 @@ def selftest(letters, clarity=False):
         ok &= selftest_h9()
         print()
     ok &= selftest_h10_snr()
+    ok &= selftest_lead()
     print()
     ok &= selftest_hazards()
+    print()
+    ok &= selftest_spans()
+    print()
+    ok &= selftest_skeleton()
     print()
     for fn in EXEMPLARS:
         p = os.path.join(CORPUS_DIR, fn)
@@ -2244,26 +3061,33 @@ def main(argv=None):
     if not os.path.exists(a.file):
         print('找不到文件：%s' % a.file, file=sys.stderr)
         return 2
-    names = None
+    names = outline_text = None
     if a.names:
         if not os.path.exists(a.names):
             print('找不到提纲：%s' % a.names, file=sys.stderr)
             return 2
-        names = parse_names(read(a.names), a.names)
+        outline_text = read(a.names)
+        names = parse_names(outline_text, a.names)
     r = analyze(read(a.file), os.path.basename(a.file), lecture=a.lecture, names=names, clarity=a.clarity,
-                max_para_cjk=a.max_para_cjk)
+                max_para_cjk=a.max_para_cjk, outline_text=outline_text)
     if a.json and a.hazards_only:
         keys = ('file', 'version', 'hazards', 'hazard_counts', 'hazard_skipped',
-                'clause_histogram', 'names_conditional_count', 'names', 'semantic_reviews', 'paragraph_summary')
+                'clause_histogram', 'names_conditional_count', 'names', 'semantic_reviews', 'paragraph_summary',
+                'scope_spans', 'appendix_refs')
         if a.clarity:
-            keys += ('mode',)
+            keys += ('mode', 'lead_clues')
         print(json.dumps(dict((k, r[k]) for k in keys), ensure_ascii=False, indent=2))
     elif a.json:
         print(json.dumps(r, ensure_ascii=False, indent=2))
     elif a.hazards_only:
         print('voice_check v%s｜%s' % (r['version'], r['file']))
+        print(render_scope_line(r))
         print(render_semantic_reviews(r))
         print(render_hazards(r))
+        if r.get('lead_clues'):
+            print(render_lead_clues(r))
+        if render_appendix_refs(r):
+            print(render_appendix_refs(r))
     else:
         print(render(r))
     if a.para_stats and not a.json:

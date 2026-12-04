@@ -57,14 +57,14 @@ Caps: dynamic-workflow `SKILL.md` (Hard lines); models: `shared-protocols/model-
 ### 3.2 Corpus inventory (step 1)
 
 - Search terms and the first wave serve the trunk's direct answer and its rivals first; a lead gets corpus only for the part of the trunk it tests (⑥).
-- `R/inventory.md`: pivotal 10–15, skim at most 15, discards counted by reason; dates marked “(filename)” until the digest confirms the body date. `原件/` keeps PDF twins for figures. `R/cache/` per research-agent `references/collection.md` (Cache every pull; search both directions). `D-Q` files feed the index Q table (ficc-research-kit `SKILL.md` (Data-source routing (first choice order))).
+- `R/inventory.md`: pivotal 10–15, skim at most 15, discards counted by reason; dates marked “(filename)” until the digest confirms the body date. `原件/` keeps PDF twins for figures. After triage and before the digest wave, T0 or a builder (never a scout; the packet names the output directory as write scope) converts each pivotal PDF whose pull line shows missing figures (k < n, or none referenced) or that has no pull line, or renders its pages where that fails (ficc-research-kit `SKILL.md`, iron rule 8). `R/cache/` per research-agent `references/collection.md` (Cache every pull; search both directions). `D-Q` files feed the index Q table (ficc-research-kit `SKILL.md` (Data-source routing (first choice order))).
 - Done when: the candidates are the union of title/tag queries and body scans; a cross-cutting topic scans the whole library with a subject constraint, near-duplicates removed (ficc-research-kit `references/topic-playbook.md` (Selection rules)); the search terms include “制度与监管变化” (rule revisions, exemption letters, accounting standards, filings); a fetchable primary source is fetched, not waited for in a bank's citation; the old version's source chain is in the inventory; a missing document's reason is established before it enters the gaps; a guide is an index, not evidence.
 - Never read the library over SMB; use ficc-research-kit's fast path.
 
 ### 3.3 Digests (step 2)
 
 - The wave's COMMON file carries `references/digest-extra-fields.md` and ficc-research-kit `PACKET-STANZA.md`; each packet, the source, its register rows, the views being formed, for an update the old version's judgments (COUNTER-CASE attacks them), the trunk question and the role of the question it serves.
-- Done when: every load-bearing figure records the extra fields in full, once; when all are in, T0 counts which digests changed the old version's conclusions.
+- Done when: every load-bearing figure records the extra fields in full, once; each pivotal digest carries its `原图｜` lines; a fresh digester has opened each `图未读｜` page, or its line says why it cannot be opened; when all are in, T0 counts which digests changed the old version's conclusions.
 
 ### 3.4 Map (step 3)
 
@@ -110,7 +110,7 @@ Caps: dynamic-workflow `SKILL.md` (Hard lines); models: `shared-protocols/model-
 ### 3.8 Handoff (step 7)
 
 - The card heads the index (`references/handoff.md` 2); outline and index are posted without waiting for approval (FICCOutline 4.2).
-- Exit, per the acceptance items: ① outline only: `work.py settle` after verifying delivery. ② Finished draft: record “研究阶段已完成”, do not settle, and from ficc-voice relay step ③ (`references/handoff.md` 3) dispatch a fresh `ficc-conductor` for each wave of the writing phase (relay, check wave, close), each started from the card and `conductor-progress.md`; settle after the draft is delivered (first-secretary `references/control-policy.md` (WORK-01)).
+- Exit, per the acceptance items: ① outline only: `work.py settle` after verifying delivery. ② Finished draft: record “研究阶段已完成”, do not settle, and from ficc-voice relay step ② (`references/handoff.md` 3) dispatch a fresh `ficc-conductor` for each wave of the writing phase (relay, check wave, close), each started from the card and `conductor-progress.md`; settle after the draft is delivered (first-secretary `references/control-policy.md` (WORK-01)).
 - At settle, rewrite the line's `next.md` as its current-state card, at most 10 KB, replaced text to `next-history.md` (`shared-protocols/handoff.md` §1).
 - After handoff: a changed judgment changes the tree first and reopens the affected checks (`references/handoff.md` 4); never only the contents and wording, no separate process, no rerun of this skill.
 

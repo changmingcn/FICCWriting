@@ -16,5 +16,18 @@ How to write:
 - Quote the whole sentence: the second half of the same line is often a reversal.
 - When the same institution says different things at different times, record a version chain (date plus original words); do not treat it as a misquote.
 - Two reports from the same house on the same day: tell them apart with a short title each.
-- For what the material does not say, write “原文没说X”; do not write it as a denial, and do not fill in for the original.
+- For what the material does not say, write “原文没说X”; do not write it as a denial, and do not fill in for the original. In a source with figures, look at the figure titles, axis labels and notes first, also before a superlative (最／首次／唯一).
 - Names follow the original's terms; do not coin names.
+
+Figures (charts, diagrams and table images that carry a key point: 宏观脉络, 资金流动脉络, 市场作用机制, 全景数据, 重要变化等等):
+- Open the images themselves (`images/` beside the converted md, or the rendered page); a caption or a `<details>` estimate is not a reading.
+- One line per such figure: `原图｜<图号，如Figure 3>｜<英文图题>｜第<n>页｜<图片路径>｜显示：<一句，带口径>｜数据截至<日期>｜不能读成：<…>`. None: `原图｜无`.
+- A figure not opened: `图未读｜第<n>页｜<图号或图题>｜<原因>`. A bare 图未读 does not count.
+- Text conversion silently drops a docx report's native charts. The rendered page is the original; `word/charts/chart<N>.xml` in the zip is a data anchor for an own redraw, never an image path.
+
+Filings and sell-side tables:
+- A trailing “primarily related to” or “driven by” clause in a filing or CFO commentary: after a change (“increased from … to …”) it explains the change, so record it against that change; after a level it describes that level, so record it against that level; when unclear, quote it and mark the basis unclear.
+- A sell-side coverage or exposure ratio is tied to the same house's model cells (numerator and denominator by row and column); one with no cells behind it is marked “模型未给”.
+- When an exhibit's title and its table differ in basis, recompute one cell, record the table's basis and cite the table.
+- Shares by purchase channel (“bought with X”) are not funders: a share of purchases made with X never names X as who paid.
+- Before tables from a house and an issuer are set side by side, align the house's year label to the issuer's fiscal year (write both labels).

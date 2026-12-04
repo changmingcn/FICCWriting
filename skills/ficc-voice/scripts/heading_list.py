@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""heading_list.py (1.0.0, 2026-11-05) -- the heading list of a draft, read off its FICC outline.
+"""heading_list.py (1.1.0, 2026-11-24; 1.0.0 2026-11-05) -- the heading list of a draft, read off its FICC outline.
 
 Generalises two task build scripts (heading lists of the
 1101/1104 drafts): their node regex wanted a space after the id ('## N1 …'), so '## N1一、…'
@@ -12,6 +12,12 @@ A node has a heading when
       -> the text between the id and 〔标题〕 (a leading ：/: dropped); or else
   (b) its block has a field line '- 〔标题〕text' -> text (trailing 〔…〕 marks dropped);
       '〔标题〕无…' means no heading (e.g. 〔标题〕无（导语）).
+1.1.0 (S15): the no-heading title rule is shared with inline-seat/assemble.py: no_heading_title(title) is
+true for 无 / 无标题 / 无小标题 / 不设标题 / 不设小标题, alone or followed by （…） (…) ： : ， , (FICCOutline.md
+writes both 〔标题〕无（…） and 〔标题〕不设小标题); a title that only starts with 无 or 不设 (无形资产, 不设限) is
+a heading.  is_no_heading(nid, title) adds assemble's N0 rule (the lead never gets a heading there); this
+list still reads (b) lines with the title rule alone, so an N0 that has a 〔标题〕 line stays listed
+(findings_map.py aligns these headings and its callers name the lead with --skip N0).
 Other nodes (〔段群〕, 〔段落〕 without a 〔标题〕 line) have no heading.  The level is the outline
 line's own hashes ('## part', '### （一）', '#### 1.').
 
@@ -41,11 +47,29 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cjk_ids  # noqa: E402
 import outline_slice  # noqa: E402
 
-VERSION = '1.0.0'
+VERSION = '1.1.0'
 MARK_RE = re.compile(r'^(.*?)〔标题〕(?:〔[^〕]*〕)*\s*$')
 FIELD_TITLE_RE = re.compile(r'^\s*(?:[-*+]\s+)?〔标题〕\s*(.*?)\s*(?:〔[^〕]*〕\s*)*$')
-NONE_RE = re.compile(r'^无(?:$|[（(：:，,])')
+NONE_RE = re.compile(r'^(?:无(?:小?标题)?|不设小?标题)\s*(?:$|[（(：:，,])')
+# (nid, 〔标题〕 value, no visible heading?) -- the one case table of is_no_heading, also run by inline-seat/selftest.py
+NO_HEADING_CASES = (
+    ('N1', '无', True), ('N1', '无（接上）', True), ('N1', '无(接上)', True), ('N1', '无：段组', True),
+    ('N1', '无，接上段', True), ('N1', '无标题', True), ('N1', '无小标题（段组）', True), ('N1', '不设标题', True),
+    ('N1', '不设小标题', True), ('N1', '不设小标题（接上）', True), ('N1', ' 不设小标题 ', True), ('N0', '导语', True),
+    ('N1', '无形资产', False), ('N1', '无人机与算力', False), ('N1', '不设限', False), ('N1', '不设防的边界', False),
+    ('N1', '一、外部账户', False), ('N1', '', False))
 TOPIC_RE = re.compile(r'\*\*题目与版次行\*\*[：:]\s*题目“([^”]+)”')
+
+
+def no_heading_title(title):
+    """True for a 〔标题〕 value that means no visible heading: 无 / 无标题 / 无小标题 / 不设标题 / 不设小标题, alone or
+    followed by （…） (…) ： : ， , (never 无形资产 or 不设限)."""
+    return bool(NONE_RE.match((title or '').strip()))
+
+
+def is_no_heading(nid, title):
+    """assemble.py's rule (inline-seat): N0, the lead, gets no heading; any other node none when no_heading_title."""
+    return nid == 'N0' or no_heading_title(title)
 
 
 def headings(text):
@@ -62,7 +86,7 @@ def headings(text):
             f = FIELD_TITLE_RE.match(ln)
             if f:
                 val = f.group(1).strip()
-                if val and not NONE_RE.match(val):
+                if val and not no_heading_title(val):
                     out.append((nd, hashes, val))
                 break
     return out
@@ -194,6 +218,19 @@ def self_test():
         check('no heading at all exits 2', c == 2 and 'no node heading' in e)
         c, o, e = run([os.path.join(tmp, 'missing.md')])
         check('unreadable outline exits 2', c == 2 and 'cannot read' in e)
+        # 1.1.0 (S15): 〔标题〕不设小标题 is no heading (the FICCOutline.md form), 无形资产 stays a heading
+        more = FIXTURE.replace('## 节点编号对照', '### N2.2 （二）〔段落〕\n\n- 〔标题〕不设小标题\n- **主旨**：接上。\n\n'
+                               '### N2.3 （三）〔段落〕\n\n- 〔标题〕无形资产\n- **主旨**：一段。\n\n## 节点编号对照')
+        mp = os.path.join(tmp, 'more-提纲.md')
+        with open(mp, 'w', encoding='utf-8') as fh:
+            fh.write(more)
+        c, o, e = run([mp, '--ids'])
+        check('〔标题〕不设小标题 gives no heading, 〔标题〕无形资产 does (S15)', c == 0 and o.splitlines()[-1] == 'N2.3\t###\t无形资产'
+              and 'N2.2' not in o)
+    bad = [(n, t, w) for n, t, w in NO_HEADING_CASES if is_no_heading(n, t) != w
+           or (n != 'N0' and no_heading_title(t) != w)]
+    check('is_no_heading / no_heading_title: %d shared cases (无 / 无（…） / 不设小标题 / N0 none; 无形资产, 不设限 '
+          'headings)' % len(NO_HEADING_CASES), not bad)
     ok = all(results)
     print('heading_list self-test: %s (%d checks)' % ('PASS' if ok else 'FAIL', len(results)))
     return 0 if ok else 1

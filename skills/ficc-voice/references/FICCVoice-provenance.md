@@ -95,3 +95,7 @@ Development record kept by the author; not included in the public release.
 ## 39 2026-11-21 0→1重构Wave 2：方式乙三卷、唯一活提纲、C/V并入FICCVoice与七份文件归档
 
 ## 40 2026-11-21 0→1重构Wave 4B双审：恢复V32、V29三条用户裁定
+
+## 41 2026-11-25 导语改为读者的全文地图：C03重写，I7、C02、C04、C06、C23与§4.2随改
+
+## 42 2026-11-26 导语写法菜单：C03加选排法一款，C23加对照骨架

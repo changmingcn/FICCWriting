@@ -3,14 +3,14 @@
   "measure": "len(text) of the UTF-8 file",
   "root": "~/.claude",
   "files": {
-    "skills/ficc-voice/FICCVoice.md": 54983,
-    "skills/ficc-voice/FICCOutline.md": 48313,
-    "skills/ficc-voice/FICCStructure.md": 38888,
-    "skills/ficc-voice/references/clarity-acceptance.md": 6500,
-    "agents/ficc-outliner.md": 3961,
-    "agents/ficc-structurer.md": 3252,
+    "skills/ficc-voice/FICCVoice.md": 58626,
+    "skills/ficc-voice/FICCOutline.md": 53740,
+    "skills/ficc-voice/FICCStructure.md": 39552,
+    "skills/ficc-voice/references/clarity-acceptance.md": 7447,
+    "agents/ficc-outliner.md": 4127,
+    "agents/ficc-structurer.md": 3341,
     "agents/ficc-composer.md": 3119,
-    "agents/ficc-writer.md": 3605
+    "agents/ficc-writer.md": 3797
   },
   "history": [
     {
@@ -570,6 +570,160 @@
         "skills/ficc-voice/FICCVoice.md": [
           54971,
           54983
+        ]
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "reason": "User ruling 2026-11-24/25: the lead as the reader's map (C03, O76, O08, O10, O20, O84, O86, C23, A01 lead-first read; ficc-writer N0 duty line); panel 2026-11-26. User 2026-11-25: “导语不是简单重复正文章节的内容，而是对全文的脉络进行梳理，强调重点和机制，使得读者读完导语之后，进入下文，阅读更多内容的时候，能够对这些内容的意义有明确的了解。” Caps set to the measured merged sizes; no unrelated clause was cut to make room; record: references/dev-notes.md 65; review round 1 fixes (W3: O10 答于 target, O20, §4.2 lead-patch exception, V26 pointer, ficc-writer siblings' conclusions) folded in, caps again the measured sizes",
+      "changes": {
+        "skills/ficc-voice/FICCVoice.md": [
+          54983,
+          56746
+        ],
+        "skills/ficc-voice/FICCOutline.md": [
+          48313,
+          50952
+        ],
+        "skills/ficc-voice/references/clarity-acceptance.md": [
+          6500,
+          7123
+        ],
+        "agents/ficc-writer.md": [
+          3605,
+          3728
+        ]
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "reason": "User 2026-11-26: “我认为事前约束应该多一点，如果事前的指导太少，完全依靠事后的审查，会形成大量的返工。事前约束可能缺乏想象力一点，但是我们可以给多种选择，让模型自己选。” then “开始吧”. Lead-pattern menu references/lead-patterns.md (P1–P7) wired in: C03 choose-the-pattern clause, C23 skeleton check, O76 排法 row, O84 Z-PARA N0 branch (no 排法 row or number not in the menu), template 排法 row; ficc-outliner build mode picks 排法 first. Caps set to the measured merged sizes; no unrelated clause cut; record: references/dev-notes.md 66; review round 1 fixes (F1: C03 and O76 name the menu items patterns, C23 and ficc-structurer's check mode point to the menu section, O84 Z-LEAD? adds the 排法 warnings, template N0 shows P7, ficc-writer's N0 pack lists the chosen section) folded in, caps again the measured sizes",
+      "changes": {
+        "skills/ficc-voice/FICCVoice.md": [
+          56746,
+          57282
+        ],
+        "skills/ficc-voice/FICCOutline.md": [
+          50952,
+          51485
+        ],
+        "agents/ficc-outliner.md": [
+          3961,
+          4032
+        ],
+        "agents/ficc-structurer.md": [
+          3252,
+          3314
+        ],
+        "agents/ficc-writer.md": [
+          3728,
+          3808
+        ]
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "reason": "User 2026-11-29 approved the NVDA-task skill changes (“现在开一个技能树修改任务做掉”, on the proposal listing A2 and A4): O40 counter-read of the heading list and N0 before relations (A2, also under the user's 2026-11-26 upfront-guidance ruling, SKILL §4 item 17), the quote-date fact note, the holder-move grep in O63 and the appendix-row clause in O84 (A4); no retired duplicate found to house them; four fields: references/dev-notes.md 67; cap set to the measured size",
+      "changes": {
+        "skills/ficc-voice/FICCOutline.md": [
+          51485,
+          51969
+        ]
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "reason": "User ruling FC81 (2026-11-29): “再碰到重要的宏观脉络、资金流动脉络、市场作用机制、描述全景和重要变化的数据等等关键点时，多用图来说明。优先用原始图，自己根据数据画图也可。” Figure decisions on the outline: O92 (§5.6, 配图表 and the node's 图 line), its slots in O31 and the 4.2 template, the O84 gate clause; ficc-outliner build and check modes point to them. No text in either file on figures for it to replace; four fields: references/dev-notes.md 68; caps set to the measured sizes; updated the same day after the review fixes (default figure with four 不设图 reasons, no per-point cap, candidate list, fixed numbers, style-only exemption; repeated text in O31, the template and O84 cut first)",
+      "changes": {
+        "skills/ficc-voice/FICCOutline.md": [
+          51969,
+          53506
+        ],
+        "agents/ficc-outliner.md": [
+          4032,
+          4136
+        ]
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "reason": "User ruling 2026-12-03: “每一句都要考虑与提纲上级节点和同级句子之间的关系”, then “同意，装进技能，再用L4验证”: S18/S74 inference premises, I3/I7/I12/V26, O20, A01 and 4.2; no retired duplicate to house it; four fields: references/dev-notes.md 69; caps set to the measured sizes after the review fixes",
+      "changes": {
+        "skills/ficc-voice/FICCVoice.md": [
+          57282,
+          58632
+        ],
+        "skills/ficc-voice/FICCOutline.md": [
+          53506,
+          53760
+        ],
+        "skills/ficc-voice/FICCStructure.md": [
+          38888,
+          39557
+        ],
+        "skills/ficc-voice/references/clarity-acceptance.md": [
+          7123,
+          7526
+        ],
+        "agents/ficc-writer.md": [
+          3808,
+          3861
+        ],
+        "agents/ficc-structurer.md": [
+          3314,
+          3345
+        ]
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "reason": "User approval 2026-12-04 (“都同意，开工”): layers inside a node (leaf 分担, 段0, 段k.j, V29's two questions, the skeleton read). O23 and S81 retired (live numbers 220→218); repeated text cut first, then the new text added; every file ≤ its size before; caps lowered to the measured sizes; four fields: references/dev-notes.md 70",
+      "changes": {
+        "skills/ficc-voice/FICCVoice.md": [
+          58632,
+          58630
+        ],
+        "skills/ficc-voice/FICCOutline.md": [
+          53760,
+          53749
+        ],
+        "skills/ficc-voice/FICCStructure.md": [
+          39557,
+          39547
+        ],
+        "skills/ficc-voice/references/clarity-acceptance.md": [
+          7526,
+          7447
+        ],
+        "agents/ficc-outliner.md": [
+          4136,
+          4127
+        ],
+        "agents/ficc-structurer.md": [
+          3345,
+          3341
+        ],
+        "agents/ficc-writer.md": [
+          3861,
+          3797
+        ]
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "reason": "Dual-review fixes R1–R7 to the paragraph-layer rules (W3b): V39's three dispositions, C10, V29 and I12 wording, O31, O57, O84, S18 and FICCStructure 6; room came from pointers and descriptions with no duty of their own. Every file stays at or under its size before the 2026-12-04 layers change; caps set to the measured sizes; record: references/dev-notes.md 70",
+      "changes": {
+        "skills/ficc-voice/FICCVoice.md": [
+          58630,
+          58626
+        ],
+        "skills/ficc-voice/FICCOutline.md": [
+          53749,
+          53740
+        ],
+        "skills/ficc-voice/FICCStructure.md": [
+          39547,
+          39552
         ]
       }
     }

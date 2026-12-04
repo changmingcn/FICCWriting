@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""outline_slice.py (2026-10-25; 1.0.1 2026-11-05; 1.1.0 2026-11-11; 1.2.0 2026-11-21) -- slice a FICC outline (<文稿名>-提纲.md) by node id.
+"""outline_slice.py (2026-10-25; 1.0.1 2026-11-05; 1.1.0 2026-11-11; 1.2.0 2026-11-21; 1.3.0 2026-11-26; 1.4.0 2026-11-26; 1.4.1 2026-11-26; 1.5.0 2026-12-03; 1.6.0 2026-12-03; 1.6.1 2026-12-03) -- slice a FICC outline (<文稿名>-提纲.md) by node id.
 
 Outline format: FICCOutline.md 4.2; node ids N-prefixed, dotted, positional (N0 is the root,
 N3.1 sits under N3).  The outline file stays the one home: every slice is printed to stdout
@@ -34,6 +34,54 @@ the wrong 写全处; Z-QUOTE (with --sources NAME=PATH) a 消歧 quote not a ver
 whitespace-normalised, or a source not given; without --sources Z-QUOTE-SKIP.  (f) Z-PARA a heavy node (>5 写全
 facts or any 算式) with no 段k row (段：不拆 does not excuse it), a 段 row citing >5 facts; Z-SIGN (warning) an
 unsigned 算式 row.  Library: gate_findings(text, sources), swap_tokens(text).
+1.3.0 (2026-11-26, the lead as the reader's map: FICCOutline.md O08, O10, O76, O84) reads the card's
+'为何重要：<…>@<出处>' line (card.why: text, source after the first '@', inferred when 推定 is written, none when
+未给) and the Q cell '｜答于：<节点号>' (answered_at).  Gates: Z-Q also a 答于 missing or naming no node block; Z-PARA
+also N0 over three or more parts (its children) with no 段k row (段：不拆 included); (g) Z-LEAD? (warnings, exit code
+unchanged, no threshold): two or more N0 段k rows whose cited facts (写全处N… note, else the fact's 写全 owner) each
+sit in one top-level part; a top-level part (附录/出处 parts aside) that no N0 段k row names (id, heading or 〔标题〕
+text, 第k章/第k部分) or cites; an N0 判断 holding a ；-list.  Library: lead_findings(nodes, owners), parse_why(text).
+1.3.1 (2026-11-26, review round 1): Z-Q also a 答于 naming N0 or a heading-only node (children and 展开 holding
+不设开头段), and Z-Q? (warning) a 答于 naming two or more nodes (only the first gets the criteria); the 答于-missing
+hint adds the N0 re-plan by O76.  Parts: N0's trunk parts are its children less those headed 附录, 出处, 参考文献 or
+参考资料 (heading or 〔标题〕, after the id and any 第k章/k、 numbering; PART_SKIP_RE, trunk_parts), one test for
+Z-PARA's N0 part count, Z-LEAD?, pack_node's part map and voice_check's 部.  Z-LEAD? also warns on retired lead
+wording in N0's 展开 or 段 rows (答齐, 度量值至多, 白名单外度量值, 每/一/逐 账|章|部 一句, 各/逐/每 账|章|部 …摘要;
+a match after 不/禁/勿/非/避免 is skipped).
+1.4.0 (2026-11-26, the lead-pattern menu ficc-voice/references/lead-patterns.md) reads a node's '排法：P<n>（理由）' or
+'排法：P<n>＋P<m>（理由）' line (fields: pattern {ids, reason, raw, line}; ids the P<n> tokens before the reason's
+bracket, every P<n> of the line when none stands there, each once, as 'P<int>').  Z-PARA's N0 branch (three or more
+trunk parts) adds two hard findings at 'N0 排法', besides the 段k rows: no 排法 line (or one naming no P<n>), and a P<n>
+that is no '## P<n> ' section of the menu; Z-PARA-SKIP (skip) when the menu file is missing.  The menu path is
+--patterns PATH (check-0to1, nodes --check-0to1), default LEAD_PATTERNS (../references/lead-patterns.md beside this
+directory).  Library: lead_pattern_menu(text) -> {choose, patterns {P<n>: section}} (a section runs from its '## '
+heading to the next '#'/'##' heading; pack_node cuts the A0c block with it), read_lead_patterns(path), parse_pattern.
+1.4.1 (2026-11-26, menu review round 1): parse_pattern reads only the selection, the text before the reason (a
+bracket opening with 理由, or a bare 理由 outside brackets): its bracketed notes ((主), (辅), a rejected P<n>) are
+dropped, the P<n> left are the ids (main first), a <…> placeholder leaves none, and no P<n> is ever taken from the
+reason (1.4.0 fell back to the whole line, so '<P号>（不选P7）' read P7); full-width Ｐ and digits read as ASCII.
+Z-LEAD? (warnings) on N0's 排法: no reason, more than two patterns, two entrance patterns (the menu's 选择与混用
+names them: '入口类（P…）'; entry_patterns(menu)).
+1.6.0 (2026-12-03, the paragraph layer) reads '段0：' (a node's opening row) and '段k.j：' (a row one level below 段k,
+still a top-level line).  fields: every para keeps k (an int; the string '2.1' for a 段k.j row) and adds id ('0', '1',
+'2.1'), parent (None; '2' for 段2.1) and depth (0 段0, 1 段k, 2 段k.j, 3 or more is a hard error); all three None for
+段：不拆.  A 分担 item may end in →段k (child '段1').  Gates: Z-SHARE also a leaf (no child, not N0) with two or more
+top rows 段k (k>=1): the 分担 row maps each of them, roles 主干 or 链环 only, never 段0 or 段k.j, three cells 无.  Z-PARA
+also a 段k.j without its 段k row, a row deeper than 段k.j, a first 段k.j whose 接前 does not name 段k, a top row below N0
+whose 接前 reads 解说, two or more 主干 rows without 段0, a 段0 citing a fact that is not a 回指.  Z-GIST a 判断 holding a
+semicolon.  Warnings: Z-SHARE? (three or more top rows, the later ones all 承接, 并列·附加 or 承段0), Z-DEPTH? (more than
+five top rows, no 段k.j).  chain without --path is the position card (below); skeleton prints the headings, 判断, 分担 and
+paragraph claims as an indented tree.
+1.6.1 (2026-12-03, the dual review of 1.6.0): the position card keeps N0's 限 and 性质与把握 and the 下游禁改边界 of the
+parent's 接前.  Z-SHARE reads the items of any leaf 分担, one top row included, and the whole role (链环/卫星 is refused).
+Z-PARA also: 段0 not first, a number used twice, a 段k.j outside its 段k's group, a first 段k.j whose 接前 does not open on
+段k, a 段 line no reader takes (indented, 段2-1, 段２, 段3（…）：; 1.6.0 only warned), 段：不拆 beside numbered rows; pack_node
+refuses the last two (para_plan_faults).  check-0to1 --for-nodes ID …: on an outline older than 1.6.0 the gates of 1.6
+(leaf Z-SHARE, these Z-PARA, Z-GIST) are hard on the named nodes and warnings (Z-SHARE?, Z-PARA?, Z-GIST?) elsewhere; every
+other gate holds for the whole tree.
+1.6.2 (2026-12-03, the re-read of 1.6.1): any bullet opening on 段 and a digit, or on 段：不拆, that no reader takes is refused,
+whatever stands between the number and the colon (段2.1【限定】：, nested brackets).  Only a top row 段k is the plan a heavy
+node or the lead needs; an orphan 段1.1 is none.
 
 Usage:
   outline_slice.py nodes OUTLINE [--check] [--closes]
@@ -48,10 +96,14 @@ Usage:
                                                 N0 (CLOSE-WAIVED-ROOT), one per block (CLOSE-DUPLICATE); exit 2
   outline_slice.py node OUTLINE ID [ID ...]     those node blocks verbatim, in document order
   outline_slice.py chain OUTLINE ID [ID ...] [--path [N]]
-                                                ancestors of ID (root first, ID excluded).  Default: per
-                                                ancestor the heading, its own 〔标题〕 line (dropped when it
-                                                repeats the heading text, enclosing 《》 ignored) and its 任务
-                                                line, in document order; nothing else.
+                                                ancestors of ID (root first, ID excluded).  Default, the position
+                                                card (1.6.0): after the usage line, the direct parent in full
+                                                (heading, its own 〔标题〕 line unless it repeats the heading, enclosing
+                                                《》 ignored, 主旨 without its 因 slot, 任务, the 下游禁改边界 of its
+                                                接前, the whole 分担 row and the item this node carries), N0 farther up
+                                                as its heading and 主旨 without 因, other ancestors only for a 收尾 line
+                                                this unit writes; then one line for the sibling before and after each
+                                                id.  Neither 主旨 is cut to a length: its 限 governs the node.
                                                 --path: after a usage line, per ancestor the heading; the
                                                 〔标题〕 line as above; for N0 and for an ancestor with no
                                                 〔标题〕 or only '〔标题〕无…', '- 主旨（开头）：' (asides cut,
@@ -78,17 +130,24 @@ Usage:
                                                 those node blocks or files; 'kept K of N rows' on stderr
   outline_slice.py view OUTLINE                 brief view: heading, 〔标题〕, **主旨**, 任务：, 顺序：,
                                                 关系：, 收尾： lines of every node
+  outline_slice.py skeleton OUTLINE [ID ...]    the outline's skeleton, indented by tree depth: node id and 〔标题〕,
+                                                主旨 判断, 分担 (element→endpoint·role), then the claims of 段0, 段k and,
+                                                one step further in, 段k.j; no facts, 算式, 消歧 or 标注
   outline_slice.py fields OUTLINE [ID ...]      JSON on stdout (always JSON): version, outline, tree_rev, material_rev,
                                                 card, edges, edge_conflicts, renumber, nodes {id: heading, line, parent,
                                                 children, gist, task, order, follows, edges, share, expand, close, title,
-                                                facts, derivations, disambig, paras, legacy}; no ids = every node
-  outline_slice.py check-0to1 OUTLINE [--sources NAME=PATH ...] [--json]
+                                                facts, derivations, disambig, paras, legacy, pattern}; no ids = every
+                                                node
+  outline_slice.py check-0to1 OUTLINE [--sources NAME=PATH ...] [--patterns MENU] [--for-nodes ID ...] [--json]
                                                 the pre-prose gates: one line per finding 'CODE where: why
                                                 (line N)' (where = node, Q, edge id or sorted key, 'N1.2 段2',
                                                 fact anchor, '-'), or --json: a list of {code, sev, where, why,
                                                 line}, sev hard / warn / skip; counts on stderr; exit 2 on any
-                                                hard finding.  Also `nodes OUTLINE --check-0to1 [--sources …]`:
-                                                the node rows (and --check/--closes lines), then the findings
+                                                hard finding.  Also `nodes OUTLINE --check-0to1 [--sources …]
+                                                [--patterns …]`: the node rows (and --check/--closes lines), then
+                                                the findings.  --patterns: the lead-pattern menu Z-PARA checks
+                                                N0's 排法 against (default LEAD_PATTERNS).  --for-nodes (after the
+                                                outline): the nodes to be written now, on an older outline (1.6.1)
   outline_slice.py --self-test                  synthetic fixture, assertions for every subcommand
                                                 (--selftest is an alias, K-OS-2)
   outline_slice.py --version
@@ -96,7 +155,7 @@ Usage:
 Exit codes: 0 ok; 2 unknown id, a node block without a **主旨** line (nodes --check), duplicate
 node ids (nodes --check), a close finding (nodes --closes), N after --path not an integer >= 1,
 no name table (names), unreadable file (fields and --sources included), a hard gate finding (check-0to1, nodes
---check-0to1), a bad --sources entry or --sources without --check-0to1; 1 a failed self-test.
+--check-0to1), a bad --sources entry, --sources or --patterns without --check-0to1; 1 a failed self-test.
 """
 import argparse
 import contextlib
@@ -111,7 +170,7 @@ import unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cjk_ids  # noqa: E402  (sibling module; the one home of the id patterns)
 
-VERSION = '1.2.0'
+VERSION = '1.6.2'
 NODE_RE = cjk_ids.NODE_HEADING_RE
 TREE_END_RE = re.compile(r'^#{1,2}\s+(?!N\d)')          # a non-node '#'/'##' heading ends the tree
 FIELD_RE = r'^\s*(?:[-*+]\s+)?'
@@ -159,7 +218,8 @@ SENT_END_RE = re.compile(r'[。！？][”’」』]*')
 HEAD_MARK_RE = re.compile(r'\s*〔[^〔〕]*〕\s*$')
 GIST_CAP = 200
 CHAIN_USAGE = ('上级链（根在前；只读，不写进正文，“收尾（本单元写…）”一行除外：那一行是本单元要写的收尾）：用它判断本节点在全文里走的是哪一步、材料的哪一面承重、把握度写到哪一档。'
-               '正文只写本节点对父节点的那一步，不重申上级主旨，不解释本节点为什么重要。')
+               '正文要让读者看出本节点这一步对上级判断有什么用，但不重申上级主旨，也不写“这一节很重要”这类话。')
+SIBLING_HEAD = '相邻兄弟（同一父节点下紧挨着的前后节点；只读，用来写清承接，它们的内容不写进本节点）：'
 SEP_RE = re.compile(r'^\s*\|?\s*:?-{2,}')
 ASIDE_RE = re.compile(r'（[^（）]*）|\([^()]*\)|【[^【】]*】|\[[^\[\]]*\]')
 TERM_SPLIT_RE = re.compile(r'[、，,；;/／]')
@@ -289,13 +349,15 @@ def cmd_nodes(a, out):
     text = read(a.outline)
     if a.sources is not None and not a.check_0to1:
         raise SliceError('--sources goes with --check-0to1')
+    if a.patterns is not None and not a.check_0to1:
+        raise SliceError('--patterns goes with --check-0to1')
     sources = parse_sources(a.sources) if a.check_0to1 else None
     blocks = node_blocks(text)
     for nd, head, _ in blocks:
         out.write('%s\t%d\t%s\n' % (nd, depth(nd), head))
     code = nodes_check(a, blocks, out) if (a.check or a.closes) else 0
     if a.check_0to1:
-        code = max(code, emit_findings(gate_findings(text, sources), out))
+        code = max(code, emit_findings(gate_findings(text, sources, a.patterns), out))
     return code
 
 
@@ -544,12 +606,101 @@ def repeats_heading(t, head):
     return unquote(t) == unquote(heading_core(head))
 
 
-def default_lines(entry):
+def default_lines(entry, gist=None):
     """Default chain lines of one ancestor: heading, own 〔标题〕 lines (not repeating the heading) and 任务
     lines, in document order (1.1.0 second part: the path-to-root content sits behind --path)."""
     head, lines = entry
-    return [lines[0]] + [l for l in lines[1:] if TASK_RE.match(l)
-                         or (TITLE_RE.match(l) and not repeats_heading(title_text(l), head))]
+    body = [l for l in lines[1:] if TASK_RE.match(l)
+            or (TITLE_RE.match(l) and not repeats_heading(title_text(l), head))]
+    k = next((i for i, l in enumerate(body) if TASK_RE.match(l)), len(body))
+    return [lines[0]] + body[:k] + ([gist] if gist else []) + body[k:]
+
+
+def gist_text(entry):
+    """The whole 主旨 of a node block, continuation lines joined and the label cut, or None (1.6.0)."""
+    for _, t in top_entries(entry[1]):
+        m = re.match(r'(?:%s)\s*' % GIST_PAT, t)
+        if m:
+            return t[m.end():].strip()
+    return None
+
+
+def node_label(title, head):
+    """'〔标题〕<text>' for a node with a published heading (a 〔标题〕 line that does not read 无, or the mark in its
+    heading), else the heading's own text (1.6.0)."""
+    title = (title or '').strip().strip('*').strip()
+    core = heading_core(head)
+    if title and not title.startswith('无'):
+        return '〔标题〕' + title
+    return '〔标题〕' + core if '〔标题〕' in head and not title else core
+
+
+def short_judgment(entry):
+    """The 判断 slot alone (for a sibling); a 主旨 without slots is cut as gist_opening cuts it."""
+    t = gist_text(entry)
+    if t is None:
+        return ''
+    if '｜' in t:
+        return split_cells(t)[0]
+    t = strip_asides(t).strip()
+    ends = [m.end() for m in SENT_END_RE.finditer(t)]
+    return t[:min(ends[1] if len(ends) >= 2 else len(t), GIST_CAP)]
+
+
+def governing_gist(entry):
+    """The 主旨 line of the position card, for the direct parent and for N0 (1.6.1): whole but for its 因 slot, never cut
+    to a length, so that the claim keeps its 限 and 性质与把握; None without a 主旨."""
+    gist = gist_text(entry)
+    if gist is None:
+        return None
+    slots = split_cells(gist)
+    if len(slots) < 2:
+        return '- 主旨：' + gist
+    return '- 主旨（判断、限、把握）：' + '｜'.join(s for s in slots if cell_value(s, '因') is None)
+
+
+def downstream_bounds(lines):
+    """The 下游禁改边界 a node's 接前 sets for what is written below it (1.6.1), or None (absent, 无 or a placeholder)."""
+    rx = dict(LIVING_RES)['接前']
+    t = next((t for _, t in top_entries(lines) if rx.match(t)), '')
+    m = re.search(r'下游禁改边界(?:\*\*)?\s*[：:]\s*(.+)$', t, re.S)
+    return None if not m or placeholder(m.group(1)) or NIL_RE.match(m.group(1).strip()) else m.group(1).strip()
+
+
+def parent_card(nd, entry, ids):
+    """The direct parent's lines of the position card (1.6.0): heading, 〔标题〕, 主旨 (governing_gist), 任务, the
+    下游禁改边界 of its 接前, the 分担 row whole, and the item(s) the ids carry."""
+    lines = entry[1]
+    out = default_lines(entry, governing_gist(entry))
+    bounds = downstream_bounds(lines)
+    if bounds:
+        out.append('- 下游禁改边界（父节点接前）：' + bounds)
+    share = next((t for _, t in top_entries(lines) if SHARE_LABEL_RE.match(t)), None)
+    if share is not None:
+        out.append('- ' + share)
+        mine = ['%s“%s”%s' % (it['child'], it['element'] or '', '·' + it['role'] if it['role'] else '')
+                for it in parse_share(SHARE_LABEL_RE.sub('', share, count=1))['items'] if it['child'] in ids]
+        if mine:
+            out.append('- 其中本单元担：' + '；'.join(mine))
+    return out
+
+
+def sibling_lines(ids, idx, kids, shown):
+    """One line per neighbour (the sibling right before and after each id under one parent): 〔标题〕 and 判断 (1.6.0).
+    A neighbour that is itself an id or already printed as an ancestor is left out."""
+    out, done = [], set(ids) | set(shown)
+    for nd in ids:
+        sibs = kids.get(ancestors(nd)[-1], []) if nd != 'N0' else []
+        if nd not in sibs:
+            continue
+        i = sibs.index(nd)
+        for lab, x in (('前', sibs[i - 1] if i else None), ('后', sibs[i + 1] if i + 1 < len(sibs) else None)):
+            if x and x not in done and x in idx:
+                done.add(x)
+                j = short_judgment(idx[x])
+                title = next((title_text(l) for l in idx[x][1][1:] if TITLE_RE.match(l)), None)
+                out.append('- %s的%s一节点%s：%s%s' % (nd, lab, x, node_label(title, idx[x][0]), '｜判断：' + j if j else ''))
+    return [SIBLING_HEAD] + out if out else []
 
 
 def duty_line(anc, entry, ids, idx, last):
@@ -621,12 +772,23 @@ def cmd_chain(a, out):
         if path:
             nds = [nd for nd in ids if anc in ancestors(nd)]
             lines = ancestor_lines(anc, idx[anc], nds, kids)
+        elif any(ancestors(nd)[-1] == anc for nd in ids if nd != 'N0'):     # 1.6.0: the position card
+            lines = parent_card(anc, idx[anc], ids)
+        elif anc == 'N0':
+            g = governing_gist(idx[anc])
+            lines = [idx[anc][1][0]] + ([g] if g else [])
+        elif duty:                                                          # farther up: only a 收尾 this unit writes
+            lines = [idx[anc][1][0]]
         else:
-            lines = default_lines(idx[anc])
+            continue
         parts.append('\n'.join(lines + ([duty] if duty else [])))
+    if not path:
+        near_by = sibling_lines(ids, idx, kids, order)
+        if near_by:
+            parts.append('\n'.join(near_by))
     out.write('<!-- ancestor chain of %s, outline_slice.py %s -->\n' % (' '.join(ids), VERSION))
     if parts:
-        out.write((CHAIN_USAGE + '\n\n' if path else '') + '\n\n'.join(parts) + '\n')
+        out.write(CHAIN_USAGE + '\n\n' + '\n\n'.join(parts) + '\n')
     return 0
 
 
@@ -669,8 +831,12 @@ def cmd_view(a, out):
 # The single living outline <文稿>-提纲.md (FICCOutline.md §4.2): a tree head (H1 revisions, question card, edge table,
 # renumber list) and per-node slot lines.  Labels in both spellings; only a node's top-level lines count (R11);
 # cells split on '｜'; placeholder text in <…> is kept raw (a gate decides, W1-O2).
-PARA_PAT = r'段([0-9]*)'
-LIVING_LABELS = ('任务', '顺序', '接前', '分担', '边', '展开', '收尾', '事实', '算式', '消歧', '关系', '标注')
+PARA_PAT = r'段([0-9]+(?:\.[0-9]+)*|)'                                # 1.6.0: 段0, 段k, 段k.j (deeper is read, then refused)
+PARA_LINE_RE = re.compile(r'^\s*(?:[-*+]\s+)?(?:\*\*)?段\s*[0-9０-９]+(?:\s*[.．。\-–—－]\s*[0-9０-９]*)*(?:\*\*)?'
+                          r'\s*(?:（[^（）]*）|\([^()]*\)|〔[^〔〕]*〕)*(?:\*\*)?\s*[：:]'  # a 段 row, read or not (Z-PARA)
+                          r'|^\s*[-*+]\s*(?:\*\*)?段\s*(?:[0-9０-９]|[：:]?\s*(?:\*\*)?\s*不拆)')  # 1.6.2: a bullet, whatever follows
+LIVING_LABELS = ('任务', '顺序', '接前', '分担', '边', '展开', '收尾', '事实', '算式', '消歧', '关系', '标注',
+                 '排法')                                               # 1.4.0: 排法：P<n>（理由） (the lead's pattern)
 GIST_PAT = r'\*\*主旨(?:\*\*\s*[：:]?|[：:]\*\*)|主旨[：:]'
 TITLE_PAT = r'(?:\*\*)?〔标题〕(?:\*\*)?'
 LIVING_RES = ([('title', re.compile(r'^(?:%s)\s*' % TITLE_PAT)), ('gist', re.compile(r'^(?:%s)\s*' % GIST_PAT)),
@@ -678,12 +844,15 @@ LIVING_RES = ([('title', re.compile(r'^(?:%s)\s*' % TITLE_PAT)), ('gist', re.com
               + [(lab, re.compile(r'^%s\s*' % field_label(lab))) for lab in LIVING_LABELS])
 LIVING_FIELD_RE = re.compile(FIELD_RE + r'(?:%s|%s|把握[：:]|%s|%s)' % (
     TITLE_PAT, GIST_PAT, label_pat(PARA_PAT), '|'.join(field_label(x) for x in LIVING_LABELS)))
+SHARE_LABEL_RE = re.compile(r'^%s\s*' % field_label('分担'))
 BULLET_ONLY_RE = re.compile(r'^\s*[-*+]\s+')
 H1_RE = re.compile(r'^#\s')
 Q_RE = re.compile(r'^(?:\*\*)?(Q[0-9]+)(?:\*\*)?\s*｜')
-CARD_LABELS = (('research_q', '研究问题'), ('reader', '目标读者'), ('scope_out', r'范围排除(?:（[^（）]*）|\([^()]*\))?'))
+CARD_LABELS = (('research_q', '研究问题'), ('reader', '目标读者'), ('scope_out', r'范围排除(?:（[^（）]*）|\([^()]*\))?'),
+               ('why', '为何重要'))                                    # 1.3.0: 为何重要：<…>@<出处> (O08)
 Q_CELLS = (('threshold', r'(?:必带判据\s*[：:]\s*)?门槛', False), ('denominator', '分母', False),
-           ('window', '窗口', False), ('misread', '删去后[^：:｜]*', True), ('unresolved', '若?材料未决', True))
+           ('window', '窗口', False), ('misread', '删去后[^：:｜]*', True), ('unresolved', '若?材料未决', True),
+           ('answered_at', '答于', True))                              # 1.3.0: ｜答于：<节点号> (O10)
 EDGE_COLS = (('id', r'ID'), ('ends', '端点'), ('relation', '关系'), ('evidence', '凭据|连接句'), ('status', '状态'),
              ('bounds', '禁写|边界'), ('rev', '版本|判于'))
 EDGE_STATUS = ('已定', '待据', '不成立')
@@ -691,7 +860,8 @@ EDGE_ID_RE = re.compile(r'(?<![A-Za-z0-9_])X[0-9]+(?![A-Za-z0-9_])')
 ARROW = r'(?:→|->|⟶)'
 RENUM_RE = re.compile(r'^\s*[-*+]\s+(?:\*\*)?(' + ID_CORE + ')' + ID_END + r'\s*' + ARROW + r'\s*(' + ID_CORE + ')'
                       + ID_END + r'(.*)$')
-SHARE_ITEM_RE = re.compile(r'^(.*?)\s*' + ARROW + r'\s*(' + ID_CORE + ')' + ID_END + r'\s*(?:[·・•‧]\s*(.*))?$', re.S)
+SHARE_ITEM_RE = re.compile(r'^(.*?)\s*' + ARROW + r'\s*(' + ID_CORE + r'|段\s*[0-9]+(?:\.[0-9]+)*)' + ID_END
+                           + r'\s*(?:[·・•‧]\s*(.*))?$', re.S)       # 1.6.0: a leaf's →段k
 SHARE_CELLS = (('cover_test', '遮住[^：:｜]*'), ('uncovered', '无人担'), ('duplicate', '重复担'),
                ('insufficient', '子项合计仍证不出'))
 REV_MARK_RE = re.compile(r'〔判于\s*([^〔〕]*?)\s*〕')
@@ -799,7 +969,7 @@ def parse_share(text):
             m = SHARE_ITEM_RE.match(c)
             if m:
                 el = m.group(1).strip().strip(QUOTES).strip()
-                out['items'].append(dict(element=el or None, child=m.group(2), role=(m.group(3) or '').strip() or None))
+                out['items'].append(dict(element=el or None, child=re.sub(r'\s+', '', m.group(2)), role=(m.group(3) or '').strip() or None))
     return out
 
 
@@ -981,8 +1151,14 @@ def parse_disambig(text):
 
 
 def parse_para(k, text):
-    """'段k：<主判断>｜接前：…｜事实：<锚点…>' -> {k, claim, follows, facts, no_split, raw}; '段：不拆（…）' -> no_split."""
-    d = dict(k=k, claim=None, follows=None, facts=[], no_split=False, raw=text)
+    """'段k：<主判断>｜接前：…｜事实：<锚点…>' -> {k, claim, follows, facts, no_split, raw, id, parent, depth}; k is the row
+    number as text ('0', '1', '2.1'; None for a bare 段), kept as an int when whole; '段：不拆（…）' -> no_split."""
+    path = k.split('.') if k else []
+    if path:
+        path = [str(int(x)) for x in path]
+    pid = '.'.join(path) or None
+    d = dict(k=int(pid) if len(path) == 1 else pid, claim=None, follows=None, facts=[], no_split=False, raw=text, id=pid,
+             parent='.'.join(path[:-1]) or None, depth=None if not path else 0 if pid == '0' else len(path))
     t = text.strip()
     if k is None and t.startswith('不拆'):
         d['no_split'] = True
@@ -1015,8 +1191,7 @@ def living_fields(block_lines, first_line=1):
             if m:
                 k = None
                 if name == 'para':
-                    num = next((g for g in m.groups() if g), '')
-                    k = int(num) if num else None
+                    k = next((g for g in m.groups() if g), '') or None
                 got.setdefault(name, []).append((at, text[m.end():].strip(), k))
                 break
 
@@ -1027,6 +1202,7 @@ def living_fields(block_lines, first_line=1):
         return got.get(name, [])
 
     title = first('title')
+    pat = every('排法')[:1]                                          # 1.4.0: the first 排法 line counts
     edges = []
     for _, t, _ in every('边'):
         if not placeholder(t):
@@ -1041,7 +1217,8 @@ def living_fields(block_lines, first_line=1):
         derivations=[parse_derivation(t, at) for at, t, _ in every('算式') if not t.startswith('无')],
         disambig=[parse_disambig(t) for _, t, _ in every('消歧')],
         paras=[parse_para(k, t) for _, t, k in every('para')],
-        legacy={'关系': [t for _, t in relation_entries(block_lines[1:])], '标注': [t for _, t, _ in every('标注')]})
+        legacy={'关系': [t for _, t in relation_entries(block_lines[1:])], '标注': [t for _, t, _ in every('标注')]},
+        pattern=parse_pattern(pat[0][1], pat[0][0]) if pat else None)
 
 
 def outside_mask(lines):
@@ -1080,7 +1257,7 @@ def head_entries(lines, mask):
 
 def parse_question(text, line):
     q = dict(id=Q_RE.match(text).group(1), judgment=None, threshold=None, denominator=None, window=None,
-             misread=None, unresolved=None, raw=text, line=line)
+             misread=None, unresolved=None, answered_at=None, raw=text, line=line)
     rest = []
     for c in split_cells(text)[1:]:
         for key, pat, colon in Q_CELLS:
@@ -1092,6 +1269,122 @@ def parse_question(text, line):
             rest.append(c)
     q['judgment'] = rest[0] if rest else None
     return q
+
+
+def parse_why(text, line=None):
+    """'为何重要：<…>@<出处>' (O08, 1.3.0) -> {text, source, inferred, none, raw, line}: the stake before the first '@',
+    the source after it (None without '@'); inferred when 推定 is written, none when the stake or the source reads 未给."""
+    raw = (text or '').strip()
+    body, at, src = raw.partition('@')
+    body, src = body.strip(), src.strip() if at else None
+    return dict(text=body or None, source=src or None, inferred='推定' in raw,
+                none=body.startswith('未给') or (src or '').startswith('未给'), raw=raw, line=line)
+
+
+# 1.4.0: the lead-pattern menu (ficc-voice references/lead-patterns.md): '# Lead patterns（导语排法）', a '## 选择与混用'
+# section, then one '## P<n> <中文名>｜<English name>' section per pattern; a section runs to the next '#'/'##' heading.
+LEAD_PATTERNS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'references',
+                             'lead-patterns.md')
+PATTERN_HEAD_RE = re.compile(r'^##\s+P0*([0-9]+)(?=\s)')
+PATTERN_CHOOSE_RE = re.compile(r'^##\s+选择与混用(?=\s|$)')
+PATTERN_END_RE = re.compile(r'^#{1,2}\s')
+PATTERN_ID_RE = re.compile(r'(?<![A-Za-z0-9])P0*([0-9]+)(?![0-9])')
+PATTERN_WIDTH = str.maketrans('Ｐ０１２３４５６７８９', 'P0123456789')        # 1.4.1: full-width Ｐ and digits
+PATTERN_HOLDER_RE = re.compile(r'<[^<>]*>|＜[^＜＞]*＞')                   # 1.4.1: an unfilled <…> slot
+PATTERN_ROLE_RE = re.compile(r'^\s*为?[主辅](?:排法)?\s*$')                 # 1.4.1: （主）（辅） role tags
+PATTERN_ENTRY_RE = re.compile(r'入口类[（(]([^）)]*)[）)]')                  # 1.4.1: 选择与混用's 入口类（P…）
+
+
+def parse_pattern(text, line=None):
+    """'排法：P<n>（理由：…）' or 'P<n>（主）＋P<m>（辅）（理由：…）' (1.4.0; 1.4.1) -> {ids, reason, raw, line}.
+    Full-width Ｐ and digits read as ASCII.  The selection is the text before the reason: a bracket opening with 理由,
+    or a bare 理由 outside every bracket, and all after it.  Every bracketed note left in the selection (（主）, （辅）,
+    an English name, a rejected P<n>) is dropped, and ids are the P<n> tokens that remain, each once, in order (main
+    first), as 'P<int>'; a selection holding a <…> placeholder has none.  No P<n> is ever taken from the reason or a
+    note.  reason: the text after 理由 (its colon and closing bracket cut), else the last note that is no role tag;
+    None when absent or only a <…> placeholder."""
+    raw = (text or '').strip()
+    s = raw.translate(PATTERN_WIDTH)
+    head, notes, buf, depth, reason, late = [], [], [], 0, None, []
+    for i, ch in enumerate(s):
+        if s.startswith('理由', i) and (depth == 0 or (depth == 1 and not ''.join(buf).strip())):
+            reason = re.sub(r'[）)]\s*[。.]?\s*$', '', re.sub(r'^[\s：:，,]+', '', s[i + 2:])).strip()
+            d, out = depth, []          # 1.4.2: a P<n> written after the reason, outside every bracket, is never read
+            for c2 in s[i + 2:]:
+                if c2 in '（(':
+                    d += 1
+                elif c2 in '）)':
+                    d = max(0, d - 1)
+                elif not d:
+                    out.append(c2)
+            late = ['P%d' % int(x) for x in PATTERN_ID_RE.findall(''.join(out))]
+            buf, depth = [], 0
+            break
+        if ch in '（(':
+            buf += [ch] if depth else []
+            depth += 1
+        elif ch in '）)':
+            if depth:
+                depth -= 1
+                if depth:
+                    buf.append(ch)
+                else:
+                    notes.append(''.join(buf).strip())
+                    buf = []
+        elif depth:
+            buf.append(ch)
+        else:
+            head.append(ch)
+    if depth and buf:
+        notes.append(''.join(buf).strip())
+    head = ''.join(head)
+    ids = [] if PATTERN_HOLDER_RE.search(head) else ['P%d' % int(x) for x in PATTERN_ID_RE.findall(head)]
+    if reason is None:
+        reason = ([x for x in notes if x and not PATTERN_ROLE_RE.match(x)] or [None])[-1]
+    if reason is not None and not re.sub(r'[\s：:，,。.]', '', PATTERN_HOLDER_RE.sub('', reason)):
+        reason = None
+    return dict(ids=list(dict.fromkeys(ids)), reason=reason or None, raw=raw, line=line, late=list(dict.fromkeys(late)))
+
+
+def entry_patterns(menu):
+    """The entrance patterns (1.4.1): the P<n> of the first '入口类（P…）' in the menu's '## 选择与混用' section, as a
+    set of 'P<int>'; empty when the section or the phrase is missing."""
+    m = PATTERN_ENTRY_RE.search((menu or {}).get('choose') or '')
+    return {'P%d' % int(x) for x in PATTERN_ID_RE.findall(m.group(1).translate(PATTERN_WIDTH))} if m else set()
+
+
+def lead_pattern_menu(text):
+    """{'choose': the '## 选择与混用' section or None, 'patterns': {'P<n>': its '## P<n> ' section}} of the menu text
+    (1.4.0).  A section is its heading line through the line before the next '#'/'##' heading, trailing blank lines
+    cut; a repeated heading keeps its first section.  pack_node cuts N0's A0c block with it."""
+    out, key, buf = dict(choose=None, patterns={}), None, []
+
+    def close():
+        body = '\n'.join(buf).rstrip()
+        if key == '选择与混用' and out['choose'] is None:
+            out['choose'] = body
+        elif key and key != '选择与混用':
+            out['patterns'].setdefault(key, body)
+    for ln in (text or '').replace('\r\n', '\n').split('\n'):
+        if PATTERN_END_RE.match(ln):
+            close()
+            m = PATTERN_HEAD_RE.match(ln)
+            key, buf = ('P%d' % int(m.group(1)) if m else '选择与混用' if PATTERN_CHOOSE_RE.match(ln) else None), [ln]
+        elif key:
+            buf.append(ln)
+    close()
+    return out
+
+
+def read_lead_patterns(path=None):
+    """(path, menu or None): the menu at path (default LEAD_PATTERNS, read at call time) parsed by lead_pattern_menu;
+    None when the file is missing or unreadable."""
+    path = path or LEAD_PATTERNS
+    try:
+        with open(path, encoding='utf-8') as fh:
+            return path, lead_pattern_menu(fh.read())
+    except OSError:
+        return path, None
 
 
 def parse_edge_table(lines, mask):
@@ -1143,7 +1436,7 @@ def tree_head(text):
     mask = outside_mask(lines)
     h1 = next((l for l, m in zip(lines, mask) if m and H1_RE.match(l)), '')
     revs = [re.search(p + r'\s*(r[0-9]+)', h1) for p in ('树', '材料')]
-    card = dict(research_q=None, reader=None, scope_out=None, questions=[])
+    card = dict(research_q=None, reader=None, scope_out=None, why=None, questions=[])
     for at, t in head_entries(lines, mask):
         if Q_RE.match(t):
             card['questions'].append(parse_question(t, at))
@@ -1151,7 +1444,7 @@ def tree_head(text):
         for key, pat in CARD_LABELS:
             m = re.match(r'^%s\s*' % label_pat(pat), t)
             if m and card[key] is None:
-                card[key] = t[m.end():].strip()
+                card[key] = t[m.end():].strip() if key != 'why' else parse_why(t[m.end():], at)
                 break
     renumber = []
     for l, m in zip(lines, mask):
@@ -1192,10 +1485,32 @@ def cmd_fields(a, out):
     return 0
 
 
+def cmd_skeleton(a, out):
+    """The skeleton (1.6.0): what each level says and how it splits, for the structure seat's three questions."""
+    text = read(a.outline)
+    nodes = fields_json(text, a.ids)['nodes']
+    base = min([depth(nd) for nd in nodes] or [0])
+    out.write('<!-- skeleton, outline_slice.py %s; the outline file stays the one home -->\n' % VERSION)
+    for nd, f in nodes.items():
+        pad = '  ' * (depth(nd) - base)
+        out.write(('%s%s %s' % (pad, nd, node_label(f['title'], f['heading']))).rstrip() + '\n')
+        pad += '  '
+        if f['gist']['judgment']:
+            out.write('%s主旨·判断：%s\n' % (pad, f['gist']['judgment']))
+        if f['share'] and f['share']['items']:
+            out.write('%s分担：%s\n' % (pad, '｜'.join('“%s”→%s%s' % (
+                it['element'] or '', it['child'], '·' + it['role'] if it['role'] else '') for it in f['share']['items'])))
+        for p in f['paras']:
+            if p['id'] is not None:
+                out.write('%s段%s：%s\n' % (pad + '  ' * max(p['depth'] - 1, 0), p['id'], p['claim'] or ''))
+    return 0
+
+
 # ------------------------------------------------------------------ pre-prose gates (check-0to1, 1.2.0 W1-O2)
 # The pre-prose gates 1-5 (FICCOutline.md §9, FICCStructure.md §7) in machine form, read off fields_json (no second parse).  One finding per defect,
-# {code, sev, where, why, line}: sev hard (exit 2), warn or skip.  Codes: (a) Z-SWAP, Z-SWAP?; (b) Z-DENOM, Z-Q;
-# (c) Z-SHARE; (d) Z-EDGE, Z-EDGE?; (e) Z-FACT, Z-QUOTE, Z-QUOTE-SKIP; (f) Z-PARA, Z-SIGN.  The gates read neither
+# {code, sev, where, why, line}: sev hard (exit 2), warn or skip.  Codes: (a) Z-SWAP, Z-SWAP?; (a2) Z-GIST, Z-GIST?; (b) Z-DENOM, Z-Q, Z-Q?;
+# (c) Z-SHARE; (d) Z-EDGE, Z-EDGE?; (e) Z-FACT, Z-QUOTE, Z-QUOTE-SKIP; (f) Z-PARA, Z-PARA-SKIP (1.4.0), Z-SIGN;
+# (f2) Z-SHARE?, Z-DEPTH? (1.6.0); (g) Z-LEAD?.  The gates read neither
 # 收尾 nor 关系, so the legacy continuation reader (ANY_FIELD_RE) does not touch them.
 METRIC_UNITS = sorted((                         # the one list of metric units (gate a, swap test; FICCOutline.md O20)
     '%', '‰', 'bp', 'bps', 'BP', 'x', 'X', '倍', '亿', '万', '千', '百万', '千万', '兆', 'GW', 'GWh', 'MW', 'MWh',
@@ -1307,15 +1622,192 @@ def quoted(items):
     return '、'.join('“%s”' % x for x in items)
 
 
-def gate_findings(text, sources=None):
+REL_HEAD_RE = re.compile(r'[（(；;。｜]')
+WEAK_REL_RE = re.compile(r'^(?:〔[^〔〕]*〕)?\s*(?:(?:承?(?:段|N)[0-9][^·]*·\s*)?(?:承接|并列\s*·\s*附加)'
+                         r'|承?\s*段\s*0(?![0-9.])\s*(?!\s*[·・•‧]))')          # 1.6.1: 承段0 alone names no relation
+FOLLOWS_MARK_RE = re.compile(r'〔[^〔〕]*〕|｜')
+
+
+def relation_head(t):
+    """The relation a 接前 names: its text before the first bracket, ；, 。 or ｜ (1.6.0)."""
+    return REL_HEAD_RE.split(t or '', 1)[0].strip()
+
+
+def reads_expository(t):
+    """True when a 接前 names the relation 解说 (并列·解说, 段2·解说), not under a prohibition marker (不写成解说)."""
+    return any('解说' in c and not any(m in c[:c.find('解说')] for m in NEG_CAUSAL) for c in _clauses(relation_head(t)))
+
+
+def names_para(t, k):
+    """True when a 接前 is tied to 段k: with its brackets, 〔…〕 marks and ｜ cut, it opens on 段k or 承段k as a whole token
+    (1.6.1).  段2 is neither 段21 nor 段2.1, and 承段1（不是段2） is tied to 段1 only."""
+    t = FOLLOWS_MARK_RE.sub('', strip_asides(t or '')).strip()
+    return bool(re.match(r'(?:承\s*)?段\s*%s\s*(?:$|[·・•‧，,：:；;。])' % re.escape(k), t))
+
+
+def top_paras(f):
+    """A node's top-level paragraph rows 段1, 段2, … (段0 and 段k.j aside)."""
+    return [p for p in f['paras'] if p['depth'] == 1]
+
+
+def opening_facts(p, f):
+    """The pieces of a 段0 row's 事实 that are not a 回指: an unmarked anchor counts by its mode in the node's 事实 lines."""
+    own = dict((k, x['mode']) for x in f['facts'] for k in (x['anchor'], x['id']) if k)
+    bad = []
+    for c in split_cells(p['raw']):
+        v = cell_value(c, '事实')
+        mode = None
+        if v is None or v.startswith('无'):
+            continue
+        for piece in split_top(v):
+            m = FACT_MODE_RE.match(piece)
+            mode = m.group(1) if m else mode
+            x = piece[m.end():].strip() if m else piece
+            a = parse_anchor(re.match(r'[^\s（(]*', x).group(0))
+            if x and not placeholder(x) and (mode or own.get(a['anchor']) or own.get(a['id'])) != '回指':
+                bad.append(x)
+    return bad
+
+
+def leaf_share_findings(nd, f):
+    """[why] for a leaf (no child, not N0; 1.6.0, Z-SHARE).  Two or more top rows need a 分担 that maps every 段k and
+    clears the three cells; the items of a 分担 that stands there are checked whatever the number of rows (1.6.1)."""
+    tops, s = list(dict.fromkeys(p['id'] for p in top_paras(f))), f['share']
+    if nd == 'N0' or f['children']:
+        return []
+    need = len(tops) >= 2
+    if s is None:
+        return ['leaf with %d paragraph rows (%s) has no 分担 row: map the 主旨 to each 段k, 主干 or 链环'
+                % (len(tops), '、'.join('段' + k for k in tops))] if need else []
+    out, bad, named = [], share_cells_bad(s) if need else [], []
+    if bad:
+        out.append(SHARE_CELLS_WHY + '; '.join(bad))
+    for it in s['items']:
+        c, el = it['child'], it['element'] or ''
+        if c == '段0' or (c.startswith('段') and '.' in c):
+            out.append('分担 item “%s”→%s: 段0 and 段k.j take no share, only 段1, 段2, … do' % (el, c))
+            continue
+        if c[1:] not in tops or not c.startswith('段'):
+            out.append('分担 item “%s”→%s names no 段 row of %s (rows: %s)' % (el, c, nd, '、'.join('段' + k for k in tops)
+                                                                         or 'none'))
+            continue
+        if not it['element'] or placeholder(it['element']):
+            out.append('分担 item →%s has an empty or placeholder element' % c)
+        if not re.fullmatch(r'主干|链环', it['role'] or ''):        # 1.6.1: the whole role, so 链环/卫星 is refused
+            out.append('分担 item “%s”→%s is %s: a leaf\'s rows are 主干 or 链环 (what only serves another row goes one '
+                       'level down, 段k.j)' % (el, c, '·' + it['role'] if it['role'] else 'without a role'))
+        named.append(c[1:])
+    lost = [k for k in tops if k not in named]
+    if need and lost:
+        out.append('rows %s carry no 分担 item' % '、'.join('段' + k for k in lost))
+    return out
+
+
+def para_layer_findings(nd, f):
+    """[(where, why)] of the paragraph layer (1.6.0, Z-PARA): 段k.j under its 段k, one level at most, the first one
+    tied to it; no 解说 among the top rows below N0; 段0 where two or more 主干 rows need one, citing no own fact.
+    1.6.1, the rows are written in their order: 段0 first, each number once, 段k.j after its 段k and before the next
+    top row."""
+    out, ids, seen, got, top = [], set(p['id'] for p in f['paras']), set(), [], None
+    for p in f['paras']:
+        if p['id'] is None:
+            continue
+        where = '%s 段%s' % (nd, p['id'])
+        if p['id'] in got:
+            out.append((where, 'a second row is numbered 段%s: each number once in a node' % p['id']))
+        elif p['depth'] == 0 and got:
+            out.append((where, 'stands after 段%s: the opening row comes before every other row' % got[-1]))
+        got.append(p['id'])
+        if p['depth'] == 1:
+            top = p['id']
+        if (p['depth'] or 0) >= 3:
+            out.append((where, 'more than one level below 段%s: one level down is the limit (段k.j); raise the group to '
+                               'its own node' % p['id'].split('.')[0]))
+        elif p['depth'] == 2:
+            up = p['parent']
+            if up == '0' or up not in ids:
+                out.append((where, '段0 takes no sub-rows' if up == '0' else 'has no row 段%s in this node' % up))
+                continue
+            if up != top:
+                out.append((where, 'stands %s: put it after 段%s and before the next top row'
+                            % ('under 段%s' % top if top else 'before 段%s' % up, up)))
+            if up not in seen and not names_para(p['follows'], up):
+                out.append((where, 'is the first row under 段%s and its 接前 “%s” does not name 段%s (段%s·解说, 承段%s)'
+                            % (up, p['follows'] or '', up, up, up)))
+            seen.add(up)
+        elif p['depth'] == 1 and nd != 'N0' and reads_expository(p['follows']):
+            out.append((where, '接前 “%s” makes it explain another row: write it one level down, as 段k.j under the row '
+                               'it serves' % relation_head(p['follows'])))
+        elif p['depth'] == 0:
+            bad = opening_facts(p, f)
+            if bad:
+                out.append((where, '段0 cites %s: an opening row writes no fact in full, only a 回指 or 无' % '、'.join(bad)))
+    tops = set('段' + p['id'] for p in top_paras(f))                 # 1.6.1: rows, not items; two elements on 段1 are one row
+    trunk = set(it['child'] for it in (f['share'] or {}).get('items', []) if it['child'] in tops and it['role'] == '主干')
+    if nd != 'N0' and not f['children'] and len(trunk) >= 2 and '0' not in ids:
+        out.append((nd, '分担 has %d 主干 rows and no 段0: open with “段0：<the judgment and how the rows divide it>｜接前：'
+                        '承节题｜事实：无”' % len(trunk)))
+    return out
+
+
+def unread_paras(lines):
+    """The 段 lines of a node block that top_entries or PARA_PAT does not read (indented, 段2-1, 段２, 段3（…）：, 段3【…】：), as
+    [text]."""
+    para = dict(LIVING_RES)['para']
+    read_at = set(at for at, t in top_entries(lines) if para.match(t))
+    return [BULLET_RE.sub('', l, count=1).strip() for at, l in enumerate(lines[1:], 2)
+            if PARA_LINE_RE.match(l) and at not in read_at]
+
+
+def para_plan_faults(lines, paras):
+    """[why] when a node's 段 rows would not reach the writer as written (1.6.1): a 段 line no reader takes, or a 段：不拆
+    beside numbered rows.  The one test for Z-PARA (hard) and for pack_node, which refuses the node."""
+    out, lost = [], unread_paras(lines)
+    if lost:
+        out.append('%d 段 line(s) not read (%s): a 段k or 段k.j row is an unindented bullet of the node, numbered in ASCII '
+                   'digits, with the colon right after the number' % (len(lost), '、'.join(quoted([x[:12]]) for x in lost)))
+    nums = [p['id'] for p in paras if p['id'] is not None]
+    if nums and any(p['no_split'] for p in paras):
+        out.append('段：不拆 stands beside %s: keep the rows or the waiver, not both' % '、'.join('段' + k for k in nums))
+    return out
+
+
+SHARE_CELLS_WHY = ('分担 must read 无 in 无人担, 重复担 and 子项合计仍证不出 (else add the missing node or narrow the parent '
+                   '主旨): ')
+
+
+def share_cells_bad(s):
+    """What is wrong with the three cells a 分担 row must clear, as a list."""
+    bad = []
+    for lab, key in (('无人担', 'uncovered'), ('重复担', 'duplicate'), ('子项合计仍证不出', 'insufficient')):
+        v = s[key]
+        if v is None:
+            bad.append('%s missing' % lab)
+        elif not NIL_RE.match(v.strip()):
+            bad.append('%s reads “%s”' % (lab, v))
+    return bad
+
+
+def gate_findings(text, sources=None, patterns=None, for_nodes=None):
     """The pre-prose gate findings of a living outline (FICCOutline.md §9 and FICCStructure.md §7; W1-O2) in gate order a-f, document order
-    within a gate.  sources: {document name: text} for the 消歧 quote check, or None (reported as skipped)."""
+    within a gate.  sources: {document name: text} for the 消歧 quote check, or None (reported as skipped).
+    patterns: the lead-pattern menu path N0's 排法 is checked against (1.4.0; None = LEAD_PATTERNS).
+    for_nodes: the node ids the paragraph-layer gates of 1.6 hold hard for (1.6.1; None = every node)."""
     d = fields_json(text)
     nodes, card, edges = d['nodes'], d['card'], d['edges']
     out = []
 
     def add(code, sev, where, why, line=None):
         out.append(dict(code=code, sev=sev, where=where, why=why, line=line))
+
+    if for_nodes is not None:
+        require(nodes, for_nodes)
+
+    def add_new(code, nd, where, why, line):                         # 1.6.1: a hard gate of 1.6 on an outline older than it
+        if for_nodes is None or nd in for_nodes:
+            add(code, 'hard', where, why, line)
+        else:
+            add(code + '?', 'warn', where, why + ' [warning only: %s is not in --for-nodes]' % nd, line)
 
     # (a) Z-SWAP: no metric in a 主旨 判断 or 因 slot (N0 included); a bare number is a warning
     for nd, f in nodes.items():
@@ -1331,6 +1823,18 @@ def gate_findings(text, sources=None):
             if bare:
                 add('Z-SWAP?', 'warn', nd, '主旨 %s carries the bare number %s: swap test (names another object = '
                     'identifier, same object resized = metric, barred)' % (slot, quoted(bare)), f['line'])
+
+    # (a2) Z-GIST (1.6.0): a 判断 holding a semicolon lists instead of judging; Z-GIST? (1.5.0): one that has swallowed
+    # its limits (O20: one short sentence)
+    for nd, f in nodes.items():
+        j = f['gist']['judgment'] or ''
+        if not placeholder(j) and re.search('[；;]', j):
+            add_new('Z-GIST', nd, nd, '主旨 判断 holds a semicolon: one proposition, not a list; the items go to 分担 or 限',
+                    f['line'])
+        n = len(re.findall('[\u4e00-\u9fff]', f['gist']['judgment'] or ''))
+        if n > (150 if nd == 'N0' else 100):
+            add('Z-GIST?', 'warn', nd, '主旨 判断 runs to %d Chinese characters: keep one short sentence, move dates, '
+                'conditions and exceptions to 限, up to its cap' % n, f['line'])
 
     # (b) Z-DENOM / Z-Q: the question card
     qs = card['questions']
@@ -1348,25 +1852,37 @@ def gate_findings(text, sources=None):
                 if blank_cell(q[key])]
         if miss:
             add('Z-Q', 'hard', q['id'], '%s empty, a placeholder or a bare 会/是/无' % '、'.join(miss), q['line'])
+        aa = q.get('answered_at')                                   # 1.3.0: 答于 names the one 写全 node (O10)
+        named = ID_TOKEN_RE.findall(aa or '')
+        if blank_cell(aa):
+            add('Z-Q', 'hard', q['id'], '答于 missing: add ｜答于：<node>, the one node where its answer and 必带判据 '
+                'are written in full (O10); the lead answers it in words, so re-plan N0\'s 段 rows and 展开 by O76',
+                q['line'])
+        elif not named or named[0] not in nodes:
+            add('Z-Q', 'hard', q['id'], '答于 “%s” names no node with a block' % aa, q['line'])
+        elif named[0] == 'N0':                                      # 1.3.1: the criteria never go back to the lead
+            add('Z-Q', 'hard', q['id'], '答于 names N0: name the node below N0 whose body writes the answer and '
+                '必带判据 in full (O10); the lead answers it in words', q['line'])
+        elif heading_only(nodes[named[0]]):                         # 1.3.1: a heading-only node publishes no body
+            add('Z-Q', 'hard', q['id'], '答于 %s is heading-only (展开 says 不设开头段): name a node whose body is '
+                'written (O10)' % named[0], q['line'])
+        if len(named) > 1:                                          # 1.3.1: pack_node reads the first id only
+            add('Z-Q?', 'warn', q['id'], '答于 names %d nodes (%s): only %s gets the full criteria; name one node'
+                % (len(named), '、'.join(named), named[0]), q['line'])
 
     # (c) Z-SHARE: every node with children has a 分担 row that clears the three cells and maps its children
     for nd, f in nodes.items():
         kids, s = f['children'], f['share']
         if not kids:
+            for why in leaf_share_findings(nd, f):                  # 1.6.0
+                add_new('Z-SHARE', nd, nd, why, f['line'])
             continue
         if s is None:
             add('Z-SHARE', 'hard', nd, 'node with children %s has no 分担 row' % '、'.join(kids), f['line'])
             continue
-        bad = []
-        for lab, key in (('无人担', 'uncovered'), ('重复担', 'duplicate'), ('子项合计仍证不出', 'insufficient')):
-            v = s[key]
-            if v is None:
-                bad.append('%s missing' % lab)
-            elif not NIL_RE.match(v.strip()):
-                bad.append('%s reads “%s”' % (lab, v))
+        bad = share_cells_bad(s)
         if bad:
-            add('Z-SHARE', 'hard', nd, '分担 must read 无 in 无人担, 重复担 and 子项合计仍证不出 (else add the missing node '
-                'or narrow the parent 主旨): ' + '; '.join(bad), f['line'])
+            add('Z-SHARE', 'hard', nd, SHARE_CELLS_WHY + '; '.join(bad), f['line'])
         named = []
         for it in s['items']:
             if it['child'] not in kids:
@@ -1398,7 +1914,7 @@ def gate_findings(text, sources=None):
             add('Z-EDGE', 'hard', where, '已定 with an empty or placeholder 连接句凭据', e['line'])
         elif e['status'] == '已定' and causal_word(e['relation']) and '@' not in ev:
             add('Z-EDGE', 'hard', where, '已定 causal/dependency edge (%s) whose 凭据 has no @ anchor: quote one source '
-                'sentence linking both ends, or seal it 待据' % causal_word(e['relation']), e['line'])
+                'sentence linking both ends (an inference that states no cause, funding source or dependency: the anchor of each premise), or seal it 待据' % causal_word(e['relation']), e['line'])
     for c in d['edge_conflicts']:
         rows = [e for e in edges if e['key'] == c['key']]
         pairs = '、'.join('%s %s' % (i, s or '(no status)') for i, s in zip(c['ids'], c['statuses']))
@@ -1414,7 +1930,7 @@ def gate_findings(text, sources=None):
         for where, t in follows:
             if t and not placeholder(t) and causal_word(t) and '@' not in t:
                 add('Z-EDGE', 'hard', where, '接前 names a causal relation (%s) with no @ anchor: paste the linking '
-                    'sentence (凭：@原件锚点) or seal it 待据' % causal_word(t), f['line'])
+                    'sentence (凭：@原件锚点; an inference that states no cause, funding source or dependency: each premise’s anchor) or seal it 待据' % causal_word(t), f['line'])
 
     # (e) Z-FACT: one 写全 owner per fact anchor, every 回指 points at one; Z-QUOTE: 消歧 quotes verbatim in the source
     def fkey(x):
@@ -1466,24 +1982,199 @@ def gate_findings(text, sources=None):
                     % (m['quote'], doc), f['line'])
 
     # (f) Z-PARA: a heavy node (>5 写全 facts, or any 算式) needs 段k rows; a 段 row cites <=5 facts; Z-SIGN warning
+    blocks = index(node_blocks(text))
     for nd, f in nodes.items():
         full = [x for x in f['facts'] if x['mode'] == '写全']
         why = (['%d 写全 facts' % len(full)] if len(full) > 5 else []) + (
             ['%d 算式 row(s)' % len(f['derivations'])] if f['derivations'] else [])
-        ks = [p for p in f['paras'] if p['k'] is not None]
+        ks = top_paras(f)                                            # 1.6.2: 段0 opens and 段k.j serves its 段k, neither is a plan
+        waiver = any(p['no_split'] for p in f['paras'])
         if why and not ks:
-            waiver = any(p['no_split'] for p in f['paras'])
             add('Z-PARA', 'hard', nd, 'heavy node (%s) %s: list 段1…段k rows (<=5 facts each)'
                 % ('、'.join(why), 'claims 段：不拆, which only a light node may' if waiver else 'has no 段k row'),
                 f['line'])
-        for p in ks:
-            if len(p['facts']) > 5:
-                add('Z-PARA', 'hard', '%s 段%d' % (nd, p['k']), '段 row cites %d facts (at most 5)' % len(p['facts']),
+        elif nd == 'N0' and len(trunk_parts(nodes)) >= 3 and not ks:  # 1.3.0: the lead over 3+ parts (O76)
+            add('Z-PARA', 'hard', nd, 'N0 over %d parts %s: plan the lead in 段1…段k rows from its own slots, each '
+                'row one judgment and its relation, never one per part, account or Q (O76)'
+                % (len(trunk_parts(nodes)), 'claims 段：不拆, which the lead over three or more parts may not'
+                   if waiver else 'has no 段k row'), f['line'])
+        if nd == 'N0' and len(trunk_parts(nodes)) >= 3:              # 1.4.0: the lead names its pattern(s)
+            for code, sev, why, line in pattern_findings(f, len(trunk_parts(nodes)), patterns):
+                add(code, sev, 'N0 排法', why, line)
+        for why in para_plan_faults(blocks[nd][1], f['paras']):      # 1.6.1
+            add_new('Z-PARA', nd, nd, why, f['line'])
+        for where, why in para_layer_findings(nd, f):                # 1.6.0
+            add_new('Z-PARA', nd, where, why, f['line'])
+        for p in f['paras']:
+            if p['k'] is not None and len(p['facts']) > 5:
+                add('Z-PARA', 'hard', '%s 段%s' % (nd, p['k']), '段 row cites %d facts (at most 5)' % len(p['facts']),
                     f['line'])
         for dv in f['derivations']:
             if not dv['signed']:
                 add('Z-SIGN', 'warn', nd, '算式 %s is unsigned (签认: %s): a leaf may not use its numbers'
                     % (dv['metric'] or dv['expr'] or '', dv['signer'] or 'none'), dv['line'])
+
+    # (f2) the paragraph layer, warnings (1.6.0)
+    for nd, f in nodes.items():
+        tops = top_paras(f)
+        rest = tops[1:]
+        if len(tops) >= 3 and all(WEAK_REL_RE.match(p['follows'] or '') for p in rest):    # 1.6.1: three rows in all
+            add('Z-SHARE?', 'warn', nd, '%d rows after the first all join by 承接, 并列·附加 or 承段0: nothing says what each does '
+                'for the 主旨; name the real relation or move what only serves another row one level down' % len(rest), f['line'])
+        if len(tops) > 5 and not any((p['depth'] or 0) >= 2 for p in f['paras']):
+            add('Z-DEPTH?', 'warn', nd, '%d rows side by side and none below another: which of them only serve a '
+                'neighbour (段k.j)?' % len(tops), f['line'])
+
+    # (g) Z-LEAD? (1.3.0, warnings only, no threshold): the N0 plan reads as the parts' digest (O76, O84)
+    for k, why in lead_findings(nodes, owners):
+        add('Z-LEAD?', 'warn', k, why, nodes['N0']['line'] if 'N0' in nodes else None)
+    return out
+
+
+# 1.3.1: a top-level part headed 附录, 出处, 参考文献 or 参考资料 (after a node id and any 第k章 / k、 numbering) hangs
+# off the trunk and is no link of the lead's map.  The one test for Z-PARA's N0 part count, Z-LEAD?, pack_node's part
+# map and voice_check's 部 (both import it from here).
+PART_SKIP_RE = re.compile(r'^\s*(?:N\d+(?:\.\d+)*\s*[：:]?\s*)?'
+                          r'(?:第?\s*[\d一二三四五六七八九十]+\s*(?:章|部分|部)?\s*[、.．:：]?\s*)?'
+                          r'(?:附录|出处|参考文献|参考资料)')
+HEADING_ONLY_MARKS = ('不设开头段',)   # inline_common heading_only_marks default: the node publishes its heading only
+# 1.3.1: retired lead wording (the old template line and E3b): answer every Q in the lead, the metric whitelist, one
+# sentence or a digest per account / chapter / part.  Kept narrow; a match right after a negation is skipped.
+RETIRED_LEAD_RE = re.compile(r'答齐|度量值至多|白名单外[^｜；。，]{0,4}度量值|(?:每|一|逐)本?(?:账|章|部分?)一句'
+                             r'|(?:各|逐|每)本?(?:账|章|部分?)[^｜；。，（(]{0,6}摘要')
+RETIRED_NEG_RE = re.compile(r'(?:不|禁|勿|非|避免|不要|不得)[^｜；。，]{0,3}$')
+
+
+def pattern_findings(n0, n_parts, patterns=None):
+    """[(code, sev, why, line)] on N0's 排法 line (1.4.0, Z-PARA's N0 branch over n_parts >= 3 trunk parts): none, or
+    one naming no P<n> before its reason (a <…> placeholder included), is hard; a P<n> with no '## P<n> ' section in
+    the menu is hard; a missing menu is Z-PARA-SKIP.  1.4.1, Z-LEAD? warnings after those: no reason, more than two
+    patterns, two entrance patterns (entry_patterns: the menu's 入口类 list)."""
+    pt = n0.get('pattern')
+    if not pt or not pt['ids']:
+        return [('Z-PARA', 'hard', 'N0 over %d parts %s: pick one lead pattern, or two, from the menu (%s) and write '
+                 '“- 排法：P<n>（理由：…）” before 段1 (O76)'
+                 % (n_parts, 'has no 排法 line' if not pt else '排法 “%s” names no P<n>%s' % (
+                     pt['raw'], ' (a <…> placeholder is no choice)' if PATTERN_HOLDER_RE.search(pt['raw']) else
+                     ' before its reason (a P<n> in the reason or a note is never taken)'),
+                    os.path.basename(patterns or LEAD_PATTERNS)), pt['line'] if pt else n0.get('line'))]
+    ids, warn = pt['ids'], []
+    if pt.get('late'):
+        warn.append(('Z-LEAD?', 'warn', '排法 writes %s after the reason: it is not read; put every pattern before one '
+                     'reason, “P<n>＋P<m>（理由：…）” (O76)' % '、'.join(pt['late']), pt.get('line')))
+    if not pt.get('reason'):
+        warn.append(('Z-LEAD?', 'warn', '排法 %s gives no reason: add “（理由：<the 适用 line this question meets>）” (O76)'
+                     % '＋'.join(ids), pt['line']))
+    if len(ids) > 2:
+        warn.append(('Z-LEAD?', 'warn', '排法 names %d patterns (%s): at most two, a main and a secondary (%s, 选择与混用)'
+                     % (len(ids), '＋'.join(ids), os.path.basename(patterns or LEAD_PATTERNS)), pt['line']))
+    path, menu = read_lead_patterns(patterns)
+    if menu is None:
+        return [('Z-PARA-SKIP', 'skip', 'lead-pattern menu %s not found: 排法 %s not checked' % (path, '＋'.join(ids)),
+                 pt['line'])] + warn
+    bad = [x for x in ids if x not in menu['patterns']]
+    hard = [('Z-PARA', 'hard', '排法 %s %s no “## P<n> ” section of %s (it has %s): name a pattern the menu holds'
+             % ('、'.join(bad), 'is' if len(bad) == 1 else 'are', os.path.basename(path),
+                '、'.join(sorted(menu['patterns'], key=lambda x: int(x[1:]))) or 'none'), pt['line'])] if bad else []
+    ent = [x for x in ids if x in entry_patterns(menu)]
+    if len(ent) >= 2:
+        warn.append(('Z-LEAD?', 'warn', '排法 combines entrance patterns %s: each sets paragraph 1 and where the answer '
+                     'lands; keep one entrance pattern as main, a shape pattern as secondary (%s, 选择与混用)'
+                     % ('＋'.join(ent), os.path.basename(path)), pt['line']))
+    return hard + warn
+
+
+def side_part(f):
+    """True when a top-level node block (fields dict: heading, title) is headed 附录/出处/参考文献/参考资料."""
+    return any(PART_SKIP_RE.match(x or '') for x in ((f or {}).get('heading'), (f or {}).get('title')))
+
+
+def trunk_parts(nodes):
+    """N0's children less the 附录/出处/参考 parts (side_part), in order; [] without N0."""
+    return [k for k in ((nodes.get('N0') or {}).get('children') or []) if not side_part(nodes.get(k))]
+
+
+def heading_only(f):
+    """True when a node with children carries a heading-only mark (不设开头段) in its 展开 line."""
+    return bool((f or {}).get('children')) and any(m in ((f or {}).get('expand') or '') for m in HEADING_ONLY_MARKS)
+
+
+def retired_lead_words(text):
+    """The retired lead phrases in TEXT (RETIRED_LEAD_RE), each once, skipping a match right after a negation."""
+    out = []
+    for m in RETIRED_LEAD_RE.finditer(text or ''):
+        if not RETIRED_NEG_RE.search(text[:m.start()]) and m.group(0) not in out:
+            out.append(m.group(0))
+    return out
+
+
+def _part(nd):
+    return 'N' + nd[1:].split('.')[0]
+
+
+def lead_findings(nodes, owners):
+    """[(where, why)] of the Z-LEAD? clues on N0 (1.3.0; O76, O84): two or more 段k rows whose cited facts each sit
+    in one top-level part; a top-level part (appendix and 出处 parts aside) that no 段k row names (id, 〔标题〕 or
+    heading text, 第k章/第k部分) or cites; a 判断 holding a ；-list.  A fact's part is its 写全处N… note, else the
+    node that writes it in full (owners).  Rows are read only when N0 has 段k rows."""
+    n0, out = nodes.get('N0'), []
+    if not n0:
+        return out
+    kids = trunk_parts(nodes)                                       # 1.3.1: 附录/出处/参考 parts aside
+    rows = [p for p in n0['paras'] if p['k'] is not None]
+    single = []
+    for p in rows:
+        parts = set()
+        for piece in p['facts']:
+            if placeholder(piece):
+                continue
+            m = re.match(r'([^\s（(＝=]*)\s*(.*)$', piece.strip().strip('`'), re.S)
+            anc, note = m.group(1), m.group(2)
+            d = parse_anchor(anc)
+            named = [x for x in ID_TOKEN_RE.findall(note) if x != 'N0']
+            if named:
+                parts.add(_part(named[0]))
+            else:
+                parts |= {_part(o) for o in owners.get(d['id'] or d['anchor'], []) + owners.get(piece.strip(), [])
+                          if o != 'N0'}
+        p['_parts'] = parts
+        if len(parts) == 1:
+            single.append(p)
+    if len(single) >= 2:
+        out.append(('N0 段' + '、段'.join(str(p['k']) for p in single),
+                    '%d 段 rows whose cited facts each sit in one part (%s): a row per part reads as the parts\' digest; '
+                    'rows carry the lead\'s own judgments (O76)' % (len(single), '、'.join(
+                        '段%s→%s' % (p['k'], next(iter(p['_parts']))) for p in single))))
+    if rows:
+        lost = []
+        for i, kid in enumerate(kids, 1):
+            f = nodes.get(kid) or {}
+            head = re.sub(r'^\s*' + re.escape(kid) + r'\s*[：:]?\s*', '', f.get('heading') or '')
+            keys = [x for x in (head.strip(), heading_core(f.get('heading') or '').strip(),
+                                (f.get('title') or '').strip().strip('《》')) if len(x) >= 2]
+            hit = False
+            for p in rows:
+                t = p['raw']
+                ids = [x for x in ID_TOKEN_RE.findall(t) if x != 'N0']
+                if (kid in p.get('_parts', ()) or any(_part(x) == kid for x in ids) or any(x in t for x in keys)
+                        or re.search(r'第\s*%d\s*(?:章|部分|部)' % i, t)):
+                    hit = True
+                    break
+            if not hit:
+                lost.append(kid)
+        if lost:
+            out.append(('N0', 'part %s named or cited by no N0 段 row: the lead\'s map leaves it out (O76: the link '
+                              'each part carries)' % '、'.join(lost)))
+    j = (n0['gist'] or {}).get('judgment') or ''
+    if '；' in j and not placeholder(j):
+        out.append(('N0 判断', 'N0 判断 holds a ；-list (%d items): one proposition, not an inventory (O76, O07)'
+                    % (j.count('；') + 1)))
+    for where, t in [('N0 展开', n0.get('expand') or '')] + [  # 1.3.1: an outline from before the lead-as-map rules
+            ('N0 段%s' % ('' if p['k'] is None else p['k']), p['raw']) for p in n0['paras']]:
+        hits = retired_lead_words(t)
+        if hits:
+            out.append((where, '%s holds retired lead wording %s: the lead answers each Q in words and maps the '
+                               'parts; re-plan N0\'s 段 rows and 展开 by O76' % (where, quoted(hits))))
     return out
 
 
@@ -1515,7 +2206,7 @@ def emit_findings(found, out, as_json=False):
 
 def cmd_check0(a, out):
     text, sources = read(a.outline), parse_sources(a.sources)
-    return emit_findings(gate_findings(text, sources), out, a.json)
+    return emit_findings(gate_findings(text, sources, a.patterns, a.for_nodes), out, a.json)
 
 
 # ------------------------------------------------------------------ self-test
@@ -1857,30 +2548,55 @@ def wave2_checks(tmp, run, check):
     def com(*ids):
         return '<!-- ancestor chain of %s, outline_slice.py %s -->\n' % (' '.join(ids), VERSION)
 
+    def dcom(*ids):                                # 1.5.0: the default chain opens with the usage line too
+        return com(*ids) + CHAIN_USAGE + '\n\n'
+
     def heads(o):
         return [l for l in o.splitlines() if re.match(r'^#{2,6} N', l)]
 
     duty1 = CLOSE_DUTY + 'N1.3；末段收拢甲的三个子节，交给 N2。'
     duty0 = CLOSE_DUTY + 'N3.3；全篇的收尾在丙三。'
-    # P1 default mode
+    # P1 default mode: the position card (1.6.0)
+    sib = '\n' + SIBLING_HEAD + '\n'
     c, o, e = run(['chain', paths['chain'], 'N1.3.2'])
-    check('P1 default chain: heading, 〔标题〕 and 任务 lines only (no usage line, 主旨 opening, 关系, 顺序)', c == 0
-          and o == com('N1.3.2') + '## N0 根\n- 任务：答决策问题。\n\n## N1 一、甲〔标题〕\n- **任务**：立排序依据。\n\n'
-          '### N1.3 段群：甲三\n- **任务：**收束甲。\n')
-    want = (com('N1.1.1') + '## N0 根主旨\n- 〔标题〕样例根标题\n- 任务：答决策问题。\n\n### N1 一、外部账户\n'
-            '- 任务：立排序依据。\n\n#### N1.1 （一）零售定价\n- 任务：分渠道。\n')
-    c, o, e = run(['chain', paths['fixture'], 'N1.1.1'])
-    cb, ob, eb = run(['chain', paths['bold'], 'N1.1.1'])
-    check('P1 default chain: own 〔标题〕 kept, one repeating the heading dropped (K-OS-1); plain and bold 任务',
+    check('P1 default chain (1.6.0): usage line, N0 as heading and 主旨, the parent (heading, 主旨 whole, 任务), no block for '
+          'N1 in between, one line for the sibling before; no 关系, 顺序', c == 0
+          and o == dcom('N1.3.2') + '## N0 根\n- 主旨：根判断第一句（旁注甲（内层））。根判断第二句！根判断第三句。\n\n### N1.3 段群：甲三\n- 主旨：甲三短句。\n'
+          '- **任务：**收束甲。\n' + sib + '- N1.3.2的前一节点N1.3.1：段群：甲三一｜判断：甲三一。\n')
+    c, o, e = run(['chain', paths['fixture'], 'N1.1'])
+    cb, ob, eb = run(['chain', paths['bold'], 'N1.1'])
+    want = (dcom('N1.1') + '## N0 根主旨\n- 主旨：根判断。\n\n### N1 一、外部账户\n- 主旨：%s\n- 任务：立排序依据。\n'
+            % gist_text(index(node_blocks(FIXTURE))['N1']))
+    check('P1 default chain: a 〔标题〕 repeating the heading dropped (K-OS-1); plain and bold 任务; no sibling, no block',
           c == 0 and o == want and cb == 0 and ob == want.replace('- 任务：', '- **任务**：'))
-    c, o, e = run(['chain', paths['rulings'], 'N1.1.1'])
-    check('P1 default chain: 〔标题〕无… kept, 《样稿》 dropped, no 主旨 opening even for N0, placeholder 关系 and 顺序 out',
-          c == 0 and o == com('N1.1.1') + '## N0：样稿\n- 任务：答问题。\n\n## N1 导语〔段群〕\n- 〔标题〕无（导语）\n'
-          '- 任务：给答案。\n\n### N1.1 段群：一\n- 任务：一。\n')
+    c, o, e = run(['chain', paths['fixture'], 'N1'])
+    check('P1 default chain: N0 as the direct parent prints its own 〔标题〕, 主旨 and 任务; the sibling after in one line',
+          c == 0 and o.startswith(dcom('N1') + '## N0 根主旨\n- 〔标题〕样例根标题\n- 主旨：') and '\n- 任务：答决策问题。\n' in o
+          and o.endswith(sib + '- N1的后一节点N2：〔标题〕二、缓冲｜判断：缓冲先到期。\n'))
+    c, o, e = run(['chain', paths['rulings'], 'N1.1'])
+    check('P1 default chain: 〔标题〕无… kept, 《样稿》 dropped, placeholder 关系 and 顺序 out', c == 0
+          and '- 〔标题〕无（导语）\n' in o and '《样稿》' not in o and '- 主旨：根主旨。\n' in o and '关系' not in o
+          and '顺序' not in o)
     c, o, e = run(['chain', paths['chain'], 'N1.2', 'N1.3.1'])
-    check('P1 default chain, several ids: comment line naming them, each ancestor once, root first (R5 kept)', c == 0
-          and o == com('N1.2', 'N1.3.1') + '## N0 根\n- 任务：答决策问题。\n\n## N1 一、甲〔标题〕\n'
-          '- **任务**：立排序依据。\n\n### N1.3 段群：甲三\n- **任务：**收束甲。\n')
+    check('P1 default chain, several ids: comment line naming them, each ancestor once, root first (R5 kept); siblings per '
+          'id, none that is an id or already printed', c == 0
+          and o.startswith(dcom('N1.2', 'N1.3.1') + '## N0 根\n- 主旨：根判断第一句（旁注甲（内层））。根判断第二句！根判断第三句。\n\n## N1 一、甲〔标题〕\n'
+                           '- 主旨：甲的主旨。\n- **任务**：立排序依据。\n\n### N1.3 段群：甲三\n- 主旨：甲三短句。\n'
+                           '- **任务：**收束甲。\n' + sib + '- N1.2的前一节点N1.1：段群：甲一｜判断：甲一甲一')
+          and o.endswith('\n- N1.3.1的后一节点N1.3.2：段群：甲三二｜判断：甲三二。\n') and '后一节点N1.3：' not in o)
+    paths['gated'] = os.path.join(tmp, 'w2-gated-提纲.md')
+    long_limit = '限：' + '；'.join('第%d项限定只在合并口径下成立' % k for k in range(60))          # over 600 characters
+    with open(paths['gated'], 'w', encoding='utf-8') as fh:
+        fh.write(GATED.replace('账期条款第三季度未变，应收增量由N1.2承担｜限：无', '账期条款第三季度未变，应收增量由N1.2承担\n  ｜' + long_limit))
+    c, o, e = run(['chain', paths['gated'], 'N1.2'])
+    up = [l for l in o.splitlines() if l.startswith('- 主旨（判断、限、把握）：')]
+    row = next(l for l in GATED.split('\n') if l.startswith('- 分担：“账期未改”'))
+    check('P1 default chain (1.6.0): the parent 主旨 with slots keeps 限 whole, over 600 characters and on a continuation line, '
+          'and 性质与把握, and drops 因; its 分担 row whole, then the item this node carries; N0 its 判断, 限 and 把握', c == 0
+          and len(up) == 2 and long_limit in up[1] and '性质与把握：披露' in up[1] and '｜因：' not in up[0] + up[1]
+          and '\n' + row + '\n- 其中本单元担：N1.2“应收增量”·链环\n' in o
+          and '### N0 导语\n- 主旨（判断、限、把握）：甲公司2025年末短债可由现金覆盖｜限：见问题卡Q1、Q2｜性质与把握：我们推断·大概率\n\n' in o
+          and o.endswith(sib + '- N1.2的前一节点N1.1：账期｜判断：账期条款未改\n'))
     # P1 --path N
     g = GOLDEN_N132 % VERSION
     top = g.split('## N0 ')[0]
@@ -1916,11 +2632,12 @@ def wave2_checks(tmp, run, check):
     c, o, e = run(['chain', paths['closes'], 'N1.3.1', 'N1.3.2'])
     check('P3 default chain: the unit holding the target\'s last node gets the duty line under each assigning ancestor '
           '(N1 -> N1.3, N1.3 -> N1.3.2, a node with two children)', c == 0
-          and o == com('N1.3.1', 'N1.3.2') + '## N0 根\n- 任务：答问题。\n\n## N1 一、甲〔标题〕\n- **任务**：立甲。\n'
-          + duty1 + '\n\n### N1.3 段群：甲三\n- 任务：甲三。\n' + duty13 + '\n')
+          and o == dcom('N1.3.1', 'N1.3.2') + '## N0 根\n- 主旨：根。\n\n## N1 一、甲〔标题〕\n' + duty1
+          + '\n\n### N1.3 段群：甲三\n- 主旨：甲三。\n- 任务：甲三。\n' + duty13 + '\n')
     c, o, e = run(['chain', paths['closes'], 'N1.1'])
-    check('P3 a unit not holding the target gets no duty line', c == 0 and o == com('N1.1')
-          + '## N0 根\n- 任务：答问题。\n\n## N1 一、甲〔标题〕\n- **任务**：立甲。\n')
+    check('P3 a unit not holding the target gets no duty line', c == 0 and o == dcom('N1.1')
+          + '## N0 根\n- 主旨：根。\n\n## N1 一、甲〔标题〕\n- 主旨：甲。\n- **任务**：立甲。\n' + sib
+          + '- N1.1的后一节点N1.2：段群：甲二｜判断：甲二。\n')
     c, o, e = run(['chain', paths['closes'], 'N1.3.1', 'N1.3.2', '--path'])
     check('P3 --path: the duty line closes the ancestor\'s block, after its edge 顺序 line', c == 0
           and o.startswith(com('N1.3.1', 'N1.3.2') + CHAIN_USAGE + '\n\n') and o.count(CLOSE_DUTY) == 2
@@ -1931,11 +2648,11 @@ def wave2_checks(tmp, run, check):
           '- 任务：立丙。\n')
     c, o, e = run(['chain', paths['closes'], 'N3.1', 'N2.1'])
     check('P3 收尾：不设 prints nothing; a 收尾 naming a node outside its own subtree (N3 -> N2.1) prints nothing', c == 0
-          and o == com('N3.1', 'N2.1') + '## N0 根\n- 任务：答问题。\n\n## N2 二、乙\n- 任务：立乙。\n\n## N3 三、丙\n'
-          '- 任务：立丙。\n')
+          and o.startswith(dcom('N3.1', 'N2.1') + '## N0 根\n- 主旨：根。\n\n## N2 二、乙\n- 主旨：乙。\n'
+                           '- 任务：立乙。\n\n## N3 三、丙\n- 主旨：丙。\n- 任务：立丙。\n' + sib))
     c, o, e = run(['chain', paths['closes'], 'N1', 'N1.3'])
     check('P3 an assigning node that is one of the ids is not printed (its 收尾 travels in the slice)', c == 0
-          and o == com('N1', 'N1.3') + '## N0 根\n- 任务：答问题。\n')
+          and o.startswith(dcom('N1', 'N1.3') + '## N0 根\n- 主旨：根。\n- 任务：答问题。\n' + sib) and CLOSE_DUTY not in o)
 
 
 # Fix round after the change-protocol review (T0 rulings R6-R14, 2026-11-11): edge cases for 收尾 and ids.
@@ -2049,10 +2766,10 @@ LIVING = """# 样例文稿-提纲｜树r3｜材料r2｜截至2026-11-20
 ## 1. 问题与开工必判卡
 - 研究问题：甲公司｜2024–2025年报合并口径｜回款放缓是否压住偿债能力
 - 目标读者：具备FICC基础的专业读者｜读完导语即可启动的决策动作：决定是否调整持仓
-- 开工问（至多4问，每问只作1个判断，生人仅读标题＋N0导语即可答齐，比率型门槛必填分母）：
-  - Q1｜回款放缓是否到了压住偿债的程度｜必带判据：门槛应收占收入20%｜分母营业收入80.0亿元@甲档:L12，新增额不入分母｜窗口2025年报至2026年中报｜删去后会答错什么：会把应收增长误读为收入扩张｜若材料未决：卡在账龄分布，看下期账龄表
+- 开工问（至多4问，每问只作1个判断，比率型门槛必填分母）：
+  - Q1｜回款放缓是否到了压住偿债的程度｜必带判据：门槛应收占收入20%｜分母营业收入80.0亿元@甲档:L12，新增额不入分母｜窗口2025年报至2026年中报｜删去后会答错什么：会把应收增长误读为收入扩张｜若材料未决：卡在账龄分布，看下期账龄表｜答于：N1.2
   - Q2｜短债能否靠现金覆盖｜必带判据：门槛1.0倍｜分母短期借款@甲档:L30｜窗口2025年末
-    ｜删去后会答错什么：会把总现金当成可动用现金｜若材料未决：卡在受限现金，看附注
+    ｜删去后会答错什么：会把总现金当成可动用现金｜若材料未决：卡在受限现金，看附注｜答于：N2.1
 - 范围排除（不做什么）：不评估股价，不做同业比较
 
 ## 2. 名字表
@@ -2133,7 +2850,7 @@ LIVING = """# 样例文稿-提纲｜树r3｜材料r2｜截至2026-11-20
 
 FIELDS_KEYS = ['version', 'outline', 'tree_rev', 'material_rev', 'card', 'edges', 'edge_conflicts', 'renumber', 'nodes']
 NODE_KEYS = ['heading', 'line', 'parent', 'children', 'gist', 'task', 'order', 'follows', 'edges', 'share', 'expand',
-             'close', 'title', 'facts', 'derivations', 'disambig', 'paras', 'legacy']
+             'close', 'title', 'facts', 'derivations', 'disambig', 'paras', 'legacy', 'pattern']
 BOLD_LABELS_RE = re.compile(r'^- (任务|顺序|接前|分担|边|展开|收尾|事实|算式|消歧|段[0-9]*|关系|标注|研究问题|目标读者'
                             r'|范围排除（不做什么）)：', re.M)
 
@@ -2169,7 +2886,7 @@ def living_checks(tmp, run, check):
           and d['card'].get('scope_out') == '不评估股价，不做同业比较' and len(d['card']['questions']) == 2
           and q1 == dict(id='Q1', judgment='回款放缓是否到了压住偿债的程度', threshold='应收占收入20%',
                          denominator='营业收入80.0亿元@甲档:L12，新增额不入分母', window='2025年报至2026年中报',
-                         misread='会把应收增长误读为收入扩张', unresolved='卡在账龄分布，看下期账龄表',
+                         misread='会把应收增长误读为收入扩张', unresolved='卡在账龄分布，看下期账龄表', answered_at='N1.2',
                          raw=ln[at('  - Q1') - 1].split('- ', 1)[1], line=at('  - Q1'))
           and q2.get('threshold') == '1.0倍' and q2.get('denominator') == '短期借款@甲档:L30'
           and q2.get('misread') == '会把总现金当成可动用现金' and q2.get('line') == at('  - Q2'))
@@ -2287,7 +3004,7 @@ def living_checks(tmp, run, check):
     c7, o7, e7 = run(['chain', path, 'N1.2'])
     check('L16 a 1.1.0 outline reads (no revisions, empty card and tables, legacy fields); the template fixture passes '
           'nodes --check --closes and chain', c5 == 0 and d5 is not None and d5['tree_rev'] is None
-          and d5['card'] == dict(research_q=None, reader=None, scope_out=None, questions=[]) and d5['edges'] == []
+          and d5['card'] == dict(research_q=None, reader=None, scope_out=None, why=None, questions=[]) and d5['edges'] == []
           and d5['renumber'] == [] and list(o5) == ['N0', 'N1', 'N1.1', 'N1.1.1', 'N2']
           and o5['N0']['legacy']['关系'] == ['和N1，是呼应。'] and o5['N0']['gist']['judgment'] == '根判断。'
           and o5['N1']['task'] == '立排序依据。' and o5['N1.1']['expand'] == '一段。' and o5['N0']['title'] == '样例根标题'
@@ -2311,9 +3028,10 @@ GATED = """# 闸样例-提纲｜树r2｜材料r1｜截至2026-11-20
 ## 1. 问题与开工必判卡
 - 研究问题：甲公司｜2025年报合并口径｜短债能否靠现金覆盖
 - 目标读者：具备FICC基础的专业读者｜读完导语即可启动的决策动作：决定是否续作
+- 为何重要：续作额度今年到期，短债能否靠现金覆盖决定续作条件（推定）@甲档:L1
 - 开工问（至多4问，每问只作1个判断）：
-  - Q1｜短债能否靠现金覆盖｜必带判据：门槛现金覆盖短债1.0倍｜分母短期借款30.0亿元@甲档:L30，新增额不入分母｜窗口2025年末至2026年中报｜删去后会答错什么：会把总现金当成可动用现金
-  - Q2｜账龄是否拉长｜必带判据：门槛一年以上应收出现增加｜窗口2026年中报｜删去后会答错什么：会把回款放缓当成坏账上升
+  - Q1｜短债能否靠现金覆盖｜必带判据：门槛现金覆盖短债1.0倍｜分母短期借款30.0亿元@甲档:L30，新增额不入分母｜窗口2025年末至2026年中报｜删去后会答错什么：会把总现金当成可动用现金｜答于：N2.1
+  - Q2｜账龄是否拉长｜必带判据：门槛一年以上应收出现增加｜窗口2026年中报｜删去后会答错什么：会把回款放缓当成坏账上升｜答于：N1.2
 - 范围排除（不做什么）：不评估股价
 
 ## 2. 名字表
@@ -2363,6 +3081,7 @@ GATED = """# 闸样例-提纲｜树r2｜材料r1｜截至2026-11-20
 - **主旨**：应收增量来自赊销｜因：E012口径下赊销扩大｜限：分母为营业收入｜性质与把握：我们自算·确定
 - 任务：担N1主旨中“应收增量”这一环
 - 接前：因果·账期延长导致应收增加·凭：@甲档:L41
+- 分担：“增量来自赊销”→段1·主干｜“增量小于收入增量”→段2·链环｜遮住测试：遮住段1则增量没有来源｜无人担：无｜重复担：无｜子项合计仍证不出：无〔判于r2〕
 - 边：X01、X03
 - 事实：写全 E012@甲档:L40、E013@甲档:L12
 - 算式：应收增量＝期末应收12.0亿元@甲档:L40－期初应收9.5亿元@甲档:L38＝2.5亿元｜方向：净流向｜合并口径｜假设：期初未重述｜复算闭合值：2.5亿元｜签认：核对席·2026-11-20
@@ -2390,7 +3109,7 @@ L41 账期由九十天延至一百二十天，应收随之增加；本项仅含�
     范围内应收，不含已转让部分。
 """
 LIVING_GATES = [('Z-SWAP', 'N1.2', 'hard'), ('Z-SWAP', 'N2.1', 'hard'), ('Z-SHARE', 'N1', 'hard'),
-                ('Z-SHARE', 'N2', 'hard'), ('Z-EDGE', 'N1.2—N2.1', 'hard'), ('Z-FACT', 'N1.2', 'hard'),
+                ('Z-SHARE', 'N1.2', 'hard'), ('Z-SHARE', 'N2', 'hard'), ('Z-EDGE', 'N1.2—N2.1', 'hard'), ('Z-FACT', 'N1.2', 'hard'),
                 ('Z-QUOTE-SKIP', '-', 'skip'), ('Z-SIGN', 'N1.2', 'warn'), ('Z-PARA', 'N2.1', 'hard'),
                 ('Z-SIGN', 'N2.1', 'warn')]
 SWAP_TABLE = [  # (slot text, [(token, kind)]) for swap_tokens
@@ -2444,17 +3163,17 @@ def gate_checks(tmp, run, check):
           and 'check-0to1: 0 hard, 0 warnings, 1 skipped' in e2)
     living = put('living-gates-提纲.md', LIVING)
     c, f, e = gate(LIVING, ())
-    check('G2 the W1-O1 fixture (negative whole outline): exit 2, the ten findings in gate order, JSON keys '
+    check('G2 the W1-O1 fixture (negative whole outline): exit 2, the eleven findings in gate order (1.6.0: the leaf N1.2 without 分担), JSON keys '
           '{code, sev, where, why, line}', c == 2 and f is not None
           and [(x['code'], x['where'], x['sev']) for x in f] == LIVING_GATES
           and all(tuple(x) == FINDING_KEYS for x in f) and f[0]['line'] == LIVING.split('\n').index('#### N1.2 应收') + 1
-          and 'X01 已定、X02 待据' in f[4]['why'])
+          and 'X01 已定、X02 待据' in f[5]['why'])
     c, o, e = run(['nodes', living, '--check-0to1'])
     c3, o3, e3 = run(['nodes', clean, '--check-0to1', '--sources', '甲档=' + src])
     c4, o4, e4 = run(['nodes', clean, '--sources', '甲档=' + src])
     check('G3 nodes OUTLINE --check-0to1: node rows, then the finding lines; exit 2 on a hard finding, 0 when clean; '
           '--sources alone refused', c == 2 and o.startswith('N0\t0\t导语\n') and '\nZ-EDGE N1.2—N2.1: X01 已定、X02 待据' in o
-          and o.count('\n') == 7 + 10 and c3 == 0 and o3.count('\n') == 6 and c4 == 2
+          and o.count('\n') == 7 + 11 and c3 == 0 and o3.count('\n') == 6 and c4 == 2
           and 'goes with --check-0to1' in e4)
     got = [(t, swap_tokens(t)) for t, _ in SWAP_TABLE]
     check('G4 swap test: identifiers (ids, years, quarters, FY/H, series, clauses, months, dates) pass; metrics carry '
@@ -2510,7 +3229,8 @@ def gate_checks(tmp, run, check):
           and gate(GATED, ['--sources', '甲档'])[0] == 2 and 'bad --sources entry' in gate(GATED, ['--sources', '甲档'])[2])
     check('G12 Z-PARA: an 算式 node without 段k rows; a 段 row citing 6 facts; 6 写全 facts under 段：不拆',
           trips(mut(('- 段1：应收增量来自赊销｜接前：承节题｜事实：E012@甲档:L40\n- 段2：增量仍小于收入增量｜接前：对照·凭：@甲档:L12'
-                     '｜事实：E013@甲档:L12\n', '')), [('Z-PARA', 'N1.2')], has=['has no 段k row'])
+                     '｜事实：E013@甲档:L12\n', '')), [('Z-SHARE', 'N1.2')] * 2 + [('Z-PARA', 'N1.2')],
+                    has=['names no 段 row of N1.2 (rows: none)', 'has no 段k row'])
           and trips(mut(('｜事实：E021@甲档:L22', '｜事实：E021@甲档:L22、E031、E032、E033、E034、E035')),
                     [('Z-PARA', 'N2.1 段1')], has=['cites 6 facts'])
           and trips(mut(('- 事实：写全 E011@甲档:L41', '- 事实：写全 E011@甲档:L41、E014、E015、E016、E017、E018')),
@@ -2526,6 +3246,376 @@ def gate_checks(tmp, run, check):
     check('G14 the fields contract is untouched by the gates: same top-level and node keys on the gated outline',
           c == 0 and list(fj) == FIELDS_KEYS and all(list(v) == NODE_KEYS for v in fj.get('nodes', {}).values())
           and len(fj.get('nodes', {})) == 6)
+
+
+def lead_checks(tmp, run, check):
+    """1.3.0: 答于 and 为何重要 parsed; Z-Q on a missing or unknown 答于; Z-PARA on N0 over three parts without 段k
+    rows; the three Z-LEAD? clues (warnings, exit 0), each with a negative."""
+    menu = os.path.join(tmp, 'lead-patterns.md')                   # 1.4.0: a small menu, never the shipped one
+    with open(menu, 'w', encoding='utf-8') as fh:
+        fh.write(MENU_FX)
+
+    def gate(text, pats=menu):
+        p = os.path.join(tmp, 'lead-提纲.md')
+        with open(p, 'w', encoding='utf-8') as fh:
+            fh.write(text)
+        c, o, e = run(['check-0to1', p, '--json', '--sources', '甲档=' + os.path.join(tmp, '甲档.txt')]
+                      + (['--patterns', pats] if pats else []))
+        try:
+            return c, json.loads(o)
+        except ValueError:
+            return c, None
+
+    def mut(base, *pairs):
+        t = base
+        for old, new in pairs:
+            if t.count(old) != 1:
+                return ''
+            t = t.replace(old, new)
+        return t
+
+    def trips(text, want, code=2, has=(), pats=menu):
+        c, f = gate(text, pats)
+        return (c == code and f is not None and [(x['code'], x['where']) for x in f] == want
+                and all(any(h in x['why'] for x in f) for h in has))
+    d = fields_json(GATED)
+    w, q1 = d['card']['why'] or {}, d['card']['questions'][0]
+    check('G15 fields: 为何重要 split at the first @ (stake, source, 推定 flag), 答于 read as a Q cell; 未给 reads none',
+          w.get('text') == '续作额度今年到期，短债能否靠现金覆盖决定续作条件（推定）' and w.get('source') == '甲档:L1'
+          and w.get('inferred') is True and w.get('none') is False and q1['answered_at'] == 'N2.1'
+          and parse_why('未给')['none'] is True and parse_why('未给')['source'] is None)
+    check('G16 Z-Q: a Q row without 答于, or a 答于 naming no node block, is hard',
+          trips(mut(GATED, ('删去后会答错什么：会把回款放缓当成坏账上升｜答于：N1.2', '删去后会答错什么：会把回款放缓当成坏账上升')),
+                [('Z-Q', 'Q2')], has=['答于 missing'])
+          and trips(mut(GATED, ('｜答于：N1.2', '｜答于：N9.9')), [('Z-Q', 'Q2')], has=['names no node']))
+    n3 = ('### N3 续作\n- **主旨**：续作条件取决于覆盖是否维持｜因：额度到期｜限：无｜性质与把握：我们推断·大概率\n\n'
+          '### N2 偿债\n')
+    three = mut(GATED, ('“现金覆盖短债”→N2·链环｜', '“现金覆盖短债”→N2·链环｜“续作条件”→N3·卫星｜'),
+                ('### N2 偿债\n', n3))
+    exp = '- 展开：上限600字｜本单元写：全篇导语\n'
+    pick = '- 排法：P1（入口在回款未失速这一现象，镜头是覆盖能否维持）\n'   # 1.4.0
+    rows = exp + pick + ('- 段1：回款未失速而现金仍覆盖短债｜接前：承题｜事实：回指 E012（写全处N1.2）、E021（写全处N2.1）\n'
+                  '- 段2：覆盖维持与否决定续作条件，第3章交出改判读数｜接前：段1·递进\n')
+    clean3 = mut(three, (exp, rows))
+    check('G17 Z-PARA: N0 over three parts with no 段k row, or with 段：不拆, is hard (1.4.0: and with no 排法 line, '
+          'at N0 排法); with a 排法 line and 段 rows that mix parts and name the third (第3章) it is clean; the two-part '
+          'GATED needs neither',
+          trips(three, [('Z-PARA', 'N0'), ('Z-PARA', 'N0 排法')], has=['N0 over 3 parts has no 段k row',
+                                                                     'N0 over 3 parts has no 排法 line'])
+          and trips(mut(three, (exp, exp + pick + '- 段：不拆\n')), [('Z-PARA', 'N0')], has=['claims 段：不拆'])
+          and trips(clean3, [], 0) and trips(GATED, [], 0))
+    one_each = mut(three, (exp, exp + pick + '- 段1：回款未失速｜接前：承题｜事实：回指 E012（写全处N1.2）\n'
+                                      '- 段2：现金覆盖短债｜接前：段1·并列｜事实：回指 E021\n'))
+    check('G18 Z-LEAD? (warning, exit 0): two 段 rows each citing one part (写全处 note or the 写全 owner), and a part '
+          'no row names or cites; the row-to-part pairs named in the why',
+          trips(one_each, [('Z-LEAD?', 'N0 段1、段2'), ('Z-LEAD?', 'N0')], 0,
+                has=['段1→N1、段2→N2', 'part N3 named or cited by no N0 段 row']))
+    check('G19 Z-LEAD? (warning): an N0 判断 holding a ；-list, which 1.6.0 also refuses as Z-GIST (hard); a clean 判断 gives none (G17)',
+          trips(mut(clean3, ('**主旨**：甲公司2025年末短债可由现金覆盖', '**主旨**：甲公司回款未失速；现金覆盖短债；续作可期')),
+                [('Z-GIST', 'N0'), ('Z-LEAD?', 'N0 判断')], has=['；-list (3 items)', 'holds a semicolon']))
+    q2 = '删去后会答错什么：会把回款放缓当成坏账上升｜答于：N1.2'
+    n1x = '- 展开：子节点N1.1、N1.2｜上限900字｜本单元写：部章导语\n'
+    check('G20 Z-Q (1.3.1): a 答于 naming N0, or a heading-only node (展开 不设开头段), is hard; a 答于 naming two nodes '
+          'is Z-Q? (warning, exit 0)',
+          trips(mut(GATED, (q2, q2.replace('N1.2', 'N0'))), [('Z-Q', 'Q2')], has=['答于 names N0'])
+          and trips(mut(GATED, (q2, q2.replace('N1.2', 'N1')), (n1x, '- 展开：不设开头段｜子节点N1.1、N1.2\n')),
+                    [('Z-Q', 'Q2')], has=['N1 is heading-only'])
+          and trips(mut(GATED, (q2, q2.replace('N1.2', 'N1'))), [], 0)
+          and trips(mut(GATED, (q2, q2 + '、N1.1')), [('Z-Q?', 'Q2')], 0, has=['names 2 nodes (N1.2、N1.1)']))
+    src = '### N3 出处清单\n- 〔标题〕附录 出处清单\n- **主旨**：正文所引材料逐条列出｜因：索引来源表｜限：无｜性质与把握：披露\n\n'
+    with_src = mut(GATED, ('“现金覆盖短债”→N2·链环｜', '“现金覆盖短债”→N2·链环｜“出处”→N3·卫星｜'),
+                   ('### N1 回款\n', src + '### N1 回款\n'))
+    four = mut(clean3, ('“续作条件”→N3·卫星｜', '“续作条件”→N3·卫星｜“旧判断”→N4·卫星｜'),
+               ('### N2 偿债\n', '### N4 附录1 旧判断逐条裁定\n- **主旨**：旧判断逐条裁定｜因：逐条对照｜限：无｜性质与把握：研究综合\n\n'
+                '### N2 偿债\n'))
+    check('G21 parts (1.3.1): a part headed 附录 or 出处 (heading or 〔标题〕) is off the trunk: two trunk parts plus 出处 '
+          'need no N0 段 row (Z-PARA); an appendix no 段 row names is no Z-LEAD? part; trunk_parts / side_part',
+          trips(with_src, [], 0) and trips(four, [], 0)
+          and trunk_parts(fields_json(four)['nodes']) == ['N1', 'N3', 'N2']
+          and side_part({'heading': 'N8 出处清单'}) and side_part({'title': '第7章 附录2 范围'})
+          and side_part({'title': '八、参考文献'}) and not side_part({'heading': 'N3 参考利率的变化'}))
+    check('G22 Z-LEAD? (1.3.1, warning, exit 0): retired lead wording in N0 展开 (答齐, 度量值至多) or a 段 row (各本账…摘要, '
+          '每本账一句); a negated phrase (不写每章一句的摘要) gives none',
+          trips(mut(GATED, (exp, '- 展开：上限600字｜本单元写：全篇导语，结束前答齐Q1–Q2，度量值至多两处\n')),
+                [('Z-LEAD?', 'N0 展开')], 0, has=['“答齐”、“度量值至多”'])
+          and trips(mut(clean3, ('段2：覆盖维持与否', '段2：各本账判定摘要，每本账一句，覆盖维持与否')),
+                    [('Z-LEAD?', 'N0 段2')], 0, has=['“各本账判定摘要”、“每本账一句”'])
+          and trips(mut(clean3, ('段2：覆盖维持与否决定续作条件', '段2：不写每章一句的摘要，覆盖维持与否决定续作条件')), [], 0))
+    pf = fields_json(mut(clean3, (pick, '- **排法**：P1＋P03（入口与链条并用，不取P7：不是月报）\n')))['nodes']['N0']['pattern']
+    mp = lead_pattern_menu(MENU_FX)
+    check('G23 fields (1.4.0; 1.4.1): N0 排法 read in either label spelling: ids the P<n> before the reason bracket (P03 as '
+          'P3; P7 inside the reason not taken), the reason, the line; a line with only a bracket names none (no fallback '
+          'into it); no 排法 line reads None; lead_pattern_menu cuts '
+          '选择与混用 and each “## P<n> ” section up to the next ## heading (its ### lines kept; “## P9x” no section)',
+          pf and pf['ids'] == ['P1', 'P3'] and pf['reason'] == '入口与链条并用，不取P7：不是月报' and pf['line']
+          and parse_pattern('P2')['ids'] == ['P2'] and parse_pattern('（只写理由P5）')['ids'] == []
+          and parse_pattern('入口式')['ids'] == [] and fields_json(GATED)['nodes']['N0']['pattern'] is None
+          and sorted(mp['patterns']) == ['P1', 'P3', 'P7'] and mp['choose'].startswith('## 选择与混用')
+          and mp['patterns']['P1'].startswith('## P1 入口') and '### 小例' in mp['patterns']['P1']
+          and '## P3' not in mp['patterns']['P1'] and mp['patterns']['P7'].endswith('答案与主因先行。')
+          and lead_pattern_menu('') == {'choose': None, 'patterns': {}})
+    global LEAD_PATTERNS
+    saved = LEAD_PATTERNS
+    try:
+        LEAD_PATTERNS = menu                                        # the default path, read at call time
+        dflt = trips(mut(clean3, (pick, pick.replace('P1', 'P9'))), [('Z-PARA', 'N0 排法')], has=['排法 P9 is no'],
+                     pats=None)
+        LEAD_PATTERNS = os.path.join(tmp, 'no-such-menu.md')
+        dflt = dflt and trips(clean3, [('Z-PARA-SKIP', 'N0 排法')], 0, has=['not found: 排法 P1 not checked'], pats=None)
+    finally:
+        LEAD_PATTERNS = saved
+    check('G24 Z-PARA 排法 (1.4.0, N0 over three trunk parts): a P<n> the menu has no “## P<n> ” section for is hard '
+          '(alone or beside a good one; the menu sections named), a 排法 line naming no P<n> is hard, a missing menu '
+          'is Z-PARA-SKIP (exit 0); the default menu path is LEAD_PATTERNS, read at call time; P1＋P3 is clean; an old '
+          'two-part outline (GATED) with no 排法 stays clean',
+          trips(mut(clean3, (pick, pick.replace('P1', 'P9'))), [('Z-PARA', 'N0 排法')], has=['排法 P9 is no', 'P1、P3、P7'])
+          and trips(mut(clean3, (pick, pick.replace('P1', 'P1＋P8'))), [('Z-PARA', 'N0 排法')], has=['排法 P8 is no'])
+          and trips(mut(clean3, (pick, '- 排法：入口式（理由）\n')), [('Z-PARA', 'N0 排法')], has=['names no P<n>'])
+          and trips(clean3, [('Z-PARA-SKIP', 'N0 排法')], 0, pats=os.path.join(tmp, 'gone.md'))
+          and trips(mut(clean3, (pick, pick.replace('P1', 'P1＋P3'))), [], 0) and dflt and trips(GATED, [], 0, pats=None))
+    pp = parse_pattern
+    check('G25 排法 selection (1.4.1): only the text before the reason counts: P4（主）＋P5（辅）（理由：…） reads P4, P5 '
+          '(main first, reason without 理由：); P2（理由：不取P7） reads P2; a <…> placeholder with a rejected P7 in a note '
+          'reads none and is Z-PARA hard at N0 排法 (exit 2); full-width Ｐ１ reads P1; a bare “，理由：” cuts too; a role '
+          'tag is no reason',
+          pp('P4（主）＋P5（辅）（理由：先答担忧，再对照地产链）')['ids'] == ['P4', 'P5']
+          and pp('P4（主）＋P5（辅）（理由：先答担忧，再对照地产链）')['reason'] == '先答担忧，再对照地产链'
+          and pp('P2（理由：不取P7）')['ids'] == ['P2'] and pp('<P号，可两种并用>（不选P7，待定）')['ids'] == []
+          and pp('P1 (Entry, trap, lens)＋P9（理由：x）')['ids'] == ['P1', 'P9']
+          and pp('Ｐ１＋P３（理由：x）')['ids'] == ['P1', 'P3'] and pp('P2，理由：不取P7')['ids'] == ['P2']
+          and pp('P4（主）＋P5（辅）')['reason'] is None and pp('P1（理由：<按适用情形>）')['reason'] is None
+          and trips(mut(clean3, (pick, '- 排法：<P号，可两种并用>（不选P7，待定）\n')), [('Z-PARA', 'N0 排法')],
+                    has=['placeholder is no choice'])
+          and trips(mut(clean3, (pick, '- 排法：P1（主）＋P3（辅）（理由：入口是现象，链条作辅）\n')), [], 0))
+    check('G26 Z-LEAD? on 排法 (1.4.1, warnings, exit 0): no reason; more than two patterns; two entrance patterns '
+          '(the menu 入口类 list: P1、P7 in the fixture); P1＋P3 with a reason is clean; entry_patterns reads the list',
+          trips(mut(clean3, (pick, '- 排法：P1＋P3\n')), [('Z-LEAD?', 'N0 排法')], 0, has=['gives no reason'])
+          and trips(mut(clean3, (pick, '- 排法：P1＋P3＋P7（理由：x）\n')), [('Z-LEAD?', 'N0 排法'), ('Z-LEAD?', 'N0 排法')],
+                    0, has=['names 3 patterns', 'combines entrance patterns P1＋P7'])
+          and trips(mut(clean3, (pick, '- 排法：P7＋P1（理由：x）\n')), [('Z-LEAD?', 'N0 排法')], 0,
+                    has=['combines entrance patterns P7＋P1'])
+          and trips(mut(clean3, (pick, '- 排法：P1＋P3（理由：x）\n')), [], 0)
+          and entry_patterns(mp) == {'P1', 'P7'} and entry_patterns({'choose': None}) == set())
+
+
+def layer_checks(tmp, run, check):
+    """1.6.0: 段0 and 段k.j read, the leaf 分担 gates, the paragraph-layer gates and warnings, skeleton."""
+    srcs = ['--sources', '甲档=' + os.path.join(tmp, '甲档.txt')]
+    flat = ('- 段1：应收增量来自赊销｜接前：承节题｜事实：E012@甲档:L40\n'
+            '- 段2：增量仍小于收入增量｜接前：对照·凭：@甲档:L12｜事实：E013@甲档:L12\n')
+    share = next(l for l in GATED.split('\n') if l.startswith('- 分担：“增量来自赊销”')) + '\n'
+    s3 = share.replace('“增量小于收入增量”→段2·链环', '“增量小于收入增量”→段2·主干')
+    opening = '- 段0：应收增量来自赊销，规模与比较各担一项｜接前：承节题｜事实：无\n'
+    sub = ('- 段2.1：比较只用合并口径｜接前：段2·解说｜事实：无\n- 段2.2：口径之外的一例｜接前：段2.1·并列·附加｜事实：无\n')
+
+    def gate(*pairs):
+        t = GATED
+        for old, new in pairs:
+            if t.count(old) != 1:
+                return None, None
+            t = t.replace(old, new)
+        p = os.path.join(tmp, 'layer-提纲.md')
+        with open(p, 'w', encoding='utf-8') as fh:
+            fh.write(t)
+        c, o, e = run(['check-0to1', p, '--json'] + srcs)
+        return c, json.loads(o) if o.startswith('[') else None
+
+    def trips(want, has, *pairs, **kw):                            # exactly these findings, the fragments in their whys
+        c, f = gate(*pairs)
+        return (f is not None and c == kw.get('code', 2) and [(x['code'], x['where']) for x in f] == want
+                and all(any(h in x['why'] for x in f) for h in has))
+    full = (share, s3), (flat, opening + flat + sub)
+    c, f = gate(*full)
+    check('Y1 a leaf with 段0, two 主干 rows and 段2.1/段2.2 under 段2 is clean (exit 0)', c == 0 and f == [])
+    body = GATED.replace(share, s3).replace(flat, opening + flat + sub + '- 段2.1.1：再下一层｜接前：段2.1\n- 段02：补零\n')
+    nf = fields_json(body)['nodes']['N1.2']
+    old = fields_json(LIVING)['nodes']['N1.2']['paras']
+    check('Y2 fields: k an int for a whole number and the text 2.1 for a sub-row; id, parent, depth; a row three levels '
+          'down is read, never dropped; a flat row keeps its old keys and values',
+          [(p['k'], p['id'], p['parent'], p['depth']) for p in nf['paras']] == [
+              (0, '0', None, 0), (1, '1', None, 1), (2, '2', None, 1), ('2.1', '2.1', '2', 2), ('2.2', '2.2', '2', 2),
+              ('2.1.1', '2.1.1', '2.1', 3), (2, '2', None, 1)]
+          and [it['child'] for it in nf['share']['items']] == ['段1', '段2']
+          and [p['k'] for p in old] == [1, 2] and list(old[0])[:6] == ['k', 'claim', 'follows', 'facts', 'no_split', 'raw']
+          and [(p['k'], p['id'], p['parent'], p['depth']) for p in fields_json(LIVING)['nodes']['N1.9']['paras']]
+          == [(None, None, None, None)])
+    N = 'N1.2'
+    check('Y3 Z-SHARE on a leaf with two rows: no 分担; a row uncovered; an unknown row; 卫星; no role; 段0 or 段k.j in it; '
+          'a cell not 无', trips([('Z-SHARE', N)], ['has no 分担 row'], (share, ''))
+          and trips([('Z-SHARE', N)], ['rows 段2 carry no 分担 item'], (share, share.replace('｜“增量小于收入增量”→段2·链环', '')))
+          and trips([('Z-SHARE', N)] * 2, ['names no 段 row of N1.2', 'rows 段2 carry'], (share, share.replace('→段2', '→段9')))
+          and trips([('Z-SHARE', N)], ['is ·卫星'], (share, share.replace('段2·链环', '段2·卫星')))
+          and trips([('Z-SHARE', N)], ['without a role'], (share, share.replace('段2·链环', '段2')))
+          and trips([('Z-SHARE', N)], ['→段0: 段0 and 段k.j take no share'], (share, share.replace('→段1·主干', '→段1·主干｜“开场”→段0·主干')),
+                    (flat, opening + flat))
+          and trips([('Z-SHARE', N)], ['→段2.1: '], (share, share.replace('→段1·主干', '→段1·主干｜“口径”→段2.1·链环')),
+                    (flat, flat + sub))
+          and trips([('Z-SHARE', N)], ['重复担 reads “段1与段2”'], (share, share.replace('重复担：无', '重复担：段1与段2'))))
+    check('Y4 Z-PARA: 段k.j without its 段k; more than one level; a first sub-row not tied to 段k (段21 and 段2.1 are not '
+          '段2), 承段2 is; 段0 takes no sub-rows',
+          trips([('Z-PARA', N + ' 段3.1')], ['has no row 段3'], (flat, flat + sub.replace('段2', '段3').split('\n')[0] + '\n'))
+          and trips([('Z-PARA', N + ' 段2.1.1')], ['one level down is the limit'],
+                    (flat, flat + sub + '- 段2.1.1：再下一层｜接前：段2.1\n'))
+          and trips([('Z-PARA', N + ' 段2.1')], ['does not name 段2'], (flat, flat + sub.replace('段2·解说', '承节题')))
+          and trips([('Z-PARA', N + ' 段2.1')], ['does not name 段2'], (flat, flat + sub.replace('段2·解说', '段21·解说')))
+          and trips([], [], (flat, flat + sub.replace('段2·解说', '承段2')), code=0)
+          and trips([('Z-PARA', N + ' 段0.1')], ['takes no sub-rows'], (share, s3),
+                    (flat, opening + '- 段0.1：开场的例子｜接前：段0·解说\n' + flat)))
+    exp2 = ('对照·凭：@甲档:L12', '段1·并列·解说（例证）·凭：@甲档:L12')
+    n0 = '- 展开：上限600字｜本单元写：全篇导语\n'
+    check('Y5 Z-PARA: a top row below N0 whose 接前 reads 解说 is refused; 不写成解说, 解说 inside a bracket, a 段k.j and N0 are not',
+          trips([('Z-PARA', N + ' 段2')], ['one level down'], exp2)
+          and trips([], [], ('对照·凭：@甲档:L12', '段1·对照，不写成解说·凭：@甲档:L12'), code=0)
+          and trips([], [], ('对照·凭：@甲档:L12', '段1·对照（解说见段1）·凭：@甲档:L12'), code=0)
+          and trips([], [], (n0, n0 + '- 段1：现金覆盖短债，第2章立｜接前：承题\n- 段2：账期与应收，第1章立｜接前：段1·并列·解说\n'), code=0))
+    ref = '｜回指 E021@甲档:L22（写全处N2.1）'
+    facts = ('- 事实：写全 E012@甲档:L40、E013@甲档:L12', '- 事实：写全 E012@甲档:L40、E013@甲档:L12' + ref)
+    check('Y6 Z-PARA: two 主干 rows without 段0; 段0 citing 写全, or an unmarked anchor the node writes in full; a 回指, '
+          'marked or by the node\'s 事实 line, is fine',
+          trips([('Z-PARA', N)], ['2 主干 rows and no 段0'], (share, s3))
+          and trips([('Z-PARA', N + ' 段0')], ['cites E012@甲档:L40'], (share, s3), (flat, opening.replace('事实：无', '事实：写全 E012@甲档:L40') + flat))
+          and trips([('Z-PARA', N + ' 段0')], ['cites E012@甲档:L40'], (share, s3), (flat, opening.replace('事实：无', '事实：E012@甲档:L40') + flat))
+          and trips([], [], (share, s3), (flat, opening.replace('事实：无', '事实：回指 E021@甲档:L22（写全处N2.1）') + flat), code=0)
+          and trips([], [], (share, s3), facts, (flat, opening.replace('事实：无', '事实：E021') + flat), code=0))
+    check('Y7 Z-GIST: a semicolon in a 判断, full-width or ASCII, is hard on any node; one in 限 is not',
+          trips([('Z-GIST', N)], ['holds a semicolon'], ('**主旨**：应收增量来自赊销', '**主旨**：应收增量来自赊销；账期未改'))
+          and trips([('Z-GIST', 'N1.1')], [], ('**主旨**：账期条款未改', '**主旨**：账期条款未改;结算未改'))
+          and trips([], [], ('限：分母为营业收入', '限：分母为营业收入；只看年末'), code=0))
+    def rows(n, rel, extra=''):
+        sh = '｜'.join('“第%s环”→段%d·%s' % ('一二三四五六七'[k - 1], k, '主干' if k == 1 else '链环') for k in range(1, n + 1))
+        return ((share, '- 分担：' + sh + share[share.index('｜遮住测试'):]),
+                (flat, ''.join('- 段%d：第%s环｜接前：%s\n' % (k, '一二三四五六七'[k - 1], '承节题' if k == 1 else '段%d·%s' % (k - 1, rel))
+                               for k in range(1, n + 1)) + extra))
+    weak3 = rows(3, '承接关系')[1]
+    again0 = (weak3[0], opening + weak3[1].replace('接前：承节题', '接前：承段0').replace('段1·承接关系', '承段0')
+              .replace('段2·承接关系', '承段0（同前）'))
+    check('Y8 warnings, exit 0: Z-SHARE? three rows, the later ones all 承接, 并列·附加 or 承段0 (two rows are fine, a 递进 or a '
+          '承段0·对照 among them too); Z-DEPTH? six rows and no sub-row (five, or one sub-row, are fine)',
+          trips([('Z-SHARE?', N)], ['3 rows after the first'], *rows(4, '并列·附加关系（承接：同类）'), code=0)
+          and trips([('Z-SHARE?', N)], [], *rows(4, '承接关系（先后）'), code=0)
+          and trips([('Z-SHARE?', N)], ['2 rows after the first'], *rows(3, '承接关系'), code=0)
+          and trips([('Z-SHARE?', N)], ['承段0'], rows(3, '')[0], again0, code=0)
+          and trips([], [], rows(3, '')[0], (again0[0], again0[1].replace('承段0（同前）', '承段0·对照')), code=0)
+          and trips([], [], rows(3, '')[0], (weak3[0], weak3[1].replace('段2·承接关系', '段2·递进')), code=0)
+          and trips([], [], *rows(2, '承接关系'), code=0) and trips([], [], *rows(5, '递进'), code=0)
+          and trips([('Z-DEPTH?', N)], ['6 rows side by side'], *rows(6, '递进'), code=0)
+          and trips([], [], *rows(6, '递进', '- 段6.1：一例｜接前：段6·解说\n'), code=0))
+    check('Y9 Z-PARA (hard, 1.6.1): a 段 line no reader takes is refused: indented, 段2-1, full-width digits, a note between '
+          'the number and the colon; the same text also standing as a read row does not hide it',
+          trips([('Z-PARA', N)], ['2 段 line(s) not read'],
+                (flat, flat + '  - 段2.1：比较只用合并口径｜接前：段2·解说\n- 段2-1：另一例｜接前：段2\n'))
+          and all(trips([('Z-PARA', N)], ['1 段 line(s) not read'], (flat, flat + x + '\n')) for x in (
+              '- 段３：全角｜接前：段2', '- 段3（代收N1收尾）：收拢｜接前：段2', '- 段3〔可舍〕：可舍｜接前：段2',
+              '  ' + flat.split('\n')[1],
+              '- 段2.1（限定（境内））：仅对境内样本成立｜接前：段2·解说｜事实：无',          # 1.6.2: whatever precedes the colon
+              '- 段2.1【限定】：仅对境内样本成立｜接前：段2·解说｜事实：无', '  - 段2.1【限定】：同上',
+              '- 段3 收拢｜接前：段2', '  - 段：不拆（轻节点）')))
+    ban = '账期未改不写成回款没有压力；不写成因果'
+    lim = '限：' + '；'.join('第%d项结论只适用于境内样本' % k for k in range(60))                 # over 600 characters
+    card = os.path.join(tmp, 'card-提纲.md')
+
+    def chain(nd, *pairs):
+        with open(card, 'w', encoding='utf-8') as fh:
+            body = GATED
+            for old, new in pairs:
+                body = body.replace(old, new) if body.count(old) == 1 else ''
+            fh.write(body)
+        return run(['chain', card, nd])[1]
+    n0_lim, up = ('限：见问题卡Q1、Q2', lim), ('接前：直承N0总题', '接前：直承N0总题｜下游禁改边界：' + ban)
+    o = chain('N1.2', n0_lim, up)
+    top = o.split('### N0 导语\n')[-1].split('\n')[0]
+    none = [chain('N1.2', (up[0], up[0] + x)) for x in ('', '｜下游禁改边界：无', '｜下游禁改边界：<待填>')]
+    check('Y11 chain (1.6.1): a distant N0 keeps its 限 whole, over 600 characters, and its 性质与把握, and drops 因; the direct '
+          'parent\'s 下游禁改边界 is printed whole, after ｜ or ；, a 无, a placeholder or no bound prints nothing; a child of N0 does '
+          'not get N1\'s', lim in top and '｜性质与把握：我们推断·大概率' in top and '因：' not in top
+          and '\n- 下游禁改边界（父节点接前）：%s\n- 分担：' % ban in o
+          and '（父节点接前）：%s\n' % ban in chain('N1.2', (up[0], up[1].replace('｜下游', '；下游')))
+          and all('### N1 回款' in x and '下游禁改边界' not in x for x in none) and '下游禁改边界' not in chain('N2', up))
+    one = flat.split('\n')[0] + '\n'
+    demoted = one + '- 段1.1：增量仍小于收入增量｜接前：段1·解说｜事实：E013@甲档:L12\n'
+    two_on_1 = share.replace('“增量小于收入增量”→段2·链环', '“增量小于收入增量”→段1·主干')
+    check('Y12 Z-SHARE (1.6.1): a 分担 left on a leaf with one top row is still read (段1.1·卫星, 段0, 段2 gone), its three cells '
+          'are not asked for; the role is matched whole (链环/卫星, 主干兼卫星, 主干（兼卫星）)',
+          trips([('Z-SHARE', N)], ['→段1.1: 段0 and 段k.j'], (share, share.replace('→段2·链环', '→段1.1·卫星')), (flat, demoted))
+          and trips([('Z-SHARE', N)], ['→段0: 段0 and 段k.j'], (share, share.replace('→段2·链环', '→段0·主干')),
+                    (flat, opening + demoted))
+          and trips([('Z-SHARE', N)], ['→段2 names no 段 row'], (flat, demoted))
+          and trips([('Z-SHARE', N)], ['is ·卫星'], (share, two_on_1.replace('→段1·主干｜遮', '→段1·卫星｜遮')), (flat, demoted))
+          and trips([], [], (share, '- 分担：“增量来自赊销”→段1·主干\n'), (flat, demoted), code=0)
+          and trips([], [], (share, '- 分担：无子节点，本叶以段行展开\n'), (flat, demoted), code=0)
+          and all(trips([('Z-SHARE', N)], ['is ·' + r], (share, share.replace('段2·链环', '段2·' + r)))
+                  for r in ('链环/卫星', '主干兼卫星', '主干（兼卫星）')))
+    check('Y13 Z-PARA 段0 (1.6.1): 主干 counts top rows, not items: two elements on 段1 need no 段0, two rows do',
+          trips([], [], (share, two_on_1), (flat, demoted), code=0)
+          and trips([('Z-PARA', N)], ['2 主干 rows and no 段0'], (share, s3)))
+    r1, r2 = [x + '\n' for x in flat.split('\n')[:2]]
+    s1 = sub.split('\n')[0] + '\n'
+    check('Y14 Z-PARA order (1.6.1): 段0 after a row; 段2.1 before 段2; 段1.1 after 段2; a number used twice',
+          trips([('Z-PARA', N + ' 段0')], ['stands after 段2'], (share, s3), (flat, flat + opening))
+          and trips([('Z-PARA', N + ' 段2.1')], ['stands under 段1: put it after 段2'], (flat, r1 + s1 + r2))
+          and trips([('Z-PARA', N + ' 段2.1')], ['stands before 段2'], (flat, s1 + r1 + r2))
+          and trips([('Z-PARA', N + ' 段1.1')], ['stands under 段2: put it after 段1'], (flat, flat + s1.replace('段2', '段1')))
+          and trips([('Z-PARA', N + ' 段2')], ['a second row is numbered 段2'], (flat, flat + r2))
+          and trips([('Z-PARA', N + ' 段2.1')], ['a second row is numbered 段2.1'], (flat, flat + s1 + s1)))
+    check('Y15 Z-PARA 接前 (1.6.1): the first 段2.1 opens on 段2 or 承段2; a 段2 in a bracket, after a negation or later in the text '
+          'ties nothing',
+          all(trips([('Z-PARA', N + ' 段2.1')], ['does not name 段2'], (flat, flat + s1.replace('段2·解说', x)))
+              for x in ('承段1（不是段2）', '承段1(不是段2)', '承段1，不是段2', '不承段2', '段1·对照段2', '段2.2·解说'))
+          and all(trips([], [], (flat, flat + s1.replace('段2·解说', x)), code=0)
+                  for x in ('承段2', '承段2（解说）', '段2，只作限定', '〔暂拟〕承段2：口径', '段2（口径）·解说')))
+    waive = '- 段：不拆（写全陈述<=5条、无多维比较网格、无算式或推断）\n'
+    check('Y16 Z-PARA (1.6.1): 段：不拆 beside 段0, 段k or 段k.j is refused, before or after them; alone on a light node it stands (G1)',
+          trips([('Z-PARA', N)], ['段：不拆 stands beside 段1、段2'], (flat, flat + waive))
+          and trips([('Z-PARA', N)], ['beside 段0、段1、段2、段2.1、段2.2'], full[0], (flat, waive + opening + flat + sub)))
+    bad = ((share, ''), ('**主旨**：应收增量来自赊销', '**主旨**：应收增量来自赊销；账期未改'), (flat, flat + waive + '  - 段2.1：缩进｜接前：段2\n'))
+    new4 = ['Z-GIST', 'Z-SHARE', 'Z-PARA', 'Z-PARA']
+
+    def scoped(*ids, **kw):
+        body = GATED
+        for old, new in bad + kw.get('more', ()):
+            body = body.replace(old, new)
+        with open(card, 'w', encoding='utf-8') as fh:
+            fh.write(body)
+        c, o, e = run(['check-0to1', card, '--json'] + srcs + (['--for-nodes'] + list(ids) if ids else []))
+        return c, [(x['code'], x['sev']) for x in json.loads(o)] if o.startswith('[') else e
+    soft = [(x + '?', 'warn') for x in new4]
+    hard = [(x, 'hard') for x in new4]
+    old = ('→N2.1·主干｜遮住测试', '→N2.9·主干｜遮住测试'), ('**主旨**：账期条款未改', '**主旨**：账期条款未改15%')
+    check('Y17 check-0to1 --for-nodes (1.6.1): without it the gates of 1.6 are hard on every node; with it only on the named '
+          'nodes, warnings elsewhere; the gates of 1.5.0 stay hard on unnamed nodes; an unknown id exits 2',
+          scoped() == (2, hard) and scoped(N) == (2, hard) and scoped('N1.1', N) == (2, hard)
+          and scoped('N1.1', 'N2.1') == (0, soft)
+          and scoped('N1.1', more=old) == (2, [('Z-SWAP', 'hard'), soft[0], soft[1], ('Z-SHARE', 'hard'), ('Z-SHARE', 'hard')]
+                                               + soft[2:])
+          and scoped('N9')[0] == 2 and 'unknown node id: N9' in scoped('N9')[1])
+    with open(card, 'w', encoding='utf-8') as fh:
+        fh.write(GATED.replace(flat, '- 段1.1：应收增量来自赊销｜接前：段1·解说｜事实：E012@甲档:L40\n'))
+    orphan = [run(['check-0to1', card, '--json'] + srcs + x) for x in ([], ['--for-nodes', 'N1.1'])]
+    check('Y18 Z-PARA (1.6.2): an orphan 段1.1 is no plan for a heavy node: hard with and without --for-nodes, on an unnamed node too',
+          all(c == 2 and [x['where'] for x in json.loads(o) if x['code'] == 'Z-PARA' and 'has no 段k row' in x['why']] == [N]
+              for c, o, _ in orphan)
+          and [(x['code'], x['where']) for x in json.loads(orphan[1][1]) if x['sev'] == 'hard'] == [('Z-PARA', N)])
+    p = os.path.join(tmp, 'skeleton-提纲.md')
+    with open(p, 'w', encoding='utf-8') as fh:
+        fh.write(GATED.replace(share, s3).replace(flat, opening + flat + sub))
+    c, o, e = run(['skeleton', p, 'N1', 'N1.2'])
+    c2, o2, e2 = run(['skeleton', p])
+    c3, o3, e3 = run(['skeleton', p, 'N9'])
+    check('Y10 skeleton: node id and 〔标题〕, 判断, 分担, 段0, 段k and 段k.j one step in, indented by tree depth; no facts, '
+          '算式, 消歧; every node without ids; an unknown id exits 2', c == 0 and o.split('\n')[1:] == [
+              'N1 〔标题〕回款放缓但账期未改', '  主旨·判断：回款在2026Q3前未失速', '  分担：“账期未改”→N1.1·主干｜“应收增量”→N1.2·链环',
+              '  N1.2 应收', '    主旨·判断：应收增量来自赊销', '    分担：“增量来自赊销”→段1·主干｜“增量小于收入增量”→段2·主干',
+              '    段0：应收增量来自赊销，规模与比较各担一项', '    段1：应收增量来自赊销', '    段2：增量仍小于收入增量',
+              '      段2.1：比较只用合并口径', '      段2.2：口径之外的一例', '']
+          and c2 == 0 and '\nN0 导语\n' in o2 and '\n    N1.2 应收\n' in o2 and not re.search('事实|算式|消歧|E012', o2)
+          and c3 == 2 and 'N9' in e3 and o3 == '')
+
+
+MENU_FX = ('# Lead patterns（导语排法）\n\n说明一行。\n\n## 选择与混用\n- 先看材料形状再选。\n'
+           '- 入口类（P1、P7）作主，形状类（P3）作辅。\n\n'
+           '## P1 入口—陷阱—镜头｜Entry, trap, lens\n**适用**：诱人的价格。\n\n### 小例\n- 段1：入口。\n\n'
+           '## P3 全链地图｜Chain map\n**适用**：资金链。\n\n## P9x 不是节\n- 不算。\n\n'
+           '## P7 答案先行｜Answer first\n**适用**：月报。答案与主因先行。\n\n')   # 1.4.0 fixture menu
 
 
 PATH_GOLDENS = [  # captured from the fix-round-3 copy (1.1.0)
@@ -2746,6 +3836,8 @@ def self_test():
         fix_checks(tmp, run, check)
         living_checks(tmp, run, check)
         gate_checks(tmp, run, check)
+        lead_checks(tmp, run, check)
+        layer_checks(tmp, run, check)
 
     ok = all(results)
     print('outline_slice self-test: %s (%d checks)' % ('PASS' if ok else 'FAIL', len(results)))
@@ -2770,12 +3862,14 @@ def main(argv=None):
                    'more children has no readable 收尾 line naming a descendant with a block, or 不设')
     p.add_argument('--check-0to1', action='store_true', help='also run the pre-prose gates (as check-0to1)')
     p.add_argument('--sources', nargs='+', action='append', metavar='NAME=PATH', help='with --check-0to1')
+    p.add_argument('--patterns', metavar='MENU', help='with --check-0to1: the lead-pattern menu (default %s)'
+                   % LEAD_PATTERNS)
     p = sub.add_parser('node', help='print node blocks verbatim, in document order')
     p.add_argument('outline')
     p.add_argument('ids', nargs='+', metavar='ID')
-    p = sub.add_parser('chain', help='ancestor chain of a node or a unit of nodes (default: heading, 〔标题〕, '
-                                     '任务; --path adds the usage line, 主旨 opening, 关系 to its parent, edge '
-                                     '顺序); 收尾 duty line in every mode')
+    p = sub.add_parser('chain', help='ancestor chain of a node or a unit of nodes (default: the position card, '
+                                     'the parent in full, N0 as its 主旨 without 因, the neighbours in one line each; --path: '
+                                     '关系 to its parent, edge 顺序); 收尾 duty line in every mode')
     p.add_argument('outline')
     p.add_argument('ids', nargs='+', metavar='ID')
     p.add_argument('--path', nargs='?', const=0, default=None, type=path_n, metavar='N',
@@ -2791,11 +3885,18 @@ def main(argv=None):
                                       'the slot fields of every node, or of the ids given')
     p.add_argument('outline')
     p.add_argument('ids', nargs='*', metavar='ID')
-    p = sub.add_parser('check-0to1', help='pre-prose gates on the living outline (FICCOutline.md §9, FICCStructure.md §7): Z-SWAP Z-DENOM Z-Q '
-                                          'Z-SHARE Z-EDGE Z-FACT Z-QUOTE Z-PARA Z-SIGN; exit 2 on a hard finding')
+    p = sub.add_parser('skeleton', help='headings, 判断, 分担 and paragraph claims as an indented tree (all nodes, or ids)')
+    p.add_argument('outline')
+    p.add_argument('ids', nargs='*', metavar='ID')
+    p = sub.add_parser('check-0to1', help='pre-prose gates on the living outline (FICCOutline.md §9, FICCStructure.md §7): Z-SWAP Z-GIST Z-DENOM Z-Q '
+                                          'Z-SHARE Z-EDGE Z-FACT Z-QUOTE Z-PARA Z-SIGN Z-LEAD?; exit 2 on a hard finding')
+    p.add_argument('--patterns', metavar='MENU', help='the lead-pattern menu N0\'s 排法 is checked against (default %s)'
+                   % LEAD_PATTERNS)
     p.add_argument('outline')
     p.add_argument('--sources', nargs='+', action='append', metavar='NAME=PATH',
                    help='source files by anchor document name, for the 消歧 quote check')
+    p.add_argument('--for-nodes', nargs='+', metavar='ID', help='an outline older than 1.6.0: the paragraph-layer gates '
+                   '(leaf Z-SHARE, the 段 rows of Z-PARA, Z-GIST) are hard on these nodes and warnings elsewhere')
     p.add_argument('--json', action='store_true', help='findings as a JSON list of {code, sev, where, why, line}')
     a = ap.parse_args(argv)
     if a.self_test:
@@ -2805,7 +3906,7 @@ def main(argv=None):
         return 2
     try:
         return {'nodes': cmd_nodes, 'node': cmd_node, 'chain': cmd_chain,
-                'names': cmd_names, 'view': cmd_view, 'fields': cmd_fields,
+                'names': cmd_names, 'view': cmd_view, 'fields': cmd_fields, 'skeleton': cmd_skeleton,
                 'check-0to1': cmd_check0}[a.cmd](a, sys.stdout)
     except SliceError as e:
         print('outline_slice.py: %s' % e, file=sys.stderr)

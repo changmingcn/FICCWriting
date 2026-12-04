@@ -24,7 +24,7 @@ Date order: the date printed on the original (cover, masthead, disclosure append
 | 编号 | 说的是什么（判断或数） | 口径（指标全名、存量／流量、毛／净、交易／估值调整、覆盖范围、单位原样、时间基准、基期、分母） | 谁算的（说话人类别；我们自算标出） | 版本 | 正文日期 | 锚点 | 确认／推断 | 来源数与tier | 采纳／对照 | 提示节点（给定位代理参考） | 标记 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 
-For an update topic, each change-worksheet row (map section 11: the old version's original words, the new judgment, a change of conclusion or of degree) is also an E row. Anchor format: `D-<摘要编号>·S<源编号> L<原件行>`, or `原件路径:L<行>`; it is compatible with the `[src: …]` of shared-protocols/source-check.md (Anchors), and the writer can turn it directly into a sentence anchor. Marks: 有争议（X<编号>） (disputed), 待核实（G<编号>） (to be verified), 易混（C<编号>） (confusable), 单一来源 (single source), 登记（行号） (register, with line number). Keep each figure with its own subject: do not merge two independent assertions into one row.
+For an update topic, each change-worksheet row (map section 11: the old version's original words, the new judgment, a change of conclusion or of degree) is also an E row. Anchor format: `D-<摘要编号>·S<源编号> L<原件行>`, or `原件路径:L<行>`; it is compatible with the `[src: …]` of shared-protocols/source-check.md (Anchors), and the writer can turn it directly into a sentence anchor. Marks: 有争议（X<编号>） (disputed), 待核实（G<编号>） (to be verified), 易混（C<编号>） (confusable), 单一来源 (single source), 登记（行号） (register, with line number). Keep each figure with its own subject: do not merge two independent assertions into one row. An anchor into a data file (a CSV or table that may be re-issued) carries the row key and column beside the line (`原件路径:L<行>（<行键>·<列名>）`): a re-issue moves every line anchor, and the key finds the row again. The seat that re-issues a data file the index points at lists the index rows whose anchors it moves.
 
 **3数据序列（Q）**
 
@@ -33,10 +33,10 @@ For an update topic, each change-worksheet row (map section 11: the old version'
 
 **4图候选（F）**
 
-| 编号 | 原件图（路径、页、面板）或自画 | 显示什么（一句，带口径） | 数据文件 | 不能怎样读（两种口径不能相减、原件没给的比较） | 提示节点 |
-|---|---|---|---|---|---|
+| 编号 | 原件图（机构、报告名、图号、页、面板、图片路径）或自画 | 显示什么（一句，带口径） | 数据截至 | 数据文件 | 不能怎样读（两种口径不能相减、原件没给的比较） | 提示节点 |
+|---|---|---|---|---|---|---|
 
-Use figures from the originals for important logic (`ficc.py fig`); self-drawn figures only fill gaps, with at most three new figures. Figure titles are set by the writing side.
+Rows come from our data files and the digests' `原图｜` and `图未读｜` lines, which the mapper opens in index mode; an unread page keeps its reason. Figure decisions: ficc-voice `FICCOutline.md` O92. Before using an original, check its data cutoff and compare it with the report's other figures and text, and with the same figure in a neighbouring issue when there is one or freshness is in doubt (otherwise note that there is none). A table with no PDF or image (Bridgewater md) is redrawn. Images: ficc-research-kit `SKILL.md` (iron rule 8). Figure titles are set by the writing side.
 
 **5分歧（X）**, **6易混（C）**, **7观察清单（W）**, **8缺口与待核实（G）**: each lists ids and one sentence, pointing to the rows of the corresponding section of the map; do not copy the tables. Section 8 lists the important gaps only (unresolved critical dependencies (关键依赖), unresolved explicit must-answers, gaps that bear on a retained judgment), each naming the judgment or must-answer it affects; paused and closed exploratory leads stay in the map's question tree (`R/脉络图.md` section 1, reached through section 9) and are not copied into section 8.
 

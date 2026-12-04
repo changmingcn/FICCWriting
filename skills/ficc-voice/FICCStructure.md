@@ -102,7 +102,7 @@ This file governs relations between nodes, from the whole piece down to complex 
 
 ### 2.4 Satellite
 
-- **S14** **Hang a satellite beside the step it serves. Do not set it side by side with the trunk.** It need not match the trunk's kind; state what it does for the trunk and which type-three unfolding (S05) it is. Measurement bases follow comparisons, qualifiers follow judgments, evidence follows its statement. Never change the company basket and the gross or net basis at once while “从……到……” (from… to…) reads as one series.
+- **S14** **Hang a satellite beside the step it serves. Do not set it side by side with the trunk.** It need not match the trunk's kind; state what it does for the trunk and which type-three unfolding (S05) it is. It sits one level down: a paragraph as `段k.j` (FICCOutline.md O57), a sentence per FICCVoice.md V29. Measurement bases follow comparisons, qualifiers follow judgments, evidence follows its statement. Never change the company basket and the gross or net basis at once while “从……到……” (from… to…) reads as one series.
 - **S15** **A satellite may unfold layer by layer, as deep as the content requires.** Paragraph organization: FICCVoice.md C16.
 
 ## 3 Horizontal: 接前 and the relation to sibling nodes
@@ -113,14 +113,14 @@ This file governs relations between nodes, from the whole piece down to complex 
 
 - **S18** **Judge the relation before choosing words. The answer to the diagnostic question decides which class of word to use.**
   - Put the two sentences or blocks together and go through the table row by row (library mapping: S06). The class goes into `接前`; which seam to mark: FICCVoice.md V22.
-  - A causal or inferential class (因果, 因果·推断, 因果·目的, or a dependency) needs `凭：@<原件锚点>`, a source sentence linking both items. Without one, rule the class the source does carry (often 承接关系), put the causal reading in `下游禁改边界`, and send a contested seam to the `关键边表` as `待据` (S74).
+  - A causal class (因果, 因果·目的) or a dependency needs `凭：@<原件锚点>`, a source sentence linking both items. 因果·推断, the text's own inference, needs `凭：` with the anchor of each premise, not a linking sentence; its conclusion follows from those premises, is marked as ours and is never stronger than they are. An inference whose conclusion states a cause, a funding source or a dependency between two facts needs the linking sentence all the same. Without that, rule the class the source does carry (often 承接关系), put the causal reading in `下游禁改边界`, and send a contested seam to the `关键边表` as `待据` (S74).
   - A question with no answer means the two are not in one layer, or the thinking is unclear. Mark each item fact, expectation or supposition; a relation type alone does not show a purpose achieved or a condition met (S28).
 
 | Relation | Diagnostic question (if “yes”, assign this class) | Statement order | Fact status |
 |---|---|---|---|
 | 并列 (parallel) | The two items are of the same kind under the same basis of division; equal weight is not required | Swappable: after a swap they are still the same group and lose only the order; if a swap loses a step, it is 递进 | — |
 | 并列·附加关系 (parallel · add-on relation) | The later item follows on (承接, carry-over), returns to the earlier one (反复, repetition), sharpens it (强调, emphasis), or goes one layer deeper (深化, deepening); mark it above the parallel relation; it is not a ninth relation; emphasis and deepening = progression written in parallel form, arranged as in the progression and deepening row of the 1.4 table | The later item rests on the earlier one | — |
-| 并列·解说 (parallel · explication) | The later item explains, illustrates, or restates the earlier one; then the later item is most likely a satellite of the earlier one, hung per 1.4; it counts as parallel only when the two items truly sit in the same layer | The explaining item follows what it explains | — |
+| 并列·解说 (parallel · explication) | The later item explains, illustrates, or restates the earlier one; then the later item is most likely a satellite of the earlier one, hung per 1.4; it counts as parallel only when the two items truly sit in the same layer; outside `N0` a top `段k` never does (write `段k.j`) | The explaining item follows what it explains | — |
 | 承接关系（先后） (sequence) | The two items have a temporal or logical order that cannot be reversed | Fixed; coming first in time does not by itself make a cause | — |
 | 递进 (progression) | The later item goes one layer further than the earlier one in scope, quantity, degree, or time; without the earlier item, the later item's weight changes | Fixed; a swap loses the added step | — |
 | 转折 (turn) | The later item turns to an opposite or contrasting meaning; opposed meanings are a strong turn, a mere mismatch is a light turn; mark a light turn as usual, and do not substitute a re-mention of earlier text (FICCVoice.md V22) | The turned-to meaning comes second | — |
@@ -170,36 +170,36 @@ This file governs relations between nodes, from the whole piece down to complex 
   - Make the child nodes under one parent node together sufficient to complete the parent node's task. Every child being useful is not enough.
   - Map each element of the parent's `主旨` to the child ID proving it (`主干／链环／卫星`), state what step disappears when each child is covered, and clear `无人担`, `重复担`, and `子项合计仍证不出`. If all children hold yet the parent's claim still needs an unproved bridge, add the missing source node or narrow the parent's `主旨` and modality before any leaf is drafted.
   - One row per parent: `分担：“<要素>”→N1.1·主干｜…｜遮住测试：…｜无人担：…｜重复担：…｜子项合计仍证不出：…〔判于r<k>〕`. A cleared cell reads `无`; `〔判于r<k>〕` names the tree revision ruled. On `N0` the elements are the root claim's links and the children are the parts.
+  - A leaf with two or more top `段k` rows (FICCOutline.md O57) carries the same row over its paragraphs: each top `段k` is `主干` or `链环`, never `卫星`; `段0` and `段k.j` take no item.
   - No leaf under it is drafted until the row clears or the parent's `主旨` and modality are narrowed to what the children prove.
-  - A gap or a duplicate goes to the outline agent as a placement objection: add the node, narrow the parent, or merge, delete or replace (FICCOutline.md 5.2). This rule checks the division of work, not the claim's wording (FICCOutline.md O42). Cross-chapter links: §5.
+  - A gap or a duplicate goes to the outline agent as a placement objection: add the node, narrow the parent, or merge, delete or replace (FICCOutline.md 5.2). This rule checks the division of work, not the claim's wording (FICCOutline.md O42).
   - *Self-check: Cover each child in turn and read the parent `主旨` aloud; then read all child `主旨` lines together and check whether the parent claim follows without an extra premise.*
 
 ## 5 Cross-branch links: the 关键边表 (S33, S74)
 
 - **S33** **Judge relations with distant nodes by the relation library too. Write them as outline annotations. Do not change this branch's arrangement.**
-  - After the checks under one parent, look for relations to other branches and judge per S02. The annotation is one `关键边表` row plus `边：<边ID>` on each end (S74), never a relation row inside one end.
+  - After the checks under one parent, look for relations to other branches and judge per S02. The annotation is a `关键边表` row (S74), never a relation row inside one end.
   - Most often crossing branches (1.1): distant foreshadowing–reveal and recurrence, arranged and marked per their S06 rows. Dependencies: S04 item 2. Contrasts: the comparison and contrast row of S06. Paying off a preview: FICCVoice.md C20; foreshadowing on the page: FICCVoice.md C15.
 - **S74** **Give each relation one home (`分担`, `接前`, `关键边表`) and unseal an edge only with one linking source sentence.**
   - Parent–child: the parent's `分担` (S32). Adjacent siblings: the later sibling's `接前` (S77). Cross-branch, non-adjacent or contested: the `关键边表` only, with `边：<边ID>` on both ends.
   - Key `关键边表` by the **sorted endpoint pair** only and name the `S18` relation class and direction. Columns: `| 边ID | 端点对（排序键） | 关系类（S18）与作用方向 | 连接句凭据@原件锚点 | 状态（已定／待据／不成立） | 两端禁写边界 | 判于版本 |`. Status is required, and `两端禁写边界` is required once sealed `待据`.
   - A second row on the same pair is never auto-applied: the relation agent reviews the rows side by side to merge, keep distinct relation classes, or adjudicate. Two seats ruling one pair with different status seal it `待据`, both ends bounded, until one linking sentence appears (evidence-preservation lock); no backfill overwrites `待据`.
-  - To mark a causal or dependency edge (repayment dependency included) `已定`, quote **one primary-source sentence or clause that links both ends**; separate facts at each end without a linking clause must be sealed as `待据` with explicit two-end forbidden claims (`两端禁写边界`). Time order alone never makes a cause.
+  - To mark a causal or dependency edge (repayment dependency included) `已定`, quote **one primary-source sentence or clause that links both ends**; separate facts at each end without a linking clause must be sealed as `待据` with explicit two-end forbidden claims (`两端禁写边界`). Time order alone never makes a cause. An inference edge (因果·推断) is `已定` when each premise has its anchor, the conclusion follows from them and it states no cause, funding source or dependency (S18); no inference overrides a `待据`.
   - Seal a tempting link, never skip it: where the sources set a co-timed flow, a parallel move or an adjacent figure beside another node so that a reader could take it for that node's cause, funding or dependency, write the pair's row `待据` with `两端禁写边界` naming the link barred at each end (FICCOutline.md O64). An excluded fact (`范围排除` included) or a ban at one end only does not seal it. A source silent on the link, or saying none is disclosed, gives `待据`; `不成立` needs a source sentence that the link does not hold.
-  - Example: `| X02 | N2.3—N3.1 | 拟议依赖（N3.1分部收入→N2.3专项债偿付） | A档@L120与B档@L450各述一端，无连接句 | 待据（转核源） | 两端各述披露事实，禁写成偿债来源 | r1 |`.
-  - Rows record relations only (ends, class, grounds, limits); placement still decides where content goes (FICCOutline.md 5). Grammar: FICCOutline.md 4.2.
+  - Rows record relations only (ends, class, grounds, limits); placement still decides where content goes (FICCOutline.md 5).
 
 ## 6 Relation slots in the living outline
 
-The standalone relation sheet is retired; its fields live in these slots, and `接前` and `边` replace the legacy `关系：` lines and cross-branch `标注：` annotations (the `标注：删` deletion record of FICCOutline.md O58 stays). The relation agent writes and rules `分担` (every parent, `N0` included), `接前` (every later sibling, and the `接前` cell of each `段k` row), `边` (both ends of an edge) and the tree-head `关键边表`. The outline agent owns the tree and every other slot (`名字表`, `主旨`, `任务`, `顺序`, `展开`, `收尾`, `事实`, `算式`, `消歧`, `段k`); it may enter a provisional `分担` or `接前` row while growing the tree, which the relation agent then rules and stamps `〔判于r<k>〕`. Only the relation agent changes a ruled row.
+`接前` and `边` replace the legacy `关系：` lines and cross-branch `标注：` annotations (FICCOutline.md O58's `标注：删` stays). The relation agent writes and rules `分担` (every parent, `N0` included, and multi-top-row leaf), `接前` (every later sibling, and the `接前` cell of each `段k` row), `边` (both ends of an edge) and the tree-head `关键边表`. The outline agent owns the tree and every other slot (`名字表`, `主旨`, `任务`, `顺序`, `展开`, `收尾`, `事实`, `算式`, `消歧`, `段k`); it may enter a provisional `分担` or `接前` row while growing the tree, which the relation agent then rules and stamps `〔判于r<k>〕`. Only the relation agent changes a ruled row.
 
 ### 6.1 Slots per node
 
-- **S75** **Write relations only into the living outline's relation slots; FICCOutline.md 4.2 defines their grammar once.** There is no separate relation sheet and, in new writing, no separate placement record; do not ask for one just to go through the procedure.
-- **S76** **`分担` (the old upward relation and downward unfolding): state how the children unfold this node and whether together they complete it.** Judge by library type and arrangement (S05, §2) and by S32.
-- **S77** **`接前` (the old same-layer relation and order reasons): state which earlier sibling this node follows, by which S18 class, on what grounds.**
+- **S75** **Write relations only into the living outline's relation slots; FICCOutline.md 4.2 defines their grammar once.**
+- **S76** **`分担`: state how the children unfold this node and whether together they complete it.** Judge by library type and arrangement (S05, §2) and by S32.
+- **S77** **`接前`: state which earlier sibling this node follows, by which S18 class, on what grounds.**
   - Grammar: `接前：N<前号>·<S18关系类>·凭：@<原件锚点>｜下游禁改边界：<…>`; a first child writes `接前：承<父号>题`. `凭` is required for a causal or inferential class (S18); `下游禁改边界` names the reading the writer must not give the seam (`只是并列，不写成因果或递进`).
   - Confirm the reason in the outline's `顺序` row: whose premises it uses, who later relies on it. If it fails, raise `安放异议` through the lead; the relation agent does not change the order.
-- **S78** **`边` and the `关键边表` (the old cross-branch links): record cross-branch dependencies, echoes, foreshadowing and contrasts.** Judge per S33, record per S74; foreshadowing on the page: FICCVoice.md C15.
+- **S78** **`边` and the `关键边表`: record cross-branch dependencies, echoes, foreshadowing and contrasts.** Judge per S33, record per S74.
 - **S79** **Facts and the author's original sentences: cite where they are, do not copy them. The packet attaches readable source excerpts.**
   - Facts live in the outline agent's `事实` row (FICCOutline.md O51). A relation row cites anchors (`E012@<档名>:L85`); its `凭` is a source anchor, never a copied fact. A fact still to verify becomes its own to-do item with an issue number (`I-nn`, as in the ledger) and stays out of the body.
   - A sentence marked 〔作者亲写·逐字〕: cite its node; the packet attaches the text (FICCOutline.md O71).
@@ -209,8 +209,7 @@ The standalone relation sheet is retired; its fields live in these slots, and `�
 
 ### 6.2 To-do items for other nodes
 
-- **S81** **To-do items for other nodes: S84.**
-- **S84** **To-do items for other nodes (the old relation-sheet field 4) are governed here; what the writer may change outside its node: references/dispatch-notes.md 2.**
+- **S84** **To-do items for other nodes are governed here; what the writer may change outside its node: references/dispatch-notes.md 2.**
   - When a block is placed here and relations change, list the text elsewhere that must follow: the step the parent's carry-over gives it, the neighbouring siblings' linking-back sentences, and sentences that echo it or set it up. One line each, `待办：<节点号>｜<改什么>｜<为什么>`, routed by the lead with no separate seat round per item.
   - Outline maintenance (nodes, `主旨`, `任务`, unfoldings, headings, `名字表`, `顺序`) goes to the outline agent. Do not re-judge settled decisions when carrying them out; when maintenance substantively changes a settled claim, content or order, re-rule the affected relation rows.
 
@@ -219,9 +218,9 @@ The standalone relation sheet is retired; its fields live in these slots, and `�
 - **S85** **Check layer by layer, pair by pair, group by group, and seam by seam. Every piece goes through this.**
   - First the relations on the tree; after drafting, that each relation the slots name holds in the body text as a proposition. The outline itself and whether its decisions are carried out: FICCOutline.md 9.
   - Before drafting new writing or an authorized reorganization, and before submitting, check in order: node focus by layer (S86), representative parallel nodes (S88), grouping and whole sets (S24, S32), then from deep, dense, turn-heavy places down to clauses (S91).
-  - 闸2, `分担` (S32): cover each child in turn and read the parent `主旨`: which step goes missing? Add up the child `主旨` lines: which link to the parent is still unproved?
-  - 闸3, one home and one ruling (S74): wherever a relation says “因为／因此／导致／依赖偿付”, can you paste one source sentence or clause linking both ends? If not, seal it `待据`. A co-timed fact a reader could take for a node's cause gets its two-end `待据` row too.
-  - Script gates, `outline_slice.py check-0to1 <文稿>-提纲.md`. Hard Z-SHARE: a node with children (`N0` included) lacks `分担`, a closing cell is not `无`, an item names a non-child, or a child carries no item. Hard Z-EDGE: an endpoint is not two node ids with blocks, a status is missing, an `已定` row has an empty 凭据 or is causal with no `@`, one sorted key carries rows of different status, or a causal `接前` (node or `段k` row) has no `@`. Z-EDGE? (one key, two rows, same status) is a warning that still needs the side-by-side ruling.
+  - 闸2: S32's self-check on every `分担` row.
+  - 闸3, one home and one ruling (S74): wherever a relation claims a cause or a dependency (“因为／导致／依赖偿付”), can you paste one source sentence or clause linking both ends, and wherever it is our own inference (“因此／可见”), the anchor of each premise, with a conclusion that follows from them and states no cause, funding source or dependency? If not, seal it `待据`. A co-timed fact a reader could take for a node's cause gets its two-end `待据` row too.
+  - Script gates, `outline_slice.py check-0to1 <文稿>-提纲.md`. Hard Z-SHARE: a node with children (`N0` included), or a leaf with two or more top `段k` rows, lacks `分担`; a closing cell is not `无`; an item names a non-child, or on a leaf `段0`, `段k.j` or `卫星`; or a child or top row carries no item. Below `N0` a top row whose `接前` reads 解说 is a hard Z-PARA. Z-SHARE? (warning): three or more later rows all join by 承接 or 并列·附加; name each relation or move the row down. Hard Z-EDGE: an endpoint is not two node ids with blocks, a status is missing, an `已定` row has an empty 凭据 or is causal with no `@`, one sorted key carries rows of different status, or a causal `接前` (node or `段k` row) has no `@`. Z-EDGE? (one key, two rows, same status) is a warning that still needs the side-by-side ruling.
   - No leaf is drafted until both gates pass.
 
 ### 7.1 Check by layer
@@ -264,8 +263,8 @@ The standalone relation sheet is retired; its fields live in these slots, and `�
 - **S95** **When you find problems, point out the few that actually affect the writing, and give adjustments that can be carried out.**
   - An adjustment is an action class with its position and the misreading it prevents (re-hang, split, add the missing node, narrow the parent, seal `待据`, mark the relation), never a model-written rewrite (references/clarity-acceptance.md A01). Do not force fault-finding; for a simple task hand over only what is needed.
   - Cold-read hazards (unclear subjects, unmarked relations, two-way back-references, words the reader must decode) are defects to fix before submitting, not a count to report; when unsure, ask the lead. Reporting and who fixes: FICCVoice.md V40.
-- **S96** **The tree is grown only when a traversal goes through and each layer reads as a complete small essay.** Where a layer does not go through, hand its opening back for rewriting per FICCVoice.md C01; do not patch the wording. Misplaced content or mismarked relations go to the outline agent as a placement objection through the lead.
+- **S96** **The tree is grown only when a traversal goes through and each layer reads as a complete small essay.** Where a layer does not go through, hand its opening back for rewriting per FICCVoice.md C01; do not patch the wording. Misplaced content or mismarked relations go to the outline agent as a placement objection through the lead. Before relay step ③ packs, read `outline_slice.py skeleton <提纲>` layer by layer: does each opening cover what is below, can you name the S18 relation of each adjacent pair, does any neighbour only explain another? A failed answer is one too.
 
 ## 8 Appendix: sources and on-demand references
 
-Openings, carry-overs and closes: FICCVoice.md C01, C04, C13–C20. Wording and seams: FICCVoice.md V13, V22. Connective rows, supplementary connectives and the two classical systems' disagreements: references/connectives.md. Rationale, examples and history: references/FICCStructure-rationale.md (numbering mapped in its header). The user's original words, past rulings and rule history: references/dev-notes.md section 35. Classical sources, evidence grades and example sources: references/examples-and-rewrites.md, Appendix: Sources. Write the user's new corrections on relations into the section that governs them; the body carries no date markers.
+Openings, carry-overs and closes: FICCVoice.md C01, C04, C13–C20. Wording and seams: FICCVoice.md V13, V22. Connective rows, supplementary connectives and the two classical systems' disagreements: references/connectives.md. Rationale, examples and history: references/FICCStructure-rationale.md. The user's original words, past rulings and rule history: references/dev-notes.md section 35. Classical sources, evidence grades and example sources: references/examples-and-rewrites.md, Appendix: Sources. Write the user's new corrections on relations into the section that governs them; the body carries no date markers.

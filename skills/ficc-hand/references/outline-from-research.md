@@ -20,7 +20,7 @@ Name table per FICCOutline O32–O34; node lines per O31; depth per O24 (to para
 3. Each claim states a view the parent ruled, at the strength `立论.md` fixes: time windows matching the data; model results as ranges with the model named; one-house findings attributed; degree words (创新高, 仍, 几乎, 主要) only where the source says them; no causation that neither a parent ruling in `立论.md` nor the evidence supports (a research inference the parent approved stays, marked with whose it is, its grounds and its conditions); “材料没说” never turned into a denial.
 4. A disagreement `立论.md` does not rule: state it per O21 and put the node on the open-question list.
 5. Order line (`顺序：`): the ordering reason (O18), taken from the question tree's 成文排序依据 column where the node maps to a question-tree row, otherwise written per FICCOutline 3.1; never a bare `Q<id>`. Leave the relation line (`关系：`) empty until ficc-voice's relation sheet fills it; write no relation types or annotation lines.
-6. Each node's unfolding line (`展开`) lists the index ids it uses (E, Q, F), adopted apart from contrast-only (“采纳：E12、E15；对照：E20（Citi）”); every leaf has them.
+6. Each node's unfolding line (`展开`) lists the index ids it uses (E, Q; F rows go to 配图表, FICCOutline O92), adopted apart from contrast-only (“采纳：E12、E15；对照：E20（Citi）”); every leaf has them.
 7. Node ids N-prefixed only; line numbers of other files go in backticks.
 8. Carry register rows' `now` (line number + now text) under the nodes that use them. Mark the author's own sentences 〔作者亲写·逐字〕 and droppable nodes 〔可舍〕 at the end of the claim line.
 

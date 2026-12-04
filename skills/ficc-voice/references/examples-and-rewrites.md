@@ -160,6 +160,17 @@ This file only shows what things look like; it sets no rules. Since 2026-10-11, 
 - Picking up the preceding text: “我们不假思索认定短视的金融市场参与者不担忧赤字，可能有些绝对。至少美债市场的参与者还是很关心赤字问题的。”〔九节〕 (nine-sections.md:177) The first sentence corrects the end of the previous story, and the second gives this paragraph's claim.
 - Posed question: “到现在为止，我们讨论的都是第一步，即市场单纯的下跌。那么，有没有进入到第二步、第三步，比如一些中性交易策略解盘或金融机构资金链断裂的风险呢？目前看来，没有。”〔2025年4月月报〕 (L:253) It first ties back to the framework, then poses the question, and the answer follows right after the question.
 
+## FICCVoice C03
+
+A teaching contrast, not an approved model lead. Old: the "1025散户" lead of 2026-11-25 the user rejected (E3a); new: T0's rewrite the same day (E3d), delivered, with no sentence-level ruling from the user. Source: （作者草稿）.
+
+- A chapter reading the lead does not keep 〔改例〕: “补仓比（净申购除以持有人当日损失，单日同日记账）四跌日均落非熊市年长样本四分位距内，10月30日、11月19日近上沿。” The new lead says it in words, “逢跌申购本是这只基金的常态”, and leaves the ratio, its definition and the quartile band to chapter 4. Likewise the old “全体持有人股票ETF流入一年z值2.7（来源注……）” is gone from the new lead: a z score with its basis note sizes neither the mechanism nor the answer.
+- The mechanism told once as one chain 〔改例〕: old, “按仓位，杠杆ETF持有人（散户偏重、含海外散户）两次被按公式卖出，我们自算ProShares多头10只（TQQQ占七成多）每次约卖300亿美元，美元敞口同缩。净申购低于持有人当日损失即缩敞口，TQQQ份额两次补不上。” New, “杠杆ETF这一层是全文最要紧的机制：持有人逢跌申购，基金的公式却在收盘按跌幅卖出。三倍做多ETF每天收盘要把杠杆复位，标的跌了就得卖，没有申赎时卖出量是持有人当日亏损的两倍。持有人在跌日申购，补上的只是亏损的一部分，美元敞口照样缩。” The new one marks the key link, names who acts and through which link, and only then gives the size (约300亿美元) as the chain's result.
+- What a part does for the answer 〔改例〕: old, “JPM 11月11日列的11月5日下跌放大者名单里无散户。口径不同只比量级，BofA私人客户那周净卖比ProShares多头10只11月5日收盘再平衡卖出小一量级。” reports readings without their use. New, “正因为公式卖出的量级大，读散户的账之前要先把按规则的卖盘分出去，不然会把基金的公式卖出算成散户下单（第1章）。” states the use first and puts the chapter number after it (C06); so does “BofA私人客户的净卖要放回今年的走法里读，这本账不是这次下跌才转向（第3章）。”
+- The reading that would change the answer 〔改例〕: old, “起跌卖方两次未识别。改判见5.3节。” is a coordinate. New, “首位是Robinhood 12月中发布的11月运营数据，这份数据能分清Robinhood所说11月初大体回升的Cash and Deposits来自入金还是卖出，也就是散户的钱是新进来的，还是卖了别的腾出来的。” names the reading, when it comes and which half of the answer it settles.
+
+Limits of the new lead: at 1,341 Chinese characters it runs long (about 15% of the body); the second half of its paragraph 5 (the 52-week multiple, the seasonal profile, the option small-lot reading) and the middle of paragraph 6 (the October broker table) are still chapter readings; the first paragraph's last sentence, “本文拿这三个问题逐本去读散户这一侧的账”, is close to an announcement. The "AI行业资金状况全景" lead of 2026-11-24 (1107AI line) ends on a chapter-by-chapter “第一章问……，看……” paragraph: a table of contents (C04, C06), even with a question per chapter. Neither lead goes into exemplars.md.
+
 ## FICCVoice C04
 
 - The corrected carry-over paragraph 〔亲改〕 (2026-10-11, after the lead of "1009AI表外"; the source-check seat found two places where the author-approved draft disagreed with the body text, and T0 corrected them; verbatim):
