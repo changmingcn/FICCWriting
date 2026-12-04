@@ -2063,7 +2063,7 @@ def pattern_findings(n0, n_parts, patterns=None):
         warn.append(('Z-LEAD?', 'warn', '排法 writes %s after the reason: it is not read; put every pattern before one '
                      'reason, “P<n>＋P<m>（理由：…）” (O76)' % '、'.join(pt['late']), pt.get('line')))
     if not pt.get('reason'):
-        warn.append(('Z-LEAD?', 'warn', '排法 %s gives no reason: add “（理由：<the 适用 line this question meets>）” (O76)'
+        warn.append(('Z-LEAD?', 'warn', '排法 %s gives no reason: add “（理由：<the Fit condition this question meets>）” (O76)'
                      % '＋'.join(ids), pt['line']))
     if len(ids) > 2:
         warn.append(('Z-LEAD?', 'warn', '排法 names %d patterns (%s): at most two, a main and a secondary (%s, 选择与混用)'

@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.1.1 (2026-12-04)
+
+Built from the author's tree of 2026-12-04. Wording of the rules only: no rule, number, threshold or rule id changed.
+
+**The rules are in English throughout**
+- Chinese words mixed into the English rule sentences are now English, one name per thing. Outline slots, tables and status values have English names in the prose (claim, prior link, allocation, figure table, settled, pending evidence and so on). The outline files you write keep their Chinese labels, so outlines written for 2.1.0 still work.
+- A slot map pairs each English name with its Chinese label: FICCVoice.md §0, SKILL.md §2, FICCStructure.md §6 and FICCOutline.md §4.2. `references/glossary.md` §8 lists the names.
+- `references/lead-patterns.md`: the instructions are in English. The examples, the section heading the script reads and the entrance-pattern phrase stay Chinese.
+- Language words the writer uses or avoids in the article, example sentences and quotations stay Chinese.
+
+**Also in this release**
+- `references/dispatch-notes.md` 1 item 10: six packing lessons.
+- `outline_slice.py`: one warning names the Fit condition.
+
+**Release rules**: W43–W47, W51, L1 and L2 follow the new text.
+
 ## 2.1.0 (2026-12-04)
 
 Built from the author's tree of 2026-12-04. The lead, figures and the layers inside a section have new rules. The rule numbers are otherwise stable (O23 and S81 are retired).

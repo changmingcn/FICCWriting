@@ -21,8 +21,8 @@ Monthly short pieces (memory `feedback-monthly-short-pieces.md`), Q&A and data l
 | Step | Gate | Seat (tier) | Products |
 |---|---|---|---|
 | 0 Framing (3.1) | 1 | T0 | `R/brief.md`, `T/成本估算.md` |
-| 1 Corpus inventory (3.2) | 2 | T0 `ficc.py stat/find`; scout (T3) pulls; one triage seat (T1E general-purpose or collator); data: scout runs a script, general-purpose (T1E) writes one | `R/inventory.md`, `R/cand.tsv`, `原件/`, `R/cache/`, `T/results/D-Q<编号>.md` |
-| 2 Digests (3.3) | 2 | digester (T1E) per source, one Workflow wave | `T/results/D-<编号>.md` |
+| 1 Corpus inventory (3.2) | 2 | T0 `ficc.py stat/find`; scout (T3) pulls; one triage seat (T1E general-purpose or collator); data: scout runs a script, general-purpose (T1E) writes one | `R/inventory.md`, `R/cand.tsv`, `原件/`, `R/cache/`, `T/results/D-Q<id>.md` |
+| 2 Digests (3.3) | 2 | digester (T1E) per source, one Workflow wave | `T/results/D-<id>.md` |
 | 3 Map (3.4) | 3 | collator, then ficc-mapper map mode (T1E) | `R/ledger.md`, `R/checks.md` (T0), `R/脉络图.md` |
 | 4 Thesis (3.5) | 3; 4 red team | T0; one dissenter (T1); fresh-eyes wave; top-review on trigger | `R/立论.md`, `R/dissent-map.md`, register rows |
 | 5a Index (3.6) | — | ficc-mapper index mode (T1E) | `T/<文稿名>-资料索引.md` |
@@ -52,7 +52,7 @@ Caps: dynamic-workflow `SKILL.md` (Hard lines); models: `shared-protocols/model-
       - without a mandate, write no trading advice (memory `macro-analysis-not-prediction.md`; FICCOutline 2.1).
     - ⑥ Task roles: the role list below, in `R/brief.md`.
   - The cost estimate (`references/cost-estimate.md`) is in the opening ask (first-secretary `references/control-policy.md` (`WORK-03`)), pricing the fresh-eyes wave both ways when the question is open-ended; actual figures are reported truthfully after the run.
-- ⑥ Task roles (任务角色): the trunk question (主干问题) governs the evidence, the main judgments, the outline and acceptance; explicit must-answers (明确必答项) keep their delivery duty; exploratory leads (探索线索) steer the exploration and owe no answer or section of their own. Doctrine: research-agent `references/framing.md` (Task roles). Here: the role list is kept current in `R/questions.md`; an unresolved critical dependency (关键依赖) goes into map §9 and index §8; the route's completion items are the five of 3.7 and the exit of 3.8; the handoff's open items are the card's open block (`references/handoff.md` 2).
+- ⑥ Task roles: the trunk question governs the evidence, the main judgments, the outline and acceptance; explicit must-answers keep their delivery duty; exploratory leads steer the exploration and owe no answer or section of their own. Doctrine: research-agent `references/framing.md` (Task roles). Here: the role list is kept current in `R/questions.md`; an unresolved critical dependency goes into map §9 and index §8; the route's completion items are the five of 3.7 and the exit of 3.8; the handoff's open items are the card's open block (`references/handoff.md` 2).
 
 ### 3.2 Corpus inventory (step 1)
 
@@ -69,7 +69,7 @@ Caps: dynamic-workflow `SKILL.md` (Hard lines); models: `shared-protocols/model-
 ### 3.4 Map (step 3)
 
 - Ledger per research-agent `references/analysis.md` §1 (fact and conflict rows apart, conflicts to T0; tiers only from the digest template). Map per `references/map-template.md`; the mapper opens original lines only where a dispute, a doubtful figure or a missing field points.
-- `R/checks.md` (T0): 数字｜原件位置｜结果 for the landing figures the root and trunk use, opened at the line, chosen by unverified load-bearing judgments, critical dependencies first, no cap (ficc-research-kit `references/topic-playbook.md` (Stage 2: Digest interpretation)).
+- `R/checks.md` (T0): `数字｜原件位置｜结果` (number, place in the original, result) for the landing figures the root and trunk use, opened at the line, chosen by unverified load-bearing judgments, critical dependencies first, no cap (ficc-research-kit `references/topic-playbook.md` (Stage 2: Digest interpretation)).
 - Done when: each of the eleven elements has content or states “缺”; every evidence item is anchored to a digest row, an unexplored question-tree row to the user's words or `R/brief.md`; critical dependencies, conflicts, mismatched measurement bases, confusables and gaps are marked; the map is at most 25 KB, its byte count stated in the mapper's result.
 
 ### 3.5 Thesis and counter-view (step 4)
@@ -93,11 +93,11 @@ Caps: dynamic-workflow `SKILL.md` (Hard lines); models: `shared-protocols/model-
 ### 3.6 Outline and materials index (step 5)
 
 - 5a per `references/materials-manifest.md`. 5b per the outliner card's build mode and `references/outline-from-research.md` (inputs listed there). User ruling: only ficc-outliner builds the tree.
-- Done when: the tree meets `references/outline-from-research.md` (Build; Done when) with FICCOutline 2.1 header, 4.2 name table and nodes, 8.2 〔标题〕, unfolded to paragraph groups (4.1 step 5, 3.4); the index has one anchored row per load-bearing figure and per judgment.
+- Done when: the tree meets `references/outline-from-research.md` (Build; Done when) with FICCOutline 2.1 header, 4.2 name table and nodes, 8.2 published-heading lines, unfolded to paragraph groups (4.1 step 5, 3.4); the index has one anchored row per load-bearing figure and per judgment.
 
 ### 3.7 Acceptance (step 6)
 
-- One parallel wave: ① ficc-outliner check mode (FICCOutline 9), reports only; ② `python3 ~/.claude/skills/ficc-hand/scripts/tieout.py --outline <提纲> --against <资料索引> <账本>` (`references/materials-manifest.md` 3); ③ the counter-view: a dissenter on the root and trunk claims, seated when the thesis changed after step 4 or a CLAUDE.md Proportion trigger holds (a contested core conclusion, a key data conflict, thin evidence): the six checks of 3.5, degree words, counter-evidence from a lead paused, closed or left out, unverified critical dependencies. ③ reads only the outline, the index, the digests and map §1, and marks each finding “本轮引入” or “旧稿已有”. Otherwise ③ is not seated and the acceptance record says `counter-view: not seated (thesis unchanged since step 4)`.
+- One parallel wave: ① ficc-outliner check mode (FICCOutline 9), reports only; ② `python3 ~/.claude/skills/ficc-hand/scripts/tieout.py --outline <outline> --against <index> <ledger>` (`references/materials-manifest.md` 3); ③ the counter-view: a dissenter on the root and trunk claims, seated when the thesis changed after step 4 or a CLAUDE.md Proportion trigger holds (a contested core conclusion, a key data conflict, thin evidence): the six checks of 3.5, degree words, counter-evidence from a lead paused, closed or left out, unverified critical dependencies. ③ reads only the outline, the index, the digests and map §1, and marks each finding “本轮引入” or “旧稿已有”. Otherwise ③ is not seated and the acceptance record says `counter-view: not seated (thesis unchanged since step 4)`.
 - Outline findings go to a fresh ficc-outliner seat (rule/maintain mode), index findings to a fresh ficc-mapper seat (fix mode); one fix round per list, then tieout again (CLAUDE.md Proportion).
 - Done when: the outline check finds no fault that affects writing; tieout misses are zero or each has T0's disposition; with ③ seated, each counter-view point is judged adopted, partially adopted or not, with one line of discriminating evidence; with ③ not seated, the acceptance record carries the not-seated line.
 - Complete by the five items below, checked against the decision question's answer, each explicit must-answer and each critical dependency, never the leads' answer rate; item 1's important gaps bear on one of those three, item 5's open questions are the card's open block:

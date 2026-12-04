@@ -1,6 +1,6 @@
 # FICCStructure: Judge relations
 
-This file governs relations between nodes, from the whole piece down to complex sentences: rules, boundaries and checks only. The relation agent (ficc-structurer) works on the living outline `<文稿>-提纲.md` after the outline agent (ficc-outliner) grows the tree. It rules each relation's type and whether it holds, writes the ruling into the relation slots (§6), and names a seam by its references/connectives.md row, never by wording. Where a relation does not hold, it returns a placement objection (`安放异议`) to the outline agent through the lead; it neither changes the tree nor decides placement (FICCOutline.md 5). Arrangement verbs (hang, re-hang, split, merge, move) name an objection's content. “The user” is the author; “you” is the agent applying the rule.
+This file governs relations between nodes, from the whole piece down to complex sentences: rules, boundaries and checks only. The relation agent (ficc-structurer) works on the living outline `<文稿>-提纲.md` after the outline agent (ficc-outliner) grows the tree. It rules each relation's type and whether it holds, writes the ruling into the relation slots (§6), and names a seam by its references/connectives.md row, never by wording. Where a relation does not hold, it returns a placement objection to the outline agent through the lead; it neither changes the tree nor decides placement (FICCOutline.md 5). Arrangement verbs (hang, re-hang, split, merge, move) name an objection's content. “The user” is the author; “you” is the agent applying the rule.
 
 ## 1 Relation library: what to judge relations with
 
@@ -72,8 +72,8 @@ This file governs relations between nodes, from the whole piece down to complex 
 | Goals and means | Chain; a trunk group when several means stand side by side | Cause and effect · purpose |
 | Choice and trade-off | Trunk group; once the trade-off is made, the core is the chosen item | Alternative |
 | Time and space | Trunk group, ordered by time or position (for stages, see 3.3) | Sequence; topic frames for position |
-| Setup and payoff | Chain (posed question–answer, promise–fulfillment); a distant foreshadowing–reveal becomes a `关键边表` edge (§5) | Sequence; for preview and payoff, see FICCVoice.md C20 |
-| Echo and variation | A `关键边表` edge (§5); the arrangement does not change | Parallel · add-on relation (repetition); for back-reference and parallel syntax, see FICCVoice.md V23, V25 |
+| Setup and payoff | Chain (posed question–answer, promise–fulfillment); a distant foreshadowing–reveal becomes a key-edge table edge (§5) | Sequence; for preview and payoff, see FICCVoice.md C20 |
+| Echo and variation | A key-edge table edge (§5); the arrangement does not change | Parallel · add-on relation (repetition); for back-reference and parallel syntax, see FICCVoice.md V23, V25 |
 | Pacing and mood regulation | No set arrangement | Not marked at seams; for sentence patterns, see FICCVoice.md V11, V25 |
 
 ## 2 Vertical: what a node does for its parent
@@ -82,9 +82,9 @@ This file governs relations between nodes, from the whole piece down to complex 
 
 ### 2.1 Three arrangements
 
-- **S08** **Separate satellites from the trunk with the cover test.** Cover the block (`遮住测试`) and reread the parent's claim sentence, not its evidence list. If the claim loses part of its answer, the block is trunk; if it loses only support or qualification, it is a satellite. The test sets arrangement, never deletion. A node with only satellite children states its own conclusion.
+- **S08** **Separate satellites from the trunk with the cover test.** Cover the block and reread the parent's claim sentence, not its evidence list. If the claim loses part of its answer, the block is trunk; if it loses only support or qualification, it is a satellite. The test sets arrangement, never deletion. A node with only satellite children states its own conclusion.
 - **S09** **Tell a story through layer-by-layer progression as far as possible.** Same-layer items that can form one deepening line (shallow to deep, appearance to cause, general to specific) are arranged as that line; lay them flat as parallel only when none goes a step beyond another (S22).
-- **S10** **Between sub-points in the same layer, first judge the actual relation, then decide how to write it.** Same-layer branch lines stand in eight relations: turn, supposition, parallel, progression, alternative, cause and effect, condition and sequence (here the 承接关系, sequence relation, not 承接 as the carry-over position). Stages and aspects: S26. Arrangement and core: the S06 row. Marking: §3.
+- **S10** **Between sub-points in the same layer, first judge the actual relation, then decide how to write it.** Same-layer branch lines stand in eight relations: turn, supposition, parallel, progression, alternative, cause and effect, condition and sequence (here the sequence relation, not the carry-over position). Stages and aspects: S26. Arrangement and core: the S06 row. Marking: §3.
 
 ### 2.2 Trunk group
 
@@ -102,35 +102,35 @@ This file governs relations between nodes, from the whole piece down to complex 
 
 ### 2.4 Satellite
 
-- **S14** **Hang a satellite beside the step it serves. Do not set it side by side with the trunk.** It need not match the trunk's kind; state what it does for the trunk and which type-three unfolding (S05) it is. It sits one level down: a paragraph as `段k.j` (FICCOutline.md O57), a sentence per FICCVoice.md V29. Measurement bases follow comparisons, qualifiers follow judgments, evidence follows its statement. Never change the company basket and the gross or net basis at once while “从……到……” (from… to…) reads as one series.
+- **S14** **Hang a satellite beside the step it serves. Do not set it side by side with the trunk.** It need not match the trunk's kind; state what it does for the trunk and which type-three unfolding (S05) it is. It sits one level down: a paragraph as paragraph row k.j (FICCOutline.md O57), a sentence per FICCVoice.md V29. Measurement bases follow comparisons, qualifiers follow judgments, evidence follows its statement. Never change the company basket and the gross or net basis at once while “从……到……” (from… to…) reads as one series.
 - **S15** **A satellite may unfold layer by layer, as deep as the content requires.** Paragraph organization: FICCVoice.md C16.
 
-## 3 Horizontal: 接前 and the relation to sibling nodes
+## 3 Horizontal: the prior link and the relation to sibling nodes
 
-- **S17** **For horizontal relations, look first at sibling nodes under the same parent node.** Siblings are one parent's same-level children (“same-level” and “same-layer” below mean them): how they divide work, their logical relation, why this order, whether they echo. Structural siblings may stand in cause and effect, progression, argument or rebuttal, not only parallel. An adjacent pair's ruling goes in the later sibling's `接前` row (S77).
+- **S17** **For horizontal relations, look first at sibling nodes under the same parent node.** Siblings are one parent's same-level children (“same-level” and “same-layer” below mean them): how they divide work, their logical relation, why this order, whether they echo. Structural siblings may stand in cause and effect, progression, argument or rebuttal, not only parallel. An adjacent pair's ruling goes in the later sibling's prior-link row (S77).
 
 ### 3.1 Identify the relation first
 
 - **S18** **Judge the relation before choosing words. The answer to the diagnostic question decides which class of word to use.**
-  - Put the two sentences or blocks together and go through the table row by row (library mapping: S06). The class goes into `接前`; which seam to mark: FICCVoice.md V22.
-  - A causal class (因果, 因果·目的) or a dependency needs `凭：@<原件锚点>`, a source sentence linking both items. 因果·推断, the text's own inference, needs `凭：` with the anchor of each premise, not a linking sentence; its conclusion follows from those premises, is marked as ours and is never stronger than they are. An inference whose conclusion states a cause, a funding source or a dependency between two facts needs the linking sentence all the same. Without that, rule the class the source does carry (often 承接关系), put the causal reading in `下游禁改边界`, and send a contested seam to the `关键边表` as `待据` (S74).
+  - Put the two sentences or blocks together and go through the table row by row (library mapping: S06). The class goes into the prior link; which seam to mark: FICCVoice.md V22.
+  - A causal class (cause and effect, cause and effect · purpose) or a dependency needs `凭：@<原件锚点>` (grounds), a source sentence linking both items. Cause and effect · inference, the text's own inference, needs `凭：` with the anchor of each premise, not a linking sentence; its conclusion follows from those premises, is marked as ours and is never stronger than they are. An inference whose conclusion states a cause, a funding source or a dependency between two facts needs the linking sentence all the same. Without that, rule the class the source does carry (often sequence), put the causal reading in the downstream no-change boundary (`下游禁改边界`), and send a contested seam to the key-edge table as pending evidence (`待据`; S74).
   - A question with no answer means the two are not in one layer, or the thinking is unclear. Mark each item fact, expectation or supposition; a relation type alone does not show a purpose achieved or a condition met (S28).
 
 | Relation | Diagnostic question (if “yes”, assign this class) | Statement order | Fact status |
 |---|---|---|---|
-| 并列 (parallel) | The two items are of the same kind under the same basis of division; equal weight is not required | Swappable: after a swap they are still the same group and lose only the order; if a swap loses a step, it is 递进 | — |
-| 并列·附加关系 (parallel · add-on relation) | The later item follows on (承接, carry-over), returns to the earlier one (反复, repetition), sharpens it (强调, emphasis), or goes one layer deeper (深化, deepening); mark it above the parallel relation; it is not a ninth relation; emphasis and deepening = progression written in parallel form, arranged as in the progression and deepening row of the 1.4 table | The later item rests on the earlier one | — |
-| 并列·解说 (parallel · explication) | The later item explains, illustrates, or restates the earlier one; then the later item is most likely a satellite of the earlier one, hung per 1.4; it counts as parallel only when the two items truly sit in the same layer; outside `N0` a top `段k` never does (write `段k.j`) | The explaining item follows what it explains | — |
-| 承接关系（先后） (sequence) | The two items have a temporal or logical order that cannot be reversed | Fixed; coming first in time does not by itself make a cause | — |
-| 递进 (progression) | The later item goes one layer further than the earlier one in scope, quantity, degree, or time; without the earlier item, the later item's weight changes | Fixed; a swap loses the added step | — |
-| 转折 (turn) | The later item turns to an opposite or contrasting meaning; opposed meanings are a strong turn, a mere mismatch is a light turn; mark a light turn as usual, and do not substitute a re-mention of earlier text (FICCVoice.md V22) | The turned-to meaning comes second | — |
-| 转折·让步 (turn · concession) | First grant or suppose something, then say the result is unaffected by it; granting a fact is a factual concession, supposing is a hypothetical concession, “怎样都一样” (it is the same either way) is a total concession | The granted or supposed item comes first | Factual concession: the granted item is a fact; hypothetical concession: it is only supposed |
-| 因果 (cause and effect) | The earlier item is an objective cause of the later item | Usually cause first; a “因为” (because) clause may follow its result | — |
-| 因果·推断 (cause and effect · inference) | The earlier item is a premise the reader already accepts, and the later item is a conclusion the text draws from it | Premise first, then the conclusion | — |
-| 因果·目的 (cause and effect · purpose) | The earlier item is done in order to obtain the later item | Either order | — |
-| 假设 (supposition) | The earlier item is only supposed, not asserted | Supposition first | The earlier item has not happened, or may never happen; what follows from it is not later cited as fact (S28) |
-| 选择 (alternative) | Choose one among several possibilities; an open alternative when not yet decided, a settled alternative when the trade-off is made | Options side by side | — |
-| 条件 (condition) | When the earlier item is met, the later item holds: the earlier item is what the result needs in order to hold; further split into sufficient (having it is enough), necessary (without it, it fails), and unconditional (the same either way) | Condition first | — |
+| `并列` (parallel) | The two items are of the same kind under the same basis of division; equal weight is not required | Swappable: after a swap they are still the same group and lose only the order; if a swap loses a step, it is progression | — |
+| `并列·附加关系` (parallel · add-on relation) | The later item follows on (carry-over), returns to the earlier one (repetition), sharpens it (emphasis), or goes one layer deeper (deepening); mark it above the parallel relation; it is not a ninth relation; emphasis and deepening = progression written in parallel form, arranged as in the progression and deepening row of the 1.4 table | The later item rests on the earlier one | — |
+| `并列·解说` (parallel · explication) | The later item explains, illustrates, or restates the earlier one; then the later item is most likely a satellite of the earlier one, hung per 1.4; it counts as parallel only when the two items truly sit in the same layer; outside `N0` a top paragraph row (`段k`) never does (write `段k.j`) | The explaining item follows what it explains | — |
+| `承接关系（先后）` (sequence) | The two items have a temporal or logical order that cannot be reversed | Fixed; coming first in time does not by itself make a cause | — |
+| `递进` (progression) | The later item goes one layer further than the earlier one in scope, quantity, degree, or time; without the earlier item, the later item's weight changes | Fixed; a swap loses the added step | — |
+| `转折` (turn) | The later item turns to an opposite or contrasting meaning; opposed meanings are a strong turn, a mere mismatch is a light turn; mark a light turn as usual, and do not substitute a re-mention of earlier text (FICCVoice.md V22) | The turned-to meaning comes second | — |
+| `转折·让步` (turn · concession) | First grant or suppose something, then say the result is unaffected by it; granting a fact is a factual concession, supposing is a hypothetical concession, “怎样都一样” (it is the same either way) is a total concession | The granted or supposed item comes first | Factual concession: the granted item is a fact; hypothetical concession: it is only supposed |
+| `因果` (cause and effect) | The earlier item is an objective cause of the later item | Usually cause first; a “因为” (because) clause may follow its result | — |
+| `因果·推断` (cause and effect · inference) | The earlier item is a premise the reader already accepts, and the later item is a conclusion the text draws from it | Premise first, then the conclusion | — |
+| `因果·目的` (cause and effect · purpose) | The earlier item is done in order to obtain the later item | Either order | — |
+| `假设` (supposition) | The earlier item is only supposed, not asserted | Supposition first | The earlier item has not happened, or may never happen; what follows from it is not later cited as fact (S28) |
+| `选择` (alternative) | Choose one among several possibilities; an open alternative when not yet decided, a settled alternative when the trade-off is made | Options side by side | — |
+| `条件` (condition) | When the earlier item is met, the later item holds: the earlier item is what the result needs in order to hold; further split into sufficient (having it is enough), necessary (without it, it fails), and unconditional (the same either way) | Condition first | — |
 
 - **S19** **First confirm the two sentences are in the same layer. Do not give satellites “第一、第二” (first, second).** Never list a cause, its example and its result as three “原因” (causes). A method and its example are not same-level; “办法” (method) to “策略” (strategy) is.
 - **S20** **For turns and concessions, look one step further before deciding between same layer and satellite.** The two sides are a same-layer paired contrast (S11) only when both must enter the claim above; a concession limiting one step is that step's satellite (S14). The core is in the consequent, and the claim states its conclusion.
@@ -156,7 +156,7 @@ This file governs relations between nodes, from the whole piece down to complex 
 - **S28** **Back-test each marked word with the diagnostic questions to rule out common misuses.**
   - Supposition written as fact: what sits under “如果” (if), “一旦” (once) or “只要” (as long as), or follows from it, is later cited as having happened.
   - Restatement written as cause: a classification, case split, restatement or illustration written as “之所以……是因为” (the reason… is that), “所以” (so) or “因此” (therefore).
-  - Check: read the half after “因为” (because) or “所以” (so) alone. If it restates or splits the first half, use a colon (：), “分几种” (falls into several kinds), “也就是说” (that is to say), short sentences or a list (no semicolons: FICCVoice.md V07; words: the 转折 and 并列·解说 rows of references/connectives.md).
+  - Check: read the half after “因为” (because) or “所以” (so) alone. If it restates or splits the first half, use a colon (：), “分几种” (falls into several kinds), “也就是说” (that is to say), short sentences or a list (no semicolons: FICCVoice.md V07; words: the turn (`转折`) and parallel · explication (`并列·解说`) rows of references/connectives.md).
 
 ### 3.5 Two layers of relation at one seam
 
@@ -164,63 +164,63 @@ This file governs relations between nodes, from the whole piece down to complex 
 - **S30** **Judge relations by where a node hangs on the tree, not by which sentence it sits next to.**
 - **S31** **When siblings stand in argument or rebuttal, arrange them as siblings first. Re-hang only after the satellite test.** Re-hang only if, with one block covered, the parent still holds and that block only gives evidence or limits for another; it then becomes that block's satellite (S14). Otherwise keep them siblings and mark this layer at the seam.
 
-## 4 Whole set: 分担 completeness (S32)
+## 4 Whole set: allocation completeness (S32)
 
-- **S32** **Verify upward sufficiency and child-set completeness (`分担` row) on every parent node (`N0` included) before descending.**
+- **S32** **Verify upward sufficiency and child-set completeness (allocation row) on every parent node (`N0` included) before descending.**
   - Make the child nodes under one parent node together sufficient to complete the parent node's task. Every child being useful is not enough.
-  - Map each element of the parent's `主旨` to the child ID proving it (`主干／链环／卫星`), state what step disappears when each child is covered, and clear `无人担`, `重复担`, and `子项合计仍证不出`. If all children hold yet the parent's claim still needs an unproved bridge, add the missing source node or narrow the parent's `主旨` and modality before any leaf is drafted.
+  - Map each element of the parent's claim to the child ID proving it (`主干／链环／卫星`: trunk, chain link, satellite), state what step disappears when each child is covered, and clear `无人担` (unassigned), `重复担` (assigned twice), and `子项合计仍证不出` (still unproved by the children together). If all children hold yet the parent's claim still needs an unproved bridge, add the missing source node or narrow the parent's claim and modality before any leaf is drafted.
   - One row per parent: `分担：“<要素>”→N1.1·主干｜…｜遮住测试：…｜无人担：…｜重复担：…｜子项合计仍证不出：…〔判于r<k>〕`. A cleared cell reads `无`; `〔判于r<k>〕` names the tree revision ruled. On `N0` the elements are the root claim's links and the children are the parts.
-  - A leaf with two or more top `段k` rows (FICCOutline.md O57) carries the same row over its paragraphs: each top `段k` is `主干` or `链环`, never `卫星`; `段0` and `段k.j` take no item.
-  - No leaf under it is drafted until the row clears or the parent's `主旨` and modality are narrowed to what the children prove.
+  - A leaf with two or more top paragraph rows (`段k`) (FICCOutline.md O57) carries the same row over its paragraphs: each top paragraph row is trunk or chain link, never satellite; paragraph row 0 and paragraph rows k.j take no item.
+  - No leaf under it is drafted until the row clears or the parent's claim and modality are narrowed to what the children prove.
   - A gap or a duplicate goes to the outline agent as a placement objection: add the node, narrow the parent, or merge, delete or replace (FICCOutline.md 5.2). This rule checks the division of work, not the claim's wording (FICCOutline.md O42).
-  - *Self-check: Cover each child in turn and read the parent `主旨` aloud; then read all child `主旨` lines together and check whether the parent claim follows without an extra premise.*
+  - *Self-check: Cover each child in turn and read the parent claim aloud; then read all child claim lines together and check whether the parent claim follows without an extra premise.*
 
-## 5 Cross-branch links: the 关键边表 (S33, S74)
+## 5 Cross-branch links: the key-edge table (S33, S74)
 
 - **S33** **Judge relations with distant nodes by the relation library too. Write them as outline annotations. Do not change this branch's arrangement.**
-  - After the checks under one parent, look for relations to other branches and judge per S02. The annotation is a `关键边表` row (S74), never a relation row inside one end.
+  - After the checks under one parent, look for relations to other branches and judge per S02. The annotation is a key-edge table row (S74), never a relation row inside one end.
   - Most often crossing branches (1.1): distant foreshadowing–reveal and recurrence, arranged and marked per their S06 rows. Dependencies: S04 item 2. Contrasts: the comparison and contrast row of S06. Paying off a preview: FICCVoice.md C20; foreshadowing on the page: FICCVoice.md C15.
-- **S74** **Give each relation one home (`分担`, `接前`, `关键边表`) and unseal an edge only with one linking source sentence.**
-  - Parent–child: the parent's `分担` (S32). Adjacent siblings: the later sibling's `接前` (S77). Cross-branch, non-adjacent or contested: the `关键边表` only, with `边：<边ID>` on both ends.
-  - Key `关键边表` by the **sorted endpoint pair** only and name the `S18` relation class and direction. Columns: `| 边ID | 端点对（排序键） | 关系类（S18）与作用方向 | 连接句凭据@原件锚点 | 状态（已定／待据／不成立） | 两端禁写边界 | 判于版本 |`. Status is required, and `两端禁写边界` is required once sealed `待据`.
-  - A second row on the same pair is never auto-applied: the relation agent reviews the rows side by side to merge, keep distinct relation classes, or adjudicate. Two seats ruling one pair with different status seal it `待据`, both ends bounded, until one linking sentence appears (evidence-preservation lock); no backfill overwrites `待据`.
-  - To mark a causal or dependency edge (repayment dependency included) `已定`, quote **one primary-source sentence or clause that links both ends**; separate facts at each end without a linking clause must be sealed as `待据` with explicit two-end forbidden claims (`两端禁写边界`). Time order alone never makes a cause. An inference edge (因果·推断) is `已定` when each premise has its anchor, the conclusion follows from them and it states no cause, funding source or dependency (S18); no inference overrides a `待据`.
-  - Seal a tempting link, never skip it: where the sources set a co-timed flow, a parallel move or an adjacent figure beside another node so that a reader could take it for that node's cause, funding or dependency, write the pair's row `待据` with `两端禁写边界` naming the link barred at each end (FICCOutline.md O64). An excluded fact (`范围排除` included) or a ban at one end only does not seal it. A source silent on the link, or saying none is disclosed, gives `待据`; `不成立` needs a source sentence that the link does not hold.
+- **S74** **Give each relation one home (allocation, prior link, key-edge table) and unseal an edge only with one linking source sentence.**
+  - Parent–child: the parent's allocation (S32). Adjacent siblings: the later sibling's prior link (S77). Cross-branch, non-adjacent or contested: the key-edge table only, with the edge line `边：<边ID>` on both ends.
+  - Key the key-edge table by the **sorted endpoint pair** only and name the `S18` relation class and direction. Columns: `| 边ID | 端点对（排序键） | 关系类（S18）与作用方向 | 连接句凭据@原件锚点 | 状态（已定／待据／不成立） | 两端禁写边界 | 判于版本 |`. Status is required, and forbidden claims at both ends (`两端禁写边界`) are required once sealed as pending evidence (`待据`).
+  - A second row on the same pair is never auto-applied: the relation agent reviews the rows side by side to merge, keep distinct relation classes, or adjudicate. Two seats ruling one pair with different status seal it as pending evidence, both ends bounded, until one linking sentence appears (evidence-preservation lock); no backfill overwrites a pending-evidence status.
+  - To mark a causal or dependency edge (repayment dependency included) settled (`已定`), quote **one primary-source sentence or clause that links both ends**; separate facts at each end without a linking clause must be sealed as pending evidence with explicit forbidden claims at both ends. Time order alone never makes a cause. An inference edge (cause and effect · inference) is settled when each premise has its anchor, the conclusion follows from them and it states no cause, funding source or dependency (S18); no inference overrides a pending-evidence status.
+  - Seal a tempting link, never skip it: where the sources set a co-timed flow, a parallel move or an adjacent figure beside another node so that a reader could take it for that node's cause, funding or dependency, write the pair's row as pending evidence with forbidden claims at both ends naming the link barred at each end (FICCOutline.md O64). An excluded fact (scope exclusions included) or a ban at one end only does not seal it. A source silent on the link, or saying none is disclosed, gives pending evidence; refuted (`不成立`) needs a source sentence that the link does not hold.
   - Rows record relations only (ends, class, grounds, limits); placement still decides where content goes (FICCOutline.md 5).
 
 ## 6 Relation slots in the living outline
 
-`接前` and `边` replace the legacy `关系：` lines and cross-branch `标注：` annotations (FICCOutline.md O58's `标注：删` stays). The relation agent writes and rules `分担` (every parent, `N0` included, and multi-top-row leaf), `接前` (every later sibling, and the `接前` cell of each `段k` row), `边` (both ends of an edge) and the tree-head `关键边表`. The outline agent owns the tree and every other slot (`名字表`, `主旨`, `任务`, `顺序`, `展开`, `收尾`, `事实`, `算式`, `消歧`, `段k`); it may enter a provisional `分担` or `接前` row while growing the tree, which the relation agent then rules and stamps `〔判于r<k>〕`. Only the relation agent changes a ruled row.
+Prior link (`接前`) and edge (`边`) replace the legacy `关系：` lines and cross-branch `标注：` annotations (FICCOutline.md O58's `标注：删` stays). The relation agent writes and rules the allocation (`分担`: every parent, `N0` included, and multi-top-row leaf), the prior link (every later sibling, and the prior-link cell of each paragraph row), the edge (both ends of an edge) and the tree-head key-edge table (`关键边表`; its statuses: settled=`已定`, pending evidence=`待据`, refuted=`不成立`). The outline agent owns the tree and every other slot (name table=`名字表`, claim=`主旨`, task=`任务`, order=`顺序`, unfolding=`展开`, close=`收尾`, fact row=`事实`, derivation row=`算式`, disambiguation row=`消歧`, paragraph row=`段k`); it may enter a provisional allocation or prior-link row while growing the tree, which the relation agent then rules and stamps `〔判于r<k>〕`. Only the relation agent changes a ruled row.
 
 ### 6.1 Slots per node
 
 - **S75** **Write relations only into the living outline's relation slots; FICCOutline.md 4.2 defines their grammar once.**
-- **S76** **`分担`: state how the children unfold this node and whether together they complete it.** Judge by library type and arrangement (S05, §2) and by S32.
-- **S77** **`接前`: state which earlier sibling this node follows, by which S18 class, on what grounds.**
-  - Grammar: `接前：N<前号>·<S18关系类>·凭：@<原件锚点>｜下游禁改边界：<…>`; a first child writes `接前：承<父号>题`. `凭` is required for a causal or inferential class (S18); `下游禁改边界` names the reading the writer must not give the seam (`只是并列，不写成因果或递进`).
-  - Confirm the reason in the outline's `顺序` row: whose premises it uses, who later relies on it. If it fails, raise `安放异议` through the lead; the relation agent does not change the order.
-- **S78** **`边` and the `关键边表`: record cross-branch dependencies, echoes, foreshadowing and contrasts.** Judge per S33, record per S74.
+- **S76** **Allocation: state how the children unfold this node and whether together they complete it.** Judge by library type and arrangement (S05, §2) and by S32.
+- **S77** **Prior link: state which earlier sibling this node follows, by which S18 class, on what grounds.**
+  - Grammar: `接前：N<前号>·<S18关系类>·凭：@<原件锚点>｜下游禁改边界：<…>`; a first child writes `接前：承<父号>题`. Grounds (`凭`) are required for a causal or inferential class (S18); the downstream no-change boundary (`下游禁改边界`) names the reading the writer must not give the seam (`只是并列，不写成因果或递进`).
+  - Confirm the reason in the outline's order row: whose premises it uses, who later relies on it. If it fails, raise a placement objection through the lead; the relation agent does not change the order.
+- **S78** **Edge and the key-edge table: record cross-branch dependencies, echoes, foreshadowing and contrasts.** Judge per S33, record per S74.
 - **S79** **Facts and the author's original sentences: cite where they are, do not copy them. The packet attaches readable source excerpts.**
-  - Facts live in the outline agent's `事实` row (FICCOutline.md O51). A relation row cites anchors (`E012@<档名>:L85`); its `凭` is a source anchor, never a copied fact. A fact still to verify becomes its own to-do item with an issue number (`I-nn`, as in the ledger) and stays out of the body.
-  - A sentence marked 〔作者亲写·逐字〕: cite its node; the packet attaches the text (FICCOutline.md O71).
-  - Recompute: for a sentence `inline_guards.py scan` marks `recompute_needed`, the tie-out seat or the relation agent writes `重算：<位置>｜证据锚：<source line of each operand>｜运算：<operands, roles, recompute result closed／unclosed／not_formula>｜授权：<rewrite: explain the denominator with tokens the base holds, no derived number; draft: a signed 算式 row or the author's amendment>`. Without a signed authority the sentence stays as the base states it.
-- **S82** **Which name the whole piece uses for the same thing: per the `名字表` in the outline head.** The writer uses it as given (FICCOutline.md O32–O34; wording: FICCVoice.md V23, V33). A missing name, or one thing with two names, goes to the outline agent as a to-do item: `<东西>：<在哪个节点看到的说法>`.
+  - Facts live in the outline agent's fact row (FICCOutline.md O51). A relation row cites anchors (`E012@<档名>:L85`); its grounds (`凭`) are a source anchor, never a copied fact. A fact still to verify becomes its own to-do item with an issue number (`I-nn`, as in the ledger) and stays out of the body.
+  - A sentence marked `〔作者亲写·逐字〕` (author-written, verbatim): cite its node; the packet attaches the text (FICCOutline.md O71).
+  - Recompute: for a sentence `inline_guards.py scan` marks `recompute_needed`, the tie-out seat or the relation agent writes `重算：<位置>｜证据锚：<source line of each operand>｜运算：<operands, roles, recompute result closed／unclosed／not_formula>｜授权：<rewrite: explain the denominator with tokens the base holds, no derived number; draft: a signed derivation row or the author's amendment>`. Without a signed authority the sentence stays as the base states it.
+- **S82** **Which name the whole piece uses for the same thing: per the name table in the outline head.** The writer uses it as given (FICCOutline.md O32–O34; wording: FICCVoice.md V23, V33). A missing name, or one thing with two names, goes to the outline agent as a to-do item: `<东西>：<在哪个节点看到的说法>`.
 - **S83** **Who controls what at handover: SKILL.md 2.** The relation agent rules relations in the slots and never writes one it knows to be wrong as settled. A specific disagreement goes to the lead, who routes relations to the relation agent and placement or order to the outline agent; finish the conflict-free part first.
 
 ### 6.2 To-do items for other nodes
 
 - **S84** **To-do items for other nodes are governed here; what the writer may change outside its node: references/dispatch-notes.md 2.**
   - When a block is placed here and relations change, list the text elsewhere that must follow: the step the parent's carry-over gives it, the neighbouring siblings' linking-back sentences, and sentences that echo it or set it up. One line each, `待办：<节点号>｜<改什么>｜<为什么>`, routed by the lead with no separate seat round per item.
-  - Outline maintenance (nodes, `主旨`, `任务`, unfoldings, headings, `名字表`, `顺序`) goes to the outline agent. Do not re-judge settled decisions when carrying them out; when maintenance substantively changes a settled claim, content or order, re-rule the affected relation rows.
+  - Outline maintenance (nodes, claims, tasks, unfoldings, headings, the name table, order) goes to the outline agent. Do not re-judge settled decisions when carrying them out; when maintenance substantively changes a settled claim, content or order, re-rule the affected relation rows.
 
 ## 7 Structure Gate: relate before writing
 
 - **S85** **Check layer by layer, pair by pair, group by group, and seam by seam. Every piece goes through this.**
   - First the relations on the tree; after drafting, that each relation the slots name holds in the body text as a proposition. The outline itself and whether its decisions are carried out: FICCOutline.md 9.
   - Before drafting new writing or an authorized reorganization, and before submitting, check in order: node focus by layer (S86), representative parallel nodes (S88), grouping and whole sets (S24, S32), then from deep, dense, turn-heavy places down to clauses (S91).
-  - 闸2: S32's self-check on every `分担` row.
-  - 闸3, one home and one ruling (S74): wherever a relation claims a cause or a dependency (“因为／导致／依赖偿付”), can you paste one source sentence or clause linking both ends, and wherever it is our own inference (“因此／可见”), the anchor of each premise, with a conclusion that follows from them and states no cause, funding source or dependency? If not, seal it `待据`. A co-timed fact a reader could take for a node's cause gets its two-end `待据` row too.
-  - Script gates, `outline_slice.py check-0to1 <文稿>-提纲.md`. Hard Z-SHARE: a node with children (`N0` included), or a leaf with two or more top `段k` rows, lacks `分担`; a closing cell is not `无`; an item names a non-child, or on a leaf `段0`, `段k.j` or `卫星`; or a child or top row carries no item. Below `N0` a top row whose `接前` reads 解说 is a hard Z-PARA. Z-SHARE? (warning): three or more later rows all join by 承接 or 并列·附加; name each relation or move the row down. Hard Z-EDGE: an endpoint is not two node ids with blocks, a status is missing, an `已定` row has an empty 凭据 or is causal with no `@`, one sorted key carries rows of different status, or a causal `接前` (node or `段k` row) has no `@`. Z-EDGE? (one key, two rows, same status) is a warning that still needs the side-by-side ruling.
+  - Gate 2: S32's self-check on every allocation row.
+  - Gate 3, one home and one ruling (S74): wherever a relation claims a cause or a dependency (“因为／导致／依赖偿付”), can you paste one source sentence or clause linking both ends, and wherever it is our own inference (“因此／可见”), the anchor of each premise, with a conclusion that follows from them and states no cause, funding source or dependency? If not, seal it as pending evidence (`待据`). A co-timed fact a reader could take for a node's cause gets its two-end pending-evidence row too.
+  - Script gates, `outline_slice.py check-0to1 <文稿>-提纲.md`. Hard Z-SHARE: a node with children (`N0` included), or a leaf with two or more top paragraph rows (`段k`), lacks its allocation row (`分担`); a closing cell is not `无`; an item names a non-child, or on a leaf `段0`, `段k.j` or `卫星` (satellite); or a child or top row carries no item. Below `N0` a top row whose prior link (`接前`) reads `解说` (explication) is a hard Z-PARA. Z-SHARE? (warning): three or more later rows all join by `承接` (sequence) or `并列·附加` (parallel · add-on); name each relation or move the row down. Hard Z-EDGE: an endpoint is not two node ids with blocks, a status is missing, a settled (`已定`) row has an empty evidence cell (`凭据`) or is causal with no `@`, one sorted key carries rows of different status, or a causal prior link (node or paragraph row) has no `@`. Z-EDGE? (one key, two rows, same status) is a warning that still needs the side-by-side ruling.
   - No leaf is drafted until both gates pass.
 
 ### 7.1 Check by layer
@@ -248,11 +248,11 @@ This file governs relations between nodes, from the whole piece down to complex 
 
 ### 7.3 Parent–child, grouping, subtree
 
-- **S89** **Subtree tests and the outline's own checks belong to FICCOutline.md 9. This file checks `分担` (S32), grouping (S24) and edges (S74).**
+- **S89** **Subtree tests and the outline's own checks belong to FICCOutline.md 9. This file checks allocation (S32), grouping (S24) and edges (S74).**
 
 ### 7.4 Seam check
 
-- **S90** **Seam check: the relation agent checks that each seam carries the relation its `接前` row names, as a proposition; the marker and wording check is the writer's (FICCVoice.md V22).**
+- **S90** **Seam check: the relation agent checks that each seam carries the relation its prior-link row names, as a proposition; the marker and wording check is the writer's (FICCVoice.md V22).**
 
 ### 7.5 What to check first, and where to start
 
@@ -261,9 +261,9 @@ This file governs relations between nodes, from the whole piece down to complex 
 - **S93** **Openings check belongs to FICCVoice.md C23, not to this file.**
 - **S94** **Mechanical checks do not prove the logic holds. Read the content they connect.** Look for causation strengthened out of nothing, speculation turned into fact, qualifiers dropped for smoothness. Complete headings, equal paragraph counts, unchanged numbers, “所以” (so) in every paragraph or a clean `check-0to1` run are no pass.
 - **S95** **When you find problems, point out the few that actually affect the writing, and give adjustments that can be carried out.**
-  - An adjustment is an action class with its position and the misreading it prevents (re-hang, split, add the missing node, narrow the parent, seal `待据`, mark the relation), never a model-written rewrite (references/clarity-acceptance.md A01). Do not force fault-finding; for a simple task hand over only what is needed.
+  - An adjustment is an action class with its position and the misreading it prevents (re-hang, split, add the missing node, narrow the parent, seal as pending evidence, mark the relation), never a model-written rewrite (references/clarity-acceptance.md A01). Do not force fault-finding; for a simple task hand over only what is needed.
   - Cold-read hazards (unclear subjects, unmarked relations, two-way back-references, words the reader must decode) are defects to fix before submitting, not a count to report; when unsure, ask the lead. Reporting and who fixes: FICCVoice.md V40.
-- **S96** **The tree is grown only when a traversal goes through and each layer reads as a complete small essay.** Where a layer does not go through, hand its opening back for rewriting per FICCVoice.md C01; do not patch the wording. Misplaced content or mismarked relations go to the outline agent as a placement objection through the lead. Before relay step ③ packs, read `outline_slice.py skeleton <提纲>` layer by layer: does each opening cover what is below, can you name the S18 relation of each adjacent pair, does any neighbour only explain another? A failed answer is one too.
+- **S96** **The tree is grown only when a traversal goes through and each layer reads as a complete small essay.** Where a layer does not go through, hand its opening back for rewriting per FICCVoice.md C01; do not patch the wording. Misplaced content or mismarked relations go to the outline agent as a placement objection through the lead. Before relay step ③ packs, read `outline_slice.py skeleton <outline>` layer by layer: does each opening cover what is below, can you name the S18 relation of each adjacent pair, does any neighbour only explain another? A failed answer is one too.
 
 ## 8 Appendix: sources and on-demand references
 

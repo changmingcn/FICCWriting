@@ -26,7 +26,7 @@ Supports O02, O24: the eight scales are only names, and the content sets the num
 
 > A block of content may be only a branch line at the level above, and it is the trunk of this place when unfolded.
 
-Supports O03: the same block of content is a branch line at the level above and a trunk when unfolded. Provenance: user 10-09 （二）.
+Supports O03: the same block of content is a branch line at the level above and a trunk when unfolded. Provenance: user 10-09 `（二）`.
 
 > So the same block of text is both a child of its parent node and the parent of its own child nodes,
 
@@ -88,7 +88,7 @@ Supports O18: with only the first two, you cannot see how the conclusions combin
 
 > This rule is most easily missed at the upper layers: at the paragraph level, conclusions already get written, but at parts and sections the text slips back to “这一部分讨论……” (this part discusses…) and “这一节说明……” (this section explains…).
 
-Supports O20, O86: the upper layers most easily miss the conclusion, so check the openings of parts and sections first. Provenance: user 10-11 （六） (gist of the original words: the paragraphs are fine now, but the overall architecture and the main sub-points are not yet).
+Supports O20, O86: the upper layers most easily miss the conclusion, so check the openings of parts and sections first. Provenance: user 10-11 `（六）` (gist of the original words: the paragraphs are fine now, but the overall architecture and the main sub-points are not yet).
 
 > When the body text says “似乎” (seemingly), “据报道” (reportedly), or “部分与会者认为可能” (some participants think it possible), the claim cannot be written as “已经” (already) or “显然” (clearly).
 
@@ -124,7 +124,7 @@ Supports O32: the name table makes parallel writers use the same set of names.
 
 (O33) The check reports conditional and unconditional entries separately.
 
-(O38) ficc-hand's scripts/tieout.py reads the `- **主旨**：` and `## 名字表` forms and reports other forms as 未检查 (not checked).
+(O38) ficc-hand's scripts/tieout.py reads the claim `- **主旨**：` and name-table `## 名字表` forms and reports other forms as `未检查` (not checked).
 
 > Once the outline is checked, the body text only unfolds each node into a complete small article.
 
@@ -256,7 +256,7 @@ Supports O80: logical levels need not all become headings, and many headings do 
 
 > This is the common appearance; it does not mean that logical depth can reach only four layers.
 
-Supports O83: the ordinal convention is appearance, and it does not limit logical depth. Since 2026-11-07 the appearance is numeric by depth with five heading levels: the user found “一、（一）1.（1）” too shallow (“最多分三层，我觉得这样不够”) and asked for “1”“1.1”“1.1.1” extended to five layers, with appendices named 附录 and numbered. Below the fifth level, relations are sorted out inside the section without headings.
+Supports O83: the ordinal convention is appearance, and it does not limit logical depth. Since 2026-11-07 the appearance is numeric by depth with five heading levels: the user found “一、（一）1.（1）” too shallow (“最多分三层，我觉得这样不够”) and asked for “1”“1.1”“1.1.1” extended to five layers, with appendices named `附录` and numbered. Below the fifth level, relations are sorted out inside the section without headings.
 
 ## 9 Check the outline
 
@@ -276,11 +276,11 @@ Supports the whole file: the order of the nine sections is the order in which th
 
 > The outline's use is to give every piece of material a clear position, every position a clear task, and every layer of unfolding relations the reader can understand;
 
-Supports O46, O51: the outline gives every piece of material a position, every position a task, and every layer of unfolding a relation. Provenance: user 10-12 (posted text, near-verbatim: 每一份材料都有明确的位置，每一个位置都有明确的任务，每一层展开都有可以理解的关系 (every piece of material has a clear position, every position has a clear task, and every layer of unfolding has understandable relations)).
+Supports O46, O51: the outline gives every piece of material a position, every position a task, and every layer of unfolding a relation. Provenance: user 10-12 (posted text, near-verbatim: “每一份材料都有明确的位置，每一个位置都有明确的任务，每一层展开都有可以理解的关系” (every piece of material has a clear position, every position has a clear task, and every layer of unfolding has understandable relations)).
 
 > In this way, a story's weight comes both from itself and from the explanatory, persuasive, or narrative force it produces together with other content.
 
-Supports O46, O48: a story's weight also comes from the force it produces together with other content. Provenance: user 10-12 (posted text, near-verbatim: 一个故事的价值既来自它本身，也来自它与其他内容共同产生的解释力、说服力或叙事力量 (a story's value comes both from itself and from the explanatory, persuasive, or narrative force it produces together with other content)).
+Supports O46, O48: a story's weight also comes from the force it produces together with other content. Provenance: user 10-12 (posted text, near-verbatim: “一个故事的价值既来自它本身，也来自它与其他内容共同产生的解释力、说服力或叙事力量” (a story's value comes both from itself and from the explanatory, persuasive, or narrative force it produces together with other content)).
 
 > So the outline is what is delivered before writing begins:
 
@@ -302,7 +302,7 @@ Opening sentence of the history record.
 
 Records the origin of the introduction's division-of-labour sentences.
 
-> Placement (5) moved here from FICCStructure.md 1 on 2026-10-13, under the three-agent relay plan the user approved (within it, placing material by task follows the user's instructions and posted text of 2026-10-12, and the handling of new stories or new material is taken from the writing-structure editing reference the user posted the same day); the seven-part hand-back was split into the placement record here and the relation sheet in FICCStructure.md 6; judging cross-branch annotations moved to FICCStructure.md 5; the annotation format then had its own template (retired 2026-11-21; cross-branch edges now go to the 关键边表, FICCStructure.md S74);
+> Placement (5) moved here from FICCStructure.md 1 on 2026-10-13, under the three-agent relay plan the user approved (within it, placing material by task follows the user's instructions and posted text of 2026-10-12, and the handling of new stories or new material is taken from the writing-structure editing reference the user posted the same day); the seven-part hand-back was split into the placement record here and the relation sheet in FICCStructure.md 6; judging cross-branch annotations moved to FICCStructure.md 5; the annotation format then had its own template (retired 2026-11-21; cross-branch edges now go to the key-edge table, FICCStructure.md S74);
 
 Records the origin of 5, O50, and O64.
 
@@ -318,7 +318,7 @@ Records the origin of O10, O19, O18, O24, O88, O50, O49, and O37.
 
 Records the origin of O40 and O36.
 
-> The center for expository, methodological, and mixed text, the provisional center, first identifying the actual structure of existing body text, the hand-back order for outline checks, the two marks “待补充” (to be supplied) and “待核实” (to be verified), and the faults added later to the eight are taken from the specification the user gave for FICCStructure the same day (development document （十五）).
+> The center for expository, methodological, and mixed text, the provisional center, first identifying the actual structure of existing body text, the hand-back order for outline checks, the two marks “待补充” (to be supplied) and “待核实” (to be verified), and the faults added later to the eight are taken from the specification the user gave for FICCStructure the same day (development document `（十五）`).
 
 Records the origin of O06, O09, O36, O39, O38, and O88.
 
@@ -330,7 +330,7 @@ Records the origin of O04.
 
 Records the origin of O82.
 
-> （十三） The four boundaries the user approved with “按建议” (as suggested), as of 2026-10-13: judging relations and seams from connectives belongs to FICCStructure, and word choice and density belong to FICCVoice;
+> `（十三）` The four boundaries the user approved with “按建议” (as suggested), as of 2026-10-13: judging relations and seams from connectives belongs to FICCStructure, and word choice and density belong to FICCVoice;
 
 Records the origin of the division-of-labour boundaries in the introduction.
 
@@ -350,7 +350,7 @@ Records the origin of O53, O54, O60, and O61.
 
 Records the origin of O16, O38, O69 to O75, O51, and O57.
 
-> After the 2026-10-12 audit, a second split followed (on the principle of （十六） “FICCVoice管措辞” (FICCVoice governs wording), with T0 deciding the split sentence by sentence): the qualifiers in 2.3 reaching down to objects and the labels kept out of the body text in 4.2 merged back into FICCVoice.md (then its 2 and 5.2; now FICCVoice.md V20 and V32), and attaching no writing notes went to the delivery step in SKILL.md;
+> After the 2026-10-12 audit, a second split followed (on the principle of `（十六）` “FICCVoice管措辞” (FICCVoice governs wording), with T0 deciding the split sentence by sentence): the qualifiers in 2.3 reaching down to objects and the labels kept out of the body text in 4.2 merged back into FICCVoice.md (then its 2 and 5.2; now FICCVoice.md V20 and V32), and attaching no writing notes went to the delivery step in SKILL.md;
 
 Records the origin of the parts of 2.3 and 4.2 merged back into FICCVoice.md.
 
@@ -366,7 +366,7 @@ Records the origin of O89's parent–child and subtree tests.
 
 Records the origin of O71 and O70.
 
-> The name table at the head of the outline in 4.2 (originally the name list at the head of the relation sheet, see development document （十九）; “只列已定的” (list only settled names) was kept), plain-language claim lines and 〔标题〕 (heading) lines, the source-list node at the end, and running voice_check after changing headings in 8.2 were merged in from the experience of the five 1012Six articles, per the user's instruction of 2026-10-13 “必须按记下的经验修改FICCVoice” (FICCVoice must be revised by the recorded experience) (development document （二十）).
+> The name table at the head of the outline in 4.2 (originally the name list at the head of the relation sheet, see development document `（十九）`; “只列已定的” (list only settled names) was kept), plain-language claim lines and published-heading lines, the source-list node at the end, and running voice_check after changing headings in 8.2 were merged in from the experience of the five 1012Six articles, per the user's instruction of 2026-10-13 “必须按记下的经验修改FICCVoice” (FICCVoice must be revised by the recorded experience) (development document `（二十）`).
 
 Records the origin of O32 to O35 and O81.
 
@@ -378,7 +378,7 @@ States that old records do not replace the current rules.
 
 Records the origin of removing author self-descriptions from this file and switching to neutral phrasing.
 
-> “这是我定的规矩” (this is a rule I set) was written by T0 on 2026-10-11, and now reads “依用户2026-10-10（五）的裁定” (per the user's ruling of 2026-10-10 （五）);
+> “这是我定的规矩” (this is a rule I set) was written by T0 on 2026-10-11, and now reads “依用户2026-10-10（五）的裁定” (per the user's ruling of 2026-10-10 `（五）`);
 
 Records the origin of the mark in O79's original sentence.
 
@@ -392,20 +392,20 @@ Per the user's 10-16 instruction, the body text carries no marks of the “（�
 
 | Rule | Mark in the original sentence |
 |---|---|
-| Introduction, division-of-labour sentence | 当前分工以2026-10-15用户最新要求为准 (the current division of labour follows the user's latest instructions of 2026-10-15) |
-| O28 | （用户10-16） (user 10-16) |
-| O32 | （用户2026-10-15） (user 2026-10-15) |
-| O34 | （用户2026-10-13裁定） (user ruling of 2026-10-13) |
-| O79 | （依用户2026-10-10（五）的裁定） (per the user's ruling of 2026-10-10 （五）) |
-| O82 | 按用户2026-08-20定的体例 (per the convention the user set on 2026-08-20) |
+| Introduction, division-of-labour sentence | “当前分工以2026-10-15用户最新要求为准” (the current division of labour follows the user's latest instructions of 2026-10-15) |
+| O28 | “（用户10-16）” (user 10-16) |
+| O32 | “（用户2026-10-15）” (user 2026-10-15) |
+| O34 | “（用户2026-10-13裁定）” (user ruling of 2026-10-13) |
+| O79 | “（依用户2026-10-10（五）的裁定）” (per the user's ruling of 2026-10-10 `（五）`) |
+| O82 | “按用户2026-08-20定的体例” (per the convention the user set on 2026-08-20) |
 
 ### Later corrections
 
 Per O90, record here the date and the gist of the original words of each later user correction to the outline. Record the original words verbatim in references/dev-notes.md.
 
-- 2026-10-20 — user: “读法”是AI腔；→ O91 (claim lines speak the article's language). Rolled back 2026-10-21 with the 10-18 snapshot and re-kept the same day (“V57和091要保留。”). Verbatim: references/dev-notes.md 49.
+- 2026-10-20 — user: “读法” is AI tone; → O91 (claim lines speak the article's language). Rolled back 2026-10-21 with the 10-18 snapshot and re-kept the same day (“V57和091要保留。”). Verbatim: references/dev-notes.md 49.
 - 2026-10-24 — O64 L483: the former sentence was a page-level instruction left from the pre-2026-10-17 copy shared with FICCStructure; the page-level home is C15 (“decide it here”; FICCVoice.md C15 since 2026-11-21); the line now states the outliner's own step (the annotation names the content the later node pays off) and points to C15. User: “同意，可以改。” Verbatim: references/dev-notes.md 52.
-- 2026-11-21 — user: “不只是全篇导语，而且是每一部分的导语甚至每一段的首句，都要体现最高信噪比。” and “同意你的推荐” (the recommended plan, including opening-detail relocation on by default in a rewrite). → O73 (a rewrite may move a secondary sample list, parenthetical gloss or source date out of an opening into its supporting sentences or the existing child section that owns it, each destination checked, the claim line intact) and O86 (the information test also checks signal-to-noise in claim lines that open the lead, a part or section, or a paragraph); the page-level rule is C01, with checks in C03 and C23 (FICCVoice.md §1 C01 and its §2 段首款 block since the Wave 2 merge the same day). The same day: “我给你放宽11/30的技能冻结，允许你升级FICC写作技能。” Verbatim and evidence: references/dev-notes.md 63.
-- 2026-11-21 (Wave 2) — user: “同意，五项决策都按你的建议来。” (the five decisions of the 0→1 rebuild spec, each on its recommended option). → the living outline `<文稿>-提纲.md` is the one live file in new writing (template in 4.2; every relation sits in `分担`, `接前`, `边` or the `关键边表`, and no separate placement record is kept); O10 question card and O20 主旨四栏; facts on the tree (O46–O58: 写全/回指/留表, `算式`, `消歧`, `段`); O64 sends cross-branch edges to the `关键边表` (FICCStructure.md S74); the Outline Gate (O84–O89); the old 7.3 is now the secondary rewrite entry (FICCOutline.md 10). Verbatim and evidence: references/dev-notes.md 64; provenance: references/FICCVoice-provenance.md 39.
-- 2026-11-25 — user, 2026-11-24: “导语部分应该是AI行业资金链的机制描述和规模、价格等数字的简要或者半定量描述，点出重要和核心环节，协助读者尽快理解各章节的内容，而不是重复各个章节的价格数字变化。” and 2026-11-25: “导语不是简单重复正文章节的内容，而是对全文的脉络进行梳理，强调重点和机制，使得读者读完导语之后，进入下文，阅读更多内容的时候，能够对这些内容的意义有明确的了解。” then “我觉得应该更新规则”. → O08 (`为何重要：<…>@<出处>`, inferred stakes marked 推定), O10 (each Q names its `答于` node; the lead answers it in words; self-check), O20 (N0's 限 holds only limits whose removal changes the root answer), O76 (N0 段 rows over three or more parts carry the five functions, never one per part, account or Q), O84 (two reads; Z-PARA for N0, Z-Q for 答于, warning Z-LEAD?), O86 (last sentence points to O76) and the 4.2 template; the page-level rule is FICCVoice.md §1 C03. Verbatim and evidence: references/dev-notes.md 65.
-- 2026-11-26 — user: “我认为事前约束应该多一点，如果事前的指导太少，完全依靠事后的审查，会形成大量的返工。事前约束可能缺乏想象力一点，但是我们可以给多种选择，让模型自己选。” then “开始吧”. → O76 (before its 段 rows N0 records `排法：P<n>（理由）`, chosen from references/lead-patterns.md by its 适用 line; the rows follow that pattern's 骨架, merged or reordered only with a stated reason), O84 (Z-PARA's N0 branch adds no 排法 row and a 排法 number not in the menu) and the 4.2 template (N0's 排法 row before 段1). The menu gives seven patterns (P1–P7), each with its fit, paragraph skeleton, the author's examples, common faults and how it differs from the others; the page-level rule is FICCVoice.md §1 C03, checked by C23. Verbatim and evidence: references/dev-notes.md 66.
+- 2026-11-21 — user: “不只是全篇导语，而且是每一部分的导语甚至每一段的首句，都要体现最高信噪比。” and “同意你的推荐” (the recommended plan, including opening-detail relocation on by default in a rewrite). → O73 (a rewrite may move a secondary sample list, parenthetical gloss or source date out of an opening into its supporting sentences or the existing child section that owns it, each destination checked, the claim line intact) and O86 (the information test also checks signal-to-noise in claim lines that open the lead, a part or section, or a paragraph); the page-level rule is C01, with checks in C03 and C23 (FICCVoice.md §1 C01 and its §2 paragraph-opening clause block since the Wave 2 merge the same day). The same day: “我给你放宽11/30的技能冻结，允许你升级FICC写作技能。” Verbatim and evidence: references/dev-notes.md 63.
+- 2026-11-21 (Wave 2) — user: “同意，五项决策都按你的建议来。” (the five decisions of the 0→1 rebuild spec, each on its recommended option). → the living outline `<文稿>-提纲.md` is the one live file in new writing (template in 4.2; every relation sits in the allocation, the prior link, the edge or the key-edge table, and no separate placement record is kept); O10 question card and O20 the four claim slots; facts on the tree (O46–O58: full statement/back-reference/table only, derivation, disambiguation and paragraph rows); O64 sends cross-branch edges to the key-edge table (FICCStructure.md S74); the Outline Gate (O84–O89); the old 7.3 is now the secondary rewrite entry (FICCOutline.md 10). Verbatim and evidence: references/dev-notes.md 64; provenance: references/FICCVoice-provenance.md 39.
+- 2026-11-25 — user, 2026-11-24: “导语部分应该是AI行业资金链的机制描述和规模、价格等数字的简要或者半定量描述，点出重要和核心环节，协助读者尽快理解各章节的内容，而不是重复各个章节的价格数字变化。” and 2026-11-25: “导语不是简单重复正文章节的内容，而是对全文的脉络进行梳理，强调重点和机制，使得读者读完导语之后，进入下文，阅读更多内容的时候，能够对这些内容的意义有明确的了解。” then “我觉得应该更新规则”. → O08 (the stakes, `为何重要：<…>@<出处>`, marked inferred when inferred), O10 (each Q names its answer node; the lead answers it in words; self-check), O20 (N0's limits slot holds only limits whose removal changes the root answer), O76 (N0 paragraph rows over three or more parts carry the five functions, never one per part, account or Q), O84 (two reads; Z-PARA for N0, Z-Q for the answer node, warning Z-LEAD?), O86 (last sentence points to O76) and the 4.2 template; the page-level rule is FICCVoice.md §1 C03. Verbatim and evidence: references/dev-notes.md 65.
+- 2026-11-26 — user: “我认为事前约束应该多一点，如果事前的指导太少，完全依靠事后的审查，会形成大量的返工。事前约束可能缺乏想象力一点，但是我们可以给多种选择，让模型自己选。” then “开始吧”. → O76 (before its paragraph rows N0 records `排法：P<n>（理由）`, chosen from references/lead-patterns.md by its fit line; the rows follow that pattern's skeleton, merged or reordered only with a stated reason), O84 (Z-PARA's N0 branch adds no lead-pattern row and a lead-pattern number not in the menu) and the 4.2 template (N0's lead-pattern row before paragraph row 1). The menu gives seven patterns (P1–P7), each with its fit, paragraph skeleton, the author's examples, common faults and how it differs from the others; the page-level rule is FICCVoice.md §1 C03, checked by C23. Verbatim and evidence: references/dev-notes.md 66.

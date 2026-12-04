@@ -3,14 +3,14 @@
   "measure": "len(text) of the UTF-8 file",
   "root": "~/.claude",
   "files": {
-    "skills/ficc-voice/FICCVoice.md": 58626,
-    "skills/ficc-voice/FICCOutline.md": 53740,
-    "skills/ficc-voice/FICCStructure.md": 39552,
-    "skills/ficc-voice/references/clarity-acceptance.md": 7447,
-    "agents/ficc-outliner.md": 4127,
-    "agents/ficc-structurer.md": 3341,
-    "agents/ficc-composer.md": 3119,
-    "agents/ficc-writer.md": 3797
+    "skills/ficc-voice/FICCVoice.md": 60522,
+    "skills/ficc-voice/FICCOutline.md": 56974,
+    "skills/ficc-voice/FICCStructure.md": 40898,
+    "skills/ficc-voice/references/clarity-acceptance.md": 7701,
+    "agents/ficc-outliner.md": 4339,
+    "agents/ficc-structurer.md": 3485,
+    "agents/ficc-composer.md": 3148,
+    "agents/ficc-writer.md": 3897
   },
   "history": [
     {
@@ -724,6 +724,70 @@
         "skills/ficc-voice/FICCStructure.md": [
           39547,
           39552
+        ]
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "reason": "English pass (user, 2026-12-04: 混杂的中文改成英文): the Chinese slot, table and status names in the rule prose became the glossary's English names, plus one slot map; longer words, no added rule",
+      "changes": {
+        "skills/ficc-voice/FICCVoice.md": [
+          58626,
+          60266
+        ],
+        "skills/ficc-voice/FICCOutline.md": [
+          53740,
+          56856
+        ],
+        "skills/ficc-voice/FICCStructure.md": [
+          39552,
+          40898
+        ],
+        "skills/ficc-voice/references/clarity-acceptance.md": [
+          7447,
+          7701
+        ],
+        "agents/ficc-outliner.md": [
+          4127,
+          4331
+        ],
+        "agents/ficc-structurer.md": [
+          3341,
+          3444
+        ],
+        "agents/ficc-composer.md": [
+          3119,
+          3148
+        ],
+        "agents/ficc-writer.md": [
+          3797,
+          3880
+        ]
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "reason": "Review fixes to the 2026-12-04 English pass: slot map extended in FICCVoice §0 and SKILL.md §2, published-heading line, restored labels",
+      "changes": {
+        "skills/ficc-voice/FICCVoice.md": [
+          60266,
+          60522
+        ],
+        "skills/ficc-voice/FICCOutline.md": [
+          56856,
+          56974
+        ],
+        "agents/ficc-outliner.md": [
+          4331,
+          4339
+        ],
+        "agents/ficc-structurer.md": [
+          3444,
+          3485
+        ],
+        "agents/ficc-writer.md": [
+          3880,
+          3897
         ]
       }
     }

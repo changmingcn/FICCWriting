@@ -8,7 +8,7 @@ Record every load-bearing figure (FACTS row) in full, once; where an item is mis
 - vintage: where statistics were revised or a table's definition changed, state which version (example: from a certain quarterly vintage of Z.1 on, hedge funds are listed separately);
 - holders, custodians, channels: whether people, accounts or institutions are counted, and what is mixed into a balance;
 - dates: the date printed on the original (cover, masthead, disclosure appendix) > the source-list date > the file name's collection date (write “M月D日收录”); “as of” is the data cutoff date, not the release date; do not infer the release date from the file name; dates outside the current year carry the year;
-- anchor: `S<源编号> L<原件行>`, line numbers down to the line.
+- anchor: `S<source id> L<original line>`, line numbers down to the line.
 
 How to write:
 - Three layers: what the original wrote, retelling (“据X”), our inference (marked “我们推断”); hedge words at the original's strength.
@@ -16,13 +16,13 @@ How to write:
 - Quote the whole sentence: the second half of the same line is often a reversal.
 - When the same institution says different things at different times, record a version chain (date plus original words); do not treat it as a misquote.
 - Two reports from the same house on the same day: tell them apart with a short title each.
-- For what the material does not say, write “原文没说X”; do not write it as a denial, and do not fill in for the original. In a source with figures, look at the figure titles, axis labels and notes first, also before a superlative (最／首次／唯一).
+- For what the material does not say, write “原文没说X”; do not write it as a denial, and do not fill in for the original. In a source with figures, look at the figure titles, axis labels and notes first, also before a superlative (“最／首次／唯一”).
 - Names follow the original's terms; do not coin names.
 
-Figures (charts, diagrams and table images that carry a key point: 宏观脉络, 资金流动脉络, 市场作用机制, 全景数据, 重要变化等等):
+Figures (charts, diagrams and table images that carry a key point: the macro thread, the fund-flow thread, market mechanisms, full-picture data, important changes and the like):
 - Open the images themselves (`images/` beside the converted md, or the rendered page); a caption or a `<details>` estimate is not a reading.
 - One line per such figure: `原图｜<图号，如Figure 3>｜<英文图题>｜第<n>页｜<图片路径>｜显示：<一句，带口径>｜数据截至<日期>｜不能读成：<…>`. None: `原图｜无`.
-- A figure not opened: `图未读｜第<n>页｜<图号或图题>｜<原因>`. A bare 图未读 does not count.
+- A figure not opened: `图未读｜第<n>页｜<图号或图题>｜<原因>`. A bare `图未读` (figure not read) does not count.
 - Text conversion silently drops a docx report's native charts. The rendered page is the original; `word/charts/chart<N>.xml` in the zip is a data anchor for an own redraw, never an image path.
 
 Filings and sell-side tables:

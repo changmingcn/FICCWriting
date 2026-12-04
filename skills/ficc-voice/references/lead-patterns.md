@@ -1,222 +1,222 @@
-# Lead patterns（导语排法）
+# Lead patterns
 
-导语写法菜单（用户 2026-11-26：事前多给写法，让模型自己选）。提纲席立 N0 时按各节“适用”选一种排法，可两种并用，写成 `- 排法：P<n>（理由：…）`（FICCOutline.md O76）。写手的 N0 包收 `## 选择与混用` 与所选各节，按骨架写各段（FICCVoice.md C03），C23 对照骨架查。例句逐字摘自作者原文，出处简称：exemplars.md＝references/exemplars.md（范本几、第几段）；nine-sections.md＝references/corpus/nine-sections.md（《九节》全文，第几行）；另有几条例句引自作者未公开的讲稿，本版不收，只留它们的功能说明。标“AI稿”的只作参照或常见错，不是范文。例句借的是排法与句式，其中的判断、数字和作者经历不搬进新稿（exemplars.md 说明）。
+The menu of ways to write the lead (user, 2026-11-26: give more ways up front and let the model choose). When the outline seat builds N0 it picks one pattern by the sections' **Fit** lines, or combines two, and writes `- 排法：P<n>（理由：…）` (FICCOutline.md O76). The writer's N0 pack carries `## 选择与混用` (choosing and combining) and the chosen sections; the writer writes each paragraph to the skeleton (FICCVoice.md C03), and C23 checks against the skeleton. The example sentences are copied word for word from the author's originals. Short source names: exemplars.md = references/exemplars.md (which model text, `范本`, and which paragraph); nine-sections.md = references/corpus/nine-sections.md (full text of “九节”, which line); a few examples quote an unpublished lecture of the author; this release leaves them out and keeps their function labels. Items marked “AI draft” serve only as references or common faults; they are not model texts. What is borrowed from the examples is the arrangement and the sentence pattern; their judgments, figures and the author's experiences are not carried into the new draft (the note in exemplars.md).
 
 ## 选择与混用
 
-- 怎么用：提纲席在 N0 的 段1 之前写排法行，理由写本题对上了“适用”里的哪一条；段行照所选骨架排，两段并一段、换序都要写理由。写手照骨架写，一行骨架对一段，并段处两样功能共一段。
-- 所有排法共守 C03：五样（为何重要、答案与主因、机制链、各部作用、未见与改判）一样不缺；主判断最迟在第3段首句亮出，各排法落在 C03 三种落点（情境与冲突在前、答案在前、读者之问在前）的哪一种，写在“适用”末尾；为何重要按问题卡，不现编；每个开工问用文字作答（方向、分化或仍未定）；本身即答案的判定门槛照原数写，N0 的限照留；导语里的数取量级、不跨判定界线、回指写全处；悲观论者的证据清单归反方节（O53）；各部按链的顺序写，章号跟在用途之后。
-- 先问答案是什么形状，定机制段与各部段怎么排：一条链、紧在某一环，用 P3；有一个读者熟悉、能逐环对上的参照案例，用 P5；答案分在几本账上、合不成一句，用 P6。三者都不像，机制一两段讲得完，就不用形状类。
-- 再问读者带着什么进来，定第1段写什么、答案落在哪段：一个诱人的价格或反常读数，用 P1；不知道这个问题为何要紧，而作者以前立过框架，用 P2；一个流行的担心或说法，用 P4；已知背景、只等本期答案（跟踪更新、月报、短评），用 P7。
-- 两问各得一种，就并用，写 `P<主>＋P<辅>（理由：…）`，主在前，号后可标（主）（辅）；闸门只读“理由”之前的号，不选的写法写进理由。入口类（P1、P2、P4、P7）作主，定第1段、答案所在段和末段；形状类（P3、P5、P6）作辅，只替换主骨架里写机制链与各部作用的段。段数按主骨架，超出上限先合并辅排法的段。只得一种就单用。
-- 替换点：P3 作辅，它的量级段（段2）不在替换之列，照留，紧跟主骨架的答案段（P1＋P3、P4＋P3 都要半定量）。P4＋P5：P4 的段1、段2首句（答案与主因）与段4（悬问）不动；段2的类比换成 P5 段1的参照链；P4 段3换成 P5 段3（逐环对上）与段4（不同处及其含义），各部作用并进逐环对上那段；P5 段5的改判并进悬问。
-- 不并用两种入口类：两个第1段会争答案落点（check-0to1 按上面“入口类（…）”里的号查）。两种形状类并用，只在一种管全篇、另一种管其中一环时可以（P3 画全链，某一环用 P5 对照），管全篇的那种为主，理由里写明。至多两种。
-- 常见组合：P4＋P5（先答读者的疑虑，再拿地产链逐个对照）；P2＋P6（散户题：先交代《九节》的散户框架，再分账答）；P4＋P3、P1＋P3（先入题，再画链）；P7＋P6（跟踪更新里分账给本期答案）。
-- 选错的信号：排完段行，五样里有一样没有段承担；答案落到所选排法的落点之后（各节“适用”末尾）；某一段只能写成“第X章讲……”。出现任一条，换排法或改并用。
-- 短篇（O66）只有两三段：P7 最顺；用别的排法就按骨架并段，答案与主因仍在第1段。
+- How to use it: the outline seat writes the lead-pattern row (`排法`) before N0's paragraph row 1, and the reason says which condition of the **Fit** line this question meets. The paragraph rows follow the chosen skeleton; merging two paragraphs into one or changing the order each needs a written reason. The writer writes to the skeleton, one skeleton line to one paragraph; where paragraphs are merged, the two functions share one paragraph.
+- All patterns keep C03. None of its five items is missing: stakes; the answer and main reason; the mechanism chain; the parts' roles; what is unseen and what would change the answer. The main judgment shows by the first sentence of paragraph 3 at the latest; which of C03's three arrangements (situation and conflict first, the answer first, the reader's question first) a pattern sits on is written at the end of its **Fit** line. The stakes follow the question card (`为何重要`) and are never invented. Every start-work question (`开工问`) is answered in words (direction, split or still open). A decision threshold that is itself the answer keeps its exact number, and N0's limits stay. A number in the lead gives the rough size, never crosses a decision line, and refers back to its full-statement place. The pessimists' evidence list belongs to the counter-view section (O53). The parts are written in the chain's order, the chapter number after the use.
+- First ask what shape the answer has; this settles how the mechanism paragraphs and the parts paragraph are arranged. One chain, tight at one link: use P3. A reference case the reader knows and that can be matched link by link: use P5. An answer split over several accounts that cannot be joined in one sentence: use P6. If it looks like none of the three and one or two paragraphs can tell the mechanism, use no shape pattern.
+- Then ask what the reader comes in with; this settles what paragraph 1 says and in which paragraph the answer lands. A tempting price or an abnormal reading: use P1. The reader does not know why this question matters, and the author has set up a framework before: use P2. A popular worry or view: use P4. The reader knows the background and waits only for this issue's answer (tracking update, monthly report, short commentary): use P7.
+- When each of the two questions yields one pattern, combine them and write `P<主>＋P<辅>（理由：…）`, the main pattern first; the ids may be followed by `（主）` and `（辅）`. The gate reads only the ids before `理由`; patterns not chosen go into the reason. Entrance patterns (`入口类（P1、P2、P4、P7）`) are the main pattern and settle paragraph 1, the paragraph that holds the answer and the last paragraph. Shape patterns (P3, P5, P6) are the secondary pattern and replace only the main skeleton's paragraphs for the mechanism chain and the parts' roles. The number of paragraphs follows the main skeleton; over the cap, merge the secondary pattern's paragraphs first. When only one pattern is found, use it alone.
+- Substitution points. P3 as secondary: its size paragraph (paragraph 2) is not among the paragraphs substituted; it stays and comes right after the main skeleton's answer paragraph (P1＋P3 and P4＋P3 both need semi-quantitative sizes). P4＋P5: P4's paragraph 1, the first sentence of its paragraph 2 (answer and main reason) and its paragraph 4 (open questions) do not change; the analogy in paragraph 2 is replaced by the reference chain of P5's paragraph 1; P4's paragraph 3 is replaced by P5's paragraph 3 (match link by link) and paragraph 4 (differences and what they mean), and the parts' roles merge into the paragraph that matches link by link; what would change the answer, in P5's paragraph 5, merges into the open questions.
+- Do not combine two entrance patterns: the two first paragraphs would compete over where the answer lands (check-0to1 checks by the ids in the `入口类（…）` phrase above). Two shape patterns may be combined only when one governs the whole piece and the other governs one link of it (P3 draws the whole chain, and one link uses P5 to compare); the one that governs the whole piece is the main pattern, and the reason says so. Two patterns at most.
+- Common combinations: P4＋P5 (first answers the reader's worry, then compares one by one with the property chain); P2＋P6 (the retail-investor question: first sets out the retail framework of “九节”, then answers by account); P4＋P3 and P1＋P3 (first bring the reader in, then draw the chain); P7＋P6 (a tracking update that gives this issue's answer by account).
+- Signs of a wrong choice: with the paragraph rows laid out, one of the five items has no paragraph to carry it; the answer lands later than the chosen pattern's landing (end of each section's **Fit** line); some paragraph can only be written as “第X章讲……”. If any one of these appears, change the pattern or switch to a combination.
+- A short piece (O66) has only two or three paragraphs: P7 goes most smoothly; with another pattern, merge paragraphs along its skeleton, and the answer and main reason stay in paragraph 1.
 
-## P1 入口—陷阱—镜头｜Entry, trap, lens
+## P1 Entry, trap, lens
 
-**适用**：题目由一个具体而诱人的价格、读数或现象引出（收益突然变高、价差突然拉开、某个指标创新高），读者顺着它最容易得出错的结论；全篇要交给读者的是一个看问题的镜头，即真正决定结果的那一层（市场生态、资金来源、谁在被迫卖）。专题和长月报的开篇多用。落点：情境与冲突在前，答案与主因在段2，陷阱揭出后紧接。
+**Fit**: The question is brought in by one concrete and tempting price, reading or phenomenon (a return suddenly rises, a spread suddenly widens, an indicator hits a new high), and a reader who follows it most easily reaches a wrong conclusion. What the whole piece hands the reader is a lens for looking at the problem, that is, the layer that really decides the outcome (the market ecology, the source of funds, who is being forced to sell). Often used to open special-topic pieces and long monthly reports. Landing: situation and conflict first; the answer and main reason in paragraph 2, right after the trap is exposed.
 
-**骨架**
-段1：入口。用一个人物或交易台的视角，两三句写那个价格或现象，说出它诱人在哪（数取整，平话说清谁的、什么指标、何时）；末句抛出读者该问的问题：究竟是什么造成了这个价格。〔为何重要（陷阱的代价，按问题卡）〕
-段2：陷阱与答案。先揭价格背后的成因（谁在被迫做什么），说出顺着入口走会掉进什么陷阱；紧接着给本题的答案与主因：决定结果的不是X而是Y，落到本题的判断，不停在一般道理。〔答案与主因〕
-段3：用镜头读机制。首句把镜头落到本题的机制上；接着把机制写成一条链：谁、经哪一环、到什么结果，点出要害环与还没证实的一环。〔机制链〕
-段4：各部作用。按链的顺序逐部说用途，每部至多一句，不报读数：担哪一环，它的发现对答案意味着什么，章号随后。〔各部作用〕
-段5：未见与改判。镜头下还看不见的一环；什么读数出现会改判（如场边资金耗尽的迹象），写到读数与时间。〔未见与改判〕
+**Skeleton**
+Paragraph 1: Entry. From the viewpoint of one person or one trading desk, write that price or phenomenon in two or three sentences and say what makes it tempting (round the number; say in plain words whose, which indicator and when). The last sentence poses the question the reader should ask: what actually caused this price. [stakes (the cost of the trap, per the question card)]
+Paragraph 2: Trap and answer. First expose the cause behind the price (who is being forced to do what) and say what trap a reader who follows the entry falls into. Right after that give this question's answer and main reason: what decides the outcome is not X but Y, brought down to the judgment on this question, not stopping at a general truth. [answer and main reason]
+Paragraph 3: Read the mechanism through the lens. The first sentence brings the lens onto this question's mechanism. Then write the mechanism as one chain: who, through which link, to what result; point out the key link and the link not yet proven. [mechanism chain]
+Paragraph 4: The parts' roles. In the chain's order state the use of each part, at most one sentence per part, no readings reported: which link it carries and what its finding means for the answer, the chapter number after that. [parts' roles]
+Paragraph 5: Unseen, and what would change the answer. The link still not visible through the lens; which reading, if it appears, would change the answer (such as signs that the money on the sidelines is running out), written down to the reading and the time. [unseen and what would change the answer]
 
-**例句（作者原文）**
-- 段1入口：“某天早晨，交易台报出了一个不同寻常的价格：基差交易策略的预期收益突然开始攀升了，由以往的1.0%升至1.2%，意味着加20倍杠杆之后你的策略可以有24%的收益，怎么做？”（exemplars.md 范本一第2段）
-- 段1末的问题：“但是老手交易员很可能会一把拦住这位新手，转而多方打听：究竟发生了什么，才使得市场出现如此诡异的价格？”（exemplars.md 范本一第2段）
-- 段2揭陷阱：“这个诱人价格，是否源于某个倒霉蛋因流动性头寸管理不善，刚刚被券商强制平仓抛出的头寸？”（exemplars.md 范本一第3段）
-- 段2收束：“就这样，看似诱人的市场机会，竟然是一个令人损失惨重的陷阱。”（exemplars.md 范本一第4段）
-- 段2镜头：“所以说，决定中性策略（尤其是高杠杆策略）生死存亡的关键，未必是高明的模型和算法。真正起决定作用的是市场生态”（exemplars.md 范本一第5段）
-- 段2末镜头落到全篇：“刚才的例子说明了中性策略运作的核心逻辑——理解市场的流动性生态，往往比精进交易算法更为重要。”（nine-sections.md 第17行，（二）首段）
-- 段5改判看哪里：“但是只要场边不缺资金，一旦出现扰动，那些观望者将蜂拥而至，迅速填平因流动性踩踏而形成的价格洼地。”（exemplars.md 范本一第6段）
-- 注意：原文的镜头在第5段才出来（《九节》上层结构不守现行规则）；照本排法，场景压进段1，陷阱、镜头与本题答案并进段2。
+**Examples (author's original)**
+- Paragraph 1, entry: “某天早晨，交易台报出了一个不同寻常的价格：基差交易策略的预期收益突然开始攀升了，由以往的1.0%升至1.2%，意味着加20倍杠杆之后你的策略可以有24%的收益，怎么做？”（exemplars.md 范本一第2段）
+- Paragraph 1, closing question: “但是老手交易员很可能会一把拦住这位新手，转而多方打听：究竟发生了什么，才使得市场出现如此诡异的价格？”（exemplars.md 范本一第2段）
+- Paragraph 2, exposing the trap: “这个诱人价格，是否源于某个倒霉蛋因流动性头寸管理不善，刚刚被券商强制平仓抛出的头寸？”（exemplars.md 范本一第3段）
+- Paragraph 2, wrapping up: “就这样，看似诱人的市场机会，竟然是一个令人损失惨重的陷阱。”（exemplars.md 范本一第4段）
+- Paragraph 2, the lens: “所以说，决定中性策略（尤其是高杠杆策略）生死存亡的关键，未必是高明的模型和算法。真正起决定作用的是市场生态”（exemplars.md 范本一第5段）
+- Paragraph 2, end: the lens brought onto the whole piece: “刚才的例子说明了中性策略运作的核心逻辑——理解市场的流动性生态，往往比精进交易算法更为重要。”（nine-sections.md 第17行，（二）首段）
+- Paragraph 5, where to look for what would change the answer: “但是只要场边不缺资金，一旦出现扰动，那些观望者将蜂拥而至，迅速填平因流动性踩踏而形成的价格洼地。”（exemplars.md 范本一第6段）
+- Note: in the original the lens comes out only in paragraph 5 (the upper structure of “九节” does not follow the current rules). In this pattern the scene is pressed into paragraph 1, and the trap, the lens and this question's answer merge into paragraph 2.
 
-**常见错**
-- 照搬《九节》（一）的篇幅，场景写满三四段，镜头到第5段才出来，越过本排法段2的落点（C03 第一种落点：答案在前一两段）。
-- 故事讲完没落到镜头：只有一个惊险场景，读者不知道全篇主张什么（钩子要在补全主张的句子里带出主因，V35）。
-- 入口拿正文的读数逐条铺（日期、口径、来源注），成了数字摘要；入口只要一个价格和一句代价。
-- 段2的镜头停在一般道理（“流动性很重要”），没落到本题的答案，把答案推到段3。
+**Common faults**
+- Copying the length of section 1 of “九节”: the scene fills three or four paragraphs and the lens comes out only in paragraph 5, past this pattern's landing in paragraph 2 (C03's first arrangement: the answer in the first one or two paragraphs).
+- The story ends without coming down to the lens: there is only a thrilling scene, and the reader does not know what the whole piece argues (the hook must bring out the main reason in the sentence that completes the claim, V35).
+- The entry lays out the body's readings one by one (dates, measurement basis, source notes) and becomes a digest of numbers; the entry needs only one price and one sentence on the cost.
+- The lens in paragraph 2 stops at a general truth (“流动性很重要”), does not come down to this question's answer, and pushes the answer to paragraph 3.
 
-**与其他排法的区别**：P4 从市场已有的担心进入，答“这不是X”；P1 从一个看似机会的价格进入，揭出它是陷阱，交给读者的是镜头，不是对某个说法的反驳。P2 先讲问题为何要紧；P1 用陷阱的代价让读者自己觉得要紧。P7 不设入口。
+**Difference from other patterns**: P4 enters from a worry the market already has and answers “这不是X”; P1 enters from a price that looks like an opportunity and exposes it as a trap, and what it hands the reader is a lens, not a rebuttal of some view. P2 first says why the question matters; P1 uses the cost of the trap to let the reader feel it matters. P7 sets no entry.
 
-## P2 意义先行｜Stakes first
+## P2 Stakes first
 
-**适用**：读者未必知道这个问题为何要紧，而作者以前的文章或讲稿已立过框架（问题卡的“为何重要”有出处锚点）；本篇在这个框架下回答新一期的问题。在研线的新一篇、专题研究的开篇多用。落点：情境与冲突在前，答案为段2首句。
+**Fit**: The reader may not know why this question matters, and the author's earlier articles or lecture scripts have already set up a framework (the question card's stakes, `为何重要`, have a source anchor); this piece answers a new issue's question within that framework. Often used for a new piece in a running research line and to open special-topic research. Landing: situation and conflict first; the answer is the first sentence of paragraph 2.
 
-**骨架**
-段1：框架与为何重要。照问题卡的“为何重要”写作者已有的框架：在哪篇说过什么（一两句，带篇名），这个角色或环节在机制里起什么作用，它出事伤到谁、伤多重；末句把框架落成本篇要答的问题（开工问，用文字列，至多四个）。〔为何重要〕
-段2：答案与主因。首句给各问的答案（方向、分化或仍未定），接着一两句主因。〔答案与主因〕
-段3：机制链。把主因写成一条链，点出全文最要紧的一环（“X这一层是全文最要紧的机制：……”这种句式）和还没证实的一环。〔机制链〕
-段4：各部作用。按链的顺序逐部说用途，每部至多一句，不报读数：读这部之前先要知道什么，它的发现改动答案的哪一处，章号随后。〔各部作用〕
-段5：未见与改判。框架里还看不见的一环；首位改判读数是什么、何时发布。〔未见与改判〕
+**Skeleton**
+Paragraph 1: Framework and stakes. Following the question card's stakes, write the framework the author already has: what was said in which piece (one or two sentences, with the piece's title), what this role or link does in the mechanism, whom it hurts and how badly when it breaks. The last sentence brings the framework down to the questions this piece must answer (the start-work questions, listed in words, at most four). [stakes]
+Paragraph 2: Answer and main reason. The first sentence answers each question (direction, split or still open); one or two sentences of main reason follow. [answer and main reason]
+Paragraph 3: Mechanism chain. Write the main reason as one chain; point out the most important link of the whole piece (a sentence pattern like “X这一层是全文最要紧的机制：……”) and the link not yet proven. [mechanism chain]
+Paragraph 4: The parts' roles. In the chain's order state the use of each part, at most one sentence per part, no readings reported: what to know before reading this part and which place in the answer its finding changes, the chapter number after that. [parts' roles]
+Paragraph 5: Unseen, and what would change the answer. The link still not visible in the framework; what the first-ranked reading that would change the answer is, and when it is published. [unseen and what would change the answer]
 
-**例句（作者原文）**
-- 段1作者立过的框架：“在每次市场下跌的时候，被我们认为最聪明、投资能力最强的市场参与者，也就是机构投资者，表现似乎是非常愚蠢的。”（nine-sections.md 第111行，（六）散户的动物精神）
-- 段1框架里的角色：“那么，是哪些擎天白玉柱架海紫金梁，力挽狂澜在危急时刻大力接盘买入？是我们最瞧不起的散户。”（nine-sections.md 第113行）
-- 段1伤到谁、伤多重：“对居民资产负债表的盘剥是最残忍、后患最可怕的灾难，我们身边有很多例子，就不赘述了。”（nine-sections.md 第139行）
-- 段1末落成本篇的问题：“散户这种状态能持续多久？或者说得更直白一点，什么时候散户炒股的资金会花完、接不上？”（nine-sections.md 第133行）
-- 段2主因换一个角度：“我们当然可以从社会现象去解释，包括自媒体泛滥、Z世代20多岁年轻人的心态等等。但我想从另一个角度解释：美国居民资产负债表现在所面临的问题。”（nine-sections.md 第119行）
-- 段5未见：“这种情况使得预判散户资金耗尽的时点不会那么容易。现在最多只能做一些事后跟踪。”（nine-sections.md 第135行）
-- 参照（AI稿，E3d）：《1025散户》11月25日版导语首段从《九节》的散户框架进入，末句列出三个问题（作者草稿第5行）。
+**Examples (author's original)**
+- Paragraph 1, a framework the author set up: “在每次市场下跌的时候，被我们认为最聪明、投资能力最强的市场参与者，也就是机构投资者，表现似乎是非常愚蠢的。”（nine-sections.md 第111行，（六）散户的动物精神）
+- Paragraph 1, the role in the framework: “那么，是哪些擎天白玉柱架海紫金梁，力挽狂澜在危急时刻大力接盘买入？是我们最瞧不起的散户。”（nine-sections.md 第113行）
+- Paragraph 1, whom it hurts and how badly: “对居民资产负债表的盘剥是最残忍、后患最可怕的灾难，我们身边有很多例子，就不赘述了。”（nine-sections.md 第139行）
+- Paragraph 1, end: brought down to this piece's question: “散户这种状态能持续多久？或者说得更直白一点，什么时候散户炒股的资金会花完、接不上？”（nine-sections.md 第133行）
+- Paragraph 2, the main reason from another angle: “我们当然可以从社会现象去解释，包括自媒体泛滥、Z世代20多岁年轻人的心态等等。但我想从另一个角度解释：美国居民资产负债表现在所面临的问题。”（nine-sections.md 第119行）
+- Paragraph 5, unseen: “这种情况使得预判散户资金耗尽的时点不会那么容易。现在最多只能做一些事后跟踪。”（nine-sections.md 第135行）
+- Reference (AI draft, E3d): the first paragraph of the lead of “1025散户”, version of 25 November, enters from the retail framework of “九节”, and its last sentence lists three questions (the author's draft, line 5).
 
-**常见错**
-- 为何重要现编，或写成空话（“散户很重要”）；只用问题卡“为何重要”的出处，卡上写“未给”就交回提纲席，导语里不造。
-- 框架段重抄旧文的读数（几次动荡的日期、各年数字），挤掉本篇的答案；旧文只取角色与机制，一两句。
-- 列完问题，段2就逐账、逐章报读数，不先给答案（E3a，AI稿）。
-- 框架写成文献综述（谁说过什么），没落到本篇的问题。
+**Common faults**
+- The stakes are invented, or written as empty words (“散户很重要”). Use only the source given under the question card's stakes; where the card says `未给` (not given), hand it back to the outline seat, and make none up in the lead.
+- The framework paragraph copies out the old article's readings again (the dates of several bouts of turmoil, the numbers of each year) and squeezes out this piece's answer; from the old article take only the role and the mechanism, in one or two sentences.
+- Once the questions are listed, paragraph 2 reports readings account by account or chapter by chapter and does not give the answer first (E3a, AI draft).
+- The framework is written as a literature review (who said what) and does not come down to this piece's question.
 
-**与其他排法的区别**：P4 的入口是市场的担心，读者已经觉得要紧；P2 的入口是作者自己的框架，读者要先被告知为何要紧。P7 默认读者已知框架，直接给答案。P1 用陷阱的代价唤起要紧感，不靠旧文。
+**Difference from other patterns**: P4's entry is the market's worry, and the reader already feels it matters; P2's entry is the author's own framework, and the reader must first be told why it matters. P7 takes it that the reader knows the framework and gives the answer directly. P1 uses the cost of the trap to arouse the sense that it matters and does not rely on an old article.
 
-## P3 全链地图｜Chain map
+## P3 Chain map
 
-**适用**：题目是一条资金链或传导链的全貌，链上多层、多类主体，读者不先知道钱怎么走就读不懂各章；材料里的规模与价格分得出量级档位；答案是“紧在哪一环”。落点：情境与冲突在前，链画完即给答案，至迟段2首句。
+**Fit**: The question is the whole picture of a funding chain or transmission chain, with several layers and several kinds of parties on it, and a reader who does not first know how the money moves cannot follow the chapters; the sizes and prices in the material can be told apart as size tiers; the answer is “which link is tight”. Landing: situation and conflict first; the answer comes as soon as the chain is drawn, in the first sentence of paragraph 2 at the latest.
 
-**骨架**
-段1：画链。首句写问题卡的为何重要；然后一句一环，从钱的源头写到落点：谁的钱、经过哪一环、付给谁，回流或倒流的一支单写一句；末句点出核心环节和主判断（紧在哪一环、为什么）。〔为何重要、机制链、答案与主因〕
-段2：量级档位。按链的顺序给两三个半定量档位：流量与存量分开，各自的主体与时点用平话说出，取整不跨判定界线，回指写全处；落到“紧”的那一环的量与价。〔答案与主因（量级）〕
-段3：要害环与未证的一环。说清紧的那一环为什么紧（靠谁的信用、什么期限错配、哪条替代渠道已用尽），再写还没证实的一环。〔机制链〕
-段4：各部作用。按链的顺序，每部担哪一段链、它的发现对“紧在哪”意味着什么，章号随后。〔各部作用〕
-段5：未见与改判。链上还看不见的一环；哪几个读数会把“紧”的位置挪走或改判，写到读数与时间。〔未见与改判〕
+**Skeleton**
+Paragraph 1: Draw the chain. The first sentence gives the question card's stakes. Then one sentence per link, from the source of the money to where it ends: whose money, through which link, paid to whom; a branch that flows back or reverses gets a sentence of its own. The last sentence points out the core link and the main judgment (which link is tight, and why). [stakes, mechanism chain, answer and main reason]
+Paragraph 2: Size tiers. In the chain's order give two or three semi-quantitative tiers: flows and stocks kept apart, the party and the date of each said in plain words, rounded but never across a decision line, referring back to the full-statement place; end on the quantity and price of the link that is tight. [answer and main reason (sizes)]
+Paragraph 3: The key link and the unproven link. Say why the tight link is tight (whose credit it rests on, what maturity mismatch, which alternative channel is used up), then write the link not yet proven. [mechanism chain]
+Paragraph 4: The parts' roles. In the chain's order, which stretch of the chain each part carries and what its finding means for “which link is tight”, the chapter number after that. [parts' roles]
+Paragraph 5: Unseen, and what would change the answer. The link on the chain still not visible; which readings would move the place that is tight or change the answer, written down to the reading and the time. [unseen and what would change the answer]
 
-**例句（作者原文）**
-- 段1一条链写到闭环（《九节》（二）美股的互相抬升）：“当一个个故事指向美股无以伦比的投资价值后，大量场外配置型资金——比如退休金、保险公司，甚至欧洲、日本的资金，被吸引着进场。他们往往以大类资产配置的姿态购买大盘指数。这样又替中性策略提供了期指流动性，从而完成了闭环。”（nine-sections.md 第21行）
-- 段1点出核心环节：“显然，这个机制的核心是中性策略被保护的很好，作为流动性从期指、债券等市场向个股、公司债、期权等市场传递的中枢，能够源源不断的发挥作用。”（nine-sections.md 第23行）
-- 段1链接到哪里：“所以这个血包通过货币基金直接接入美元金融体系的两条外围环绕大血管，亦即券商和离岸美元。”（nine-sections.md 第59行）
-- 段2量级档位：“对冲基金的杠杆总量从2023年到2025年几乎翻了一番，目前通过回购和主经纪商（Prime Broker）等方式借助券商通道借的资金，都已经超过了3万亿美元。”（nine-sections.md 第79行）
-- 段3紧在哪一环：“资金从联储流向核心一级交易商是第一步，但指望这些资金能迅速、顺畅地流向中小券商这些流动性的外围，帮他们筹集足够多的钱借给客户去加杠杆抄底，可能有点过于乐观。”（nine-sections.md 第103行）
-- 段4链上各角色：（例句引自作者未公开的讲稿，本版不收）
-- 参照（AI稿）：《AI行业资金状况全景》导语（作者草稿第3–37行）首段画链，后接量价阶梯；同一导语里的图注、表1与表注把口径、日期和逐格判词带进导语，是本排法的常见错。
+**Examples (author's original)**
+- Paragraph 1, one chain written through to the closed loop (“九节” section 2, the mutual lift in US equities): “当一个个故事指向美股无以伦比的投资价值后，大量场外配置型资金——比如退休金、保险公司，甚至欧洲、日本的资金，被吸引着进场。他们往往以大类资产配置的姿态购买大盘指数。这样又替中性策略提供了期指流动性，从而完成了闭环。”（nine-sections.md 第21行）
+- Paragraph 1, pointing out the core link: “显然，这个机制的核心是中性策略被保护的很好，作为流动性从期指、债券等市场向个股、公司债、期权等市场传递的中枢，能够源源不断的发挥作用。”（nine-sections.md 第23行）
+- Paragraph 1, where the chain connects: “所以这个血包通过货币基金直接接入美元金融体系的两条外围环绕大血管，亦即券商和离岸美元。”（nine-sections.md 第59行）
+- Paragraph 2, a size tier: “对冲基金的杠杆总量从2023年到2025年几乎翻了一番，目前通过回购和主经纪商（Prime Broker）等方式借助券商通道借的资金，都已经超过了3万亿美元。”（nine-sections.md 第79行）
+- Paragraph 3, which link is tight: “资金从联储流向核心一级交易商是第一步，但指望这些资金能迅速、顺畅地流向中小券商这些流动性的外围，帮他们筹集足够多的钱借给客户去加杠杆抄底，可能有点过于乐观。”（nine-sections.md 第103行）
+- Paragraph 4, the roles on the chain: (the example quotes an unpublished lecture of the author and is left out of this release)
+- Reference (AI draft): the lead of “AI行业资金状况全景” (the author's draft, lines 3–37) draws the chain in its first paragraph and follows it with a ladder of quantities and prices; in the same lead the figure notes, table 1 and the table notes bring measurement bases, dates and cell-by-cell verdicts into the lead, which is a common fault of this pattern.
 
-**常见错**
-- 画链时把每家公司、每笔交易都写进去，链成了名单；一环一句，只写主体类别与钱的方向，具名只留核心环节。
-- 档位带上口径注、逐笔日期、来源注和表格（上面参照稿的图注与表1，AI稿）；导语只给量级，口径留在写全处。
-- 只画链不下判断：读者知道钱怎么走，不知道紧在哪一环、为什么。
-- 流量与存量、不同主体的数在导语里相加或相比（C03 数的规矩，V18）。
-- 各部按章序介绍，不按链序，链与章脱节。
+**Common faults**
+- Drawing the chain with every company and every deal in it turns the chain into a list of names. One sentence per link, with only the kind of party and the direction of the money; name names only at the core link.
+- The tiers carry basis notes, deal-by-deal dates, source notes and tables (the figure notes and table 1 of the reference draft above, AI draft); the lead gives only the sizes, and the basis stays at the full-statement place.
+- The chain is drawn and no judgment is made: the reader knows how the money moves, not which link is tight or why.
+- Flows and stocks, or the numbers of different parties, are added or compared in the lead (C03's rules on numbers, V18).
+- The parts are introduced in chapter order, not in chain order, and the chain and the chapters come apart.
 
-**与其他排法的区别**：P5 也讲链，但借一个参照案例逐环对上来推结论；P3 不借参照，直接画本题的链并给量级。P6 的各本账合不成一条；P3 的各环合成一条链。P3 是形状类，常作辅（P4＋P3、P1＋P3）。
+**Difference from other patterns**: P5 also tells a chain, but it borrows a reference case and matches it link by link to derive the conclusion; P3 borrows no reference, draws this question's chain directly and gives the sizes. P6's accounts do not join into one; P3's links join into one chain. P3 is a shape pattern, often the secondary one (P4＋P3, P1＋P3).
 
-## P4 疑虑—回应—悬问｜Worry, answer, open questions
+## P4 Worry, answer, open questions
 
-**适用**：市场上已有一个流行的担心或说法（“鬼故事”、崩盘论、悲观论），读者带着它来读；本篇的答案是“这不是X，是Y”；长期问题眼下答不了，要留下终极问题和审视的时间。落点：读者之问在前，段1以问句收，答案为段2首句。
+**Fit**: The market already has a popular worry or view (“鬼故事”, crash talk, pessimism), and the reader comes to the piece with it; this piece's answer is “这不是X，是Y”; the long-term question cannot be answered now, and the lead must leave the reader with the ultimate question and say when it will have to be examined. Landing: the reader's question first; paragraph 1 closes on a question, and the answer is the first sentence of paragraph 2.
 
-**骨架**
-段1：疑虑。写什么事触发了担心（一两件可核的事，带时间），市场在传什么说法；接着一句写问题卡的为何重要（这个担心若成真，伤到谁、伤多重）；末句把它化成读者的问题（“是不是该担心X了？”）。悲观论者的证据清单不进来，归反方节。〔为何重要〕
-段2：回应。首句答“这不是X，是Y”，接着给主因，再用一个类比把机制讲一次，说清类比只对应机制的哪一步。〔答案与主因、机制链〕
-段3：谁承担。照回应的机制，链上谁最不扎实、谁受影响最少；各部按链的顺序担哪一环，章号随后。〔机制链（要害环）、各部作用〕
-段4：悬问。即便眼下不是X，哪几个终极问题仍答不了（一句一问），什么时候迟早要面对；近期判断由哪几个读数、在什么时候检验。〔未见与改判〕
+**Skeleton**
+Paragraph 1: Worry. Write what event set off the worry (one or two checkable things, with their time) and what view is going round the market. Then one sentence gives the question card's stakes (if this worry came true, whom it would hurt and how badly). The last sentence turns it into the reader's question (“是不是该担心X了？”). The pessimists' evidence list does not come in; it belongs to the counter-view section. [stakes]
+Paragraph 2: Answer. The first sentence answers “这不是X，是Y”. Then give the main reason, then tell the mechanism once with one analogy, and say clearly which one step of the mechanism the analogy matches. [answer and main reason, mechanism chain]
+Paragraph 3: Who bears it. Following the mechanism in the answer, who on the chain is least solid and who is least affected; in the chain's order which link each part carries, the chapter number after that. [mechanism chain (key link), parts' roles]
+Paragraph 4: Open questions. Even if it is not X for now, which ultimate questions still cannot be answered (one sentence per question), and when they must be faced sooner or later; which readings test the near-term judgment, and when. [unseen and what would change the answer]
 
-**例句（作者原文）**
-- 段1市场在传的说法：（例句引自作者未公开的讲稿，本版不收）
-- 段1末的问题与段2首句的回应：（例句引自作者未公开的讲稿，本版不收）
-- 段2引出类比：（例句引自作者未公开的讲稿，本版不收）
-- 段2类比落到机制：（例句引自作者未公开的讲稿，本版不收）
-- 段3谁最不扎实：（例句引自作者未公开的讲稿，本版不收）
-- 段4悬问与期限：（例句引自作者未公开的讲稿，本版不收）
-- 月报里的同一走法：“这些观点，有一个共同的特点，就是把价格、成本甚至成本的一部分当成左右市场的唯一变量。我们并不认可这些逻辑。”（exemplars.md 范本五第1段）
-- 《九节》里的回应句：“但是，我并不认为需要担心美元的国际地位在可预见的将来遭遇到严重的、实际的危险。”（nine-sections.md 第181行）
-- 参照（AI稿）：《1027AI》导语（作者草稿第7–15行）照这个走法，但段1塞进了发帖、跌幅、租赁承诺序列等读数与来源，回应句后又带数据截止日期。
+**Examples (author's original)**
+- Paragraph 1, the view going round the market: (the example quotes an unpublished lecture of the author and is left out of this release)
+- Closing question of paragraph 1, and the answer in the first sentence of paragraph 2: (the example quotes an unpublished lecture of the author and is left out of this release)
+- Paragraph 2, bringing in the analogy: (the example quotes an unpublished lecture of the author and is left out of this release)
+- Paragraph 2, the analogy brought down to the mechanism: (the example quotes an unpublished lecture of the author and is left out of this release)
+- Paragraph 3, who is least solid: (the example quotes an unpublished lecture of the author and is left out of this release)
+- Paragraph 4, an open question and its time limit: (the example quotes an unpublished lecture of the author and is left out of this release)
+- The same movement in a monthly report: “这些观点，有一个共同的特点，就是把价格、成本甚至成本的一部分当成左右市场的唯一变量。我们并不认可这些逻辑。”（exemplars.md 范本五第1段）
+- An answer sentence in “九节”: “但是，我并不认为需要担心美元的国际地位在可预见的将来遭遇到严重的、实际的危险。”（nine-sections.md 第181行）
+- Reference (AI draft): the lead of “1027AI” (the author's draft, lines 7–15) follows this movement, but its paragraph 1 is stuffed with readings and sources (posts, price falls, the series of lease commitments), and the answer sentence is followed by a data cut-off date.
 
-**常见错**
-- 段1把悲观论者的证据逐条列出，疑虑段成了反方节（C03、O53）。
-- 回应只说“不是X”，不说“是Y”，读者拿不到主判断。
-- 类比讲成故事，不落到机制，也不说它对应哪一步、检验不了哪一步。
-- 悬问写成“仍需观察”，没有问题本身，没有时间，没有读数。
-- 段1的问句后又转入背景，答案拖到第3段之后。
+**Common faults**
+- Paragraph 1 lists the pessimists' evidence item by item, and the worry paragraph becomes the counter-view section (C03, O53).
+- The answer says only “不是X” and not “是Y”, and the reader does not get the main judgment.
+- The analogy is told as a story, does not come down to the mechanism, and does not say which step it matches and which step it cannot test.
+- The open question is written as “仍需观察”, with no question itself, no time and no reading.
+- After the question sentence of paragraph 1 the text turns back to background, and the answer is dragged past paragraph 3.
 
-**与其他排法的区别**：P1 的入口是一个价格（看似机会），P4 的入口是一个说法（看似危险）。P7 先给答案，流行说法只在后面作反驳；P4 整个导语围着那个说法转。P4 必留悬问，别的排法末段写改判读数即可。
+**Difference from other patterns**: P1's entry is a price (looks like an opportunity); P4's entry is a view (looks like a danger). P7 gives the answer first, and the popular view comes only later, to be rebutted; P4's whole lead turns on that view. P4 must leave an open question; in other patterns it is enough for the last paragraph to write the readings that would change the answer.
 
-## P5 对照｜Side by side
+## P5 Side by side
 
-**适用**：有一个读者熟悉、作者已经讲透的参照案例（中国地产融资链、2006–2008年美国住房与次贷、欧债），当前案例的角色能逐个对上；结论要靠相同处与不同处推出：同在哪里、不同在哪里、所以风险落在哪里。落点：情境与冲突在前，参照的机制一段立完，答案为段2首句。
+**Fit**: There is a reference case the reader knows and the author has already explained thoroughly (China's property financing chain, US housing and subprime in 2006–2008, the European debt crisis), and the current case's roles can be matched to it one by one; the conclusion must be derived from the similarities and the differences: where they are the same, where they differ, and so where the risk falls. Landing: situation and conflict first; the reference's mechanism is set up in full in one paragraph, and the answer is the first sentence of paragraph 2.
 
-**骨架**
-段1：参照的机制。一段写参照案例的链：钱从哪个源头来，压力留在哪里，哪一刀让它断了；接着一句写问题卡的为何重要（当前案例若与参照同构，代价落在谁身上）；末句提出对照的问题（当前案例是否同构）。〔为何重要（按问题卡）〕
-段2：答案。首句给对照结论：同在哪里、不同在哪里、所以当前案例的风险落在哪个角色或哪种后果；接着一句主因。〔答案与主因〕
-段3：逐环对上。按链的顺序把当前案例的角色对到参照的角色上（“X就像……”），一对一句；点出最像参照里出事那一环的角色。〔机制链（要害环）〕
-段4：不同处及其含义。一两处关键不同（制度、敞口、期限），每处说清它把结论推向哪边；说明对照到哪一步为止。〔答案与主因（限定）〕
-段5：各部作用与改判。各部按链的顺序担哪一环，章号随后；什么读数会让对照失效或改判。〔各部作用、未见与改判〕
+**Skeleton**
+Paragraph 1: The reference's mechanism. One paragraph on the reference case's chain: which source the money comes from, where the pressure stays, which cut broke it. Then one sentence gives the question card's stakes (if the current case has the same structure as the reference, on whom the cost falls). The last sentence poses the comparison question (whether the current case has the same structure). [stakes (per the question card)]
+Paragraph 2: Answer. The first sentence gives the conclusion of the comparison: where they are the same, where they differ, and so on which role or which kind of consequence the current case's risk falls; one sentence of main reason follows. [answer and main reason]
+Paragraph 3: Match link by link. In the chain's order match the current case's roles to the reference's roles (“X就像……”), one sentence per pair; point out the role most like the link that broke in the reference. [mechanism chain (key link)]
+Paragraph 4: Differences and what they mean. One or two key differences (institutions, exposure, maturity); for each say which way it pushes the conclusion; say at which step the comparison stops. [answer and main reason (qualification)]
+Paragraph 5: The parts' roles, and what would change the answer. In the chain's order which link each part carries, the chapter number after that; which readings would make the comparison fail or change the answer. [parts' roles, unseen and what would change the answer]
 
-**例句（作者原文）**
-- 段1/段3把角色对上：（例句引自作者未公开的讲稿，本版不收）
-- 段3逐个对上：（例句引自作者未公开的讲稿，本版不收）
-- 段3最像出事那一环：（例句引自作者未公开的讲稿，本版不收）
-- 段4不同处及其含义：（例句引自作者未公开的讲稿，本版不收）
-- 段4制度上的不同：（例句引自作者未公开的讲稿，本版不收）
-- 段2用对照定时点：“所以，何不试试把现在对AI的批评类比2006年的美国住房市场？在我看来，如果以后AI泡沫真的破灭了，在回顾当下这个时点时，可能现在最多只是到了中场。”（nine-sections.md 第225行）
-- 段4不同处背后的机制：“这与2008年完全不一样，当时大量的房地产证券化以打包进ABCP滚动发行的方式借短投长，所以一旦短期资金市场凝固，马上就爆炸了。”（nine-sections.md 第155行）
-- 参照（AI稿）：《1105AIHouse》导语（作者草稿第5–9行）先立地产链，再说AI链“骨架几乎一样”。
+**Examples (author's original)**
+- Paragraph 1 or 3, matching the roles: (the example quotes an unpublished lecture of the author and is left out of this release)
+- Paragraph 3, matching one by one: (the example quotes an unpublished lecture of the author and is left out of this release)
+- Paragraph 3, most like the link that broke: (the example quotes an unpublished lecture of the author and is left out of this release)
+- Paragraph 4, a difference and what it means: (the example quotes an unpublished lecture of the author and is left out of this release)
+- Paragraph 4, an institutional difference: (the example quotes an unpublished lecture of the author and is left out of this release)
+- Paragraph 2, using the comparison to fix the point in time: “所以，何不试试把现在对AI的批评类比2006年的美国住房市场？在我看来，如果以后AI泡沫真的破灭了，在回顾当下这个时点时，可能现在最多只是到了中场。”（nine-sections.md 第225行）
+- Paragraph 4, the mechanism behind a difference: “这与2008年完全不一样，当时大量的房地产证券化以打包进ABCP滚动发行的方式借短投长，所以一旦短期资金市场凝固，马上就爆炸了。”（nine-sections.md 第155行）
+- Reference (AI draft): the lead of “1105AIHouse” (the author's draft, lines 5–9) first sets up the property chain, then says of the AI chain “骨架几乎一样”.
 
-**常见错**
-- 参照案例讲成历史回顾，占掉两三段；参照只要它的链和断点，一段。
-- 只讲相同处，读者得到“又一个地产泡沫”的错觉；不同处和它的含义必写，对照到哪一步为止也要写。
-- 逐环对上写成并列名单，每个角色都对一遍，不点出最像出事那一环的角色。
-- 不同处只列不判，不说它把结论推向哪边。
-- 把参照的数（地产的规模、比例）当作当前案例的量级。
+**Common faults**
+- The reference case is told as a history review and takes up two or three paragraphs; of the reference only its chain and its breaking point are needed, in one paragraph.
+- Only the similarities are told, and the reader gets the false impression of “又一个地产泡沫”; the differences and what they mean must be written, and so must the step at which the comparison stops.
+- The link-by-link match is written as a parallel list that matches every role once and does not point out the role most like the link that broke.
+- The differences are listed but not judged, without saying which way they push the conclusion.
+- The reference's numbers (the size and shares of property) are taken as the current case's sizes.
 
-**与其他排法的区别**：P3 直接画本题的链；P5 借参照的链来读本题的链。P6 是本题内部几本账合不起来；P5 是本题与另一个案例逐环比。P5 是形状类，常配 P4（先答担心，再用参照讲机制）。
+**Difference from other patterns**: P3 draws this question's chain directly; P5 borrows the reference's chain to read this question's chain. In P6 several accounts inside this question do not join; P5 compares this question with another case link by link. P5 is a shape pattern, often paired with P4 (first answer the worry, then tell the mechanism with the reference).
 
-## P6 分账并列｜Accounts apart
+## P6 Accounts apart
 
-**适用**：开工问的答案分在几本账上（几类主体、几种口径或几个渠道），彼此合不成一句，硬合会误读（“散户在接”与“散户在卖”同时成立）；全篇主判断就是这几本账为何必须分开读、各答哪一面（O21：部分合不起来时说清是什么把它们分开）。落点：情境与冲突在前，共同问题一提出，“要分账说”及其原因即为段1末句，至迟段2首句。
+**Fit**: The answer to the start-work question is split over several accounts (several kinds of parties, several measurement bases or several channels) that cannot be joined in one sentence, and forcing them together misleads (“散户在接” and “散户在卖” hold at the same time); the whole piece's main judgment is why these accounts must be read apart and which side each one answers (O21: where the parts do not add up, say what keeps them apart). Landing: situation and conflict first; as soon as the shared question is raised, “要分账说” (it must be answered by account) and the reason for it are the last sentence of paragraph 1, or the first sentence of paragraph 2 at the latest.
 
-**骨架**
-段1：共同问题与答案。写几本账共同要答的问题（为何要紧按问题卡），接着给主判断：这个问题要分账答、合不成一句，是哪一个机制把它们分开（如一本账是规则卖盘，一本账是主动下单）。〔为何重要、答案与主因〕
-段2：分开它们的机制。把分开各账的机制写成一条链，说明不分开会把什么误读成什么（如把基金的公式卖出算成散户下单）；点出最要紧的那一层。〔机制链〕
-段3：各账各答哪一面。按机制的顺序逐账说用途，每账至多一句，不报读数：回答问题的哪一面、方向如何、在哪一部（章号随后）；各账不加总，不写跨账的一句话。〔各部作用、答案与主因（分项）〕
-段4：能否合读与改判。分两种写：信息暂缺（各账本可合读，只差一个读数）时，写哪个读数、何时补上；结构不同（如基金的公式卖出对散户的主动下单）时，写明它们不能相加、只能各自读，什么情形才可比。末句写哪本账的哪个读数会改判。〔未见与改判〕
+**Skeleton**
+Paragraph 1: The shared question and the answer. Write the question the accounts answer together (why it matters: per the question card). Then give the main judgment: this question must be answered by account and cannot be joined in one sentence, and which mechanism keeps them apart (such as one account being rule-based selling and another active orders). [stakes, answer and main reason]
+Paragraph 2: The mechanism that keeps them apart. Write the mechanism that keeps the accounts apart as one chain, and say what would be misread as what if they were not kept apart (such as counting the funds' formula selling as retail orders); point out the most important layer. [mechanism chain]
+Paragraph 3: Which side each account answers. In the mechanism's order state the use of each account, at most one sentence per account, no readings reported: which side of the question it answers, in which direction, and in which part (the chapter number after that). The accounts are not added up, and no single sentence is written across accounts. [parts' roles, answer and main reason (by item)]
+Paragraph 4: Whether they can be read together, and what would change the answer. Write two cases apart. When information is missing for now (the accounts could be read together and only one reading is missing), write which reading it is and when it will be filled in. When the structure differs (such as the funds' formula selling against retail investors' active orders), write that they cannot be added and can only be read each on its own, and in what situation they become comparable. The last sentence writes which reading of which account would change the answer. [unseen and what would change the answer]
 
-**例句（作者原文）**
-- 段1合不成一句的结论：“我们看到的现象，似乎是散户击败了机构，其实未必。因为机构了解风险，也没有兴趣顶着炮火前进，所以一旦感知风暴就迅速斩仓躲到安全地带。”（nine-sections.md 第131行）
-- 段1为何要分开读：“很难判断，散户跟机构不一样。对机构，我们有固定的判断方法”（nine-sections.md 第135行）
-- 段2分开它们的机制：“但对散户，这个故事不一样。散户的资金流特征是连绵不绝：每个月甚至每个星期都有一点流入。”（nine-sections.md 第135行）
-- 段1同一策略在两地分开读：“在美股，正好是相反的故事。”（nine-sections.md 第21行）
-- 段3一类主体一句：“第二类：泡沫的旁观者，比如主流基金公司的基金经理，他们与这些泡沫并没有直接利害关系。”（nine-sections.md 第219行）
-- 段3链上各角色分账：（例句引自作者未公开的讲稿，本版不收）
-- 段4信息暂缺：作者原文暂无。示意：“散户这本账还差一个读数：下月的月度数出来，才分得清钱是新进来的，还是卖了别的腾出来的。”（示意，非原文）
-- 段4结构不同：作者原文暂无。示意：“基金的公式卖出和散户的主动下单不能相加，只能各自读：前者跟着规则走，后者跟着钱走；要两边都换成同一口径的资金来源，才谈得上谁接了谁。”（示意，非原文）
-- 参照（AI稿，E3d）：《1025散户》11月25日版导语第2段“散户还接不接，要分账说”与第4段“读散户的账之前要先把按规则的卖盘分出去”是本排法的走法（作者草稿第7、11行）；同一导语第5、6段仍按账报读数（四周均值、52周均值的倍数、季节剖面），是本排法要防的。
+**Examples (author's original)**
+- Paragraph 1, a conclusion that cannot be joined in one sentence: “我们看到的现象，似乎是散户击败了机构，其实未必。因为机构了解风险，也没有兴趣顶着炮火前进，所以一旦感知风暴就迅速斩仓躲到安全地带。”（nine-sections.md 第131行）
+- Paragraph 1, why they must be read apart: “很难判断，散户跟机构不一样。对机构，我们有固定的判断方法”（nine-sections.md 第135行）
+- Paragraph 2, the mechanism that keeps them apart: “但对散户，这个故事不一样。散户的资金流特征是连绵不绝：每个月甚至每个星期都有一点流入。”（nine-sections.md 第135行）
+- Paragraph 1, the same strategy read apart in two places: “在美股，正好是相反的故事。”（nine-sections.md 第21行）
+- Paragraph 3, one sentence for one kind of party: “第二类：泡沫的旁观者，比如主流基金公司的基金经理，他们与这些泡沫并没有直接利害关系。”（nine-sections.md 第219行）
+- Paragraph 3, separate accounts for the roles on the chain: (the example quotes an unpublished lecture of the author and is left out of this release)
+- Paragraph 4, information missing for now: the author has no original for this yet. Illustration: “散户这本账还差一个读数：下月的月度数出来，才分得清钱是新进来的，还是卖了别的腾出来的。”（示意，非原文）
+- Paragraph 4, the structure differs: the author has no original for this yet. Illustration: “基金的公式卖出和散户的主动下单不能相加，只能各自读：前者跟着规则走，后者跟着钱走；要两边都换成同一口径的资金来源，才谈得上谁接了谁。”（示意，非原文）
+- Reference (AI draft, E3d): in the lead of “1025散户”, version of 25 November, “散户还接不接，要分账说” in paragraph 2 and “读散户的账之前要先把按规则的卖盘分出去” in paragraph 4 are the movement of this pattern (the author's draft, lines 7 and 11); paragraphs 5 and 6 of the same lead still report readings account by account (four-week averages, multiples of the 52-week average, seasonal profiles), which is what this pattern must guard against.
 
-**常见错**
-- 一本账一段、每段报读数（E3a，AI稿：“买边是J.P. Morgan（下称JPM）Delta-One反弹那周……全体持有人股票ETF流入一年z值2.7”）；导语只说各账答哪一面，读数留在各部。
-- 硬合成一句（“散户整体在接”），或把口径不同的各账读数相加、相比。
-- 只说“各账不同”，不说是什么机制把它们分开、合起来会误读成什么。
-- 段行一账一行（O76 不许一行一部、一账、一问）；各账在段3里逐账说用途，每账至多一句。
+**Common faults**
+- One paragraph per account, each paragraph reporting readings (E3a, AI draft: “买边是J.P. Morgan（下称JPM）Delta-One反弹那周……全体持有人股票ETF流入一年z值2.7”); the lead says only which side each account answers, and the readings stay in the parts.
+- Forced into one sentence (“散户整体在接”), or the readings of accounts with different measurement bases are added or compared.
+- Saying only “各账不同” (the accounts differ), without saying which mechanism keeps them apart and what they would be misread as when joined.
+- The paragraph rows run one row per account (O76 does not allow one row per part, account or question); state the accounts' uses account by account within paragraph 3, at most one sentence per account.
 
-**与其他排法的区别**：P3 的各环合成一条链，答案是紧在哪一环；P6 的各账合不成一条，答案是为何分开、各答哪一面。P5 与外部案例比；P6 在本题内部分账。P6 是形状类，常配 P2（先交代问题为何要紧）或 P7（跟踪更新里分账给本期答案）。
+**Difference from other patterns**: P3's links join into one chain, and the answer is which link is tight; P6's accounts do not join into one, and the answer is why they are kept apart and which side each one answers. P5 compares with an outside case; P6 keeps separate accounts inside this question. P6 is a shape pattern, often paired with P2 (first say why the question matters) or P7 (a tracking update that gives this issue's answer by account).
 
-## P7 答案先行｜Answer first
+## P7 Answer first
 
-**适用**：跟踪更新、月报、短评，读者已知背景与框架，最要的是本期答案；或答案明确，导语的主要工作是给成立条件，有可证的流行说法时再反驳它。短篇（O66）首选。落点：答案在前，答案为段1首句。
+**Fit**: Tracking updates, monthly reports and short commentaries, where the reader already knows the background and framework and most wants this issue's answer; or the answer is clear, and the lead's main work is to give the conditions under which it holds and, when there is a documented popular view, to rebut it. First choice for short pieces (O66). Landing: the answer first; the answer is the first sentence of paragraph 1.
 
-**骨架**
-段1：答案与主因。首句给主判断（方向、程度、时间，如“会成为大雷，但不会在明年”），第二句给主因；跟踪更新写明比上期变了什么、没变什么，上期判错的直说。〔答案与主因〕
-段2：成立条件。为何重要一句带过（跟踪更新可指回立框架的前文）；把主因写成一条链，列出它成立要满足的两三个条件（一句一条），点出最可能不满足的那一条。〔为何重要、机制链〕
-段3：反驳或限定。有可证的流行说法时（材料里有人这样说，出处可指），点名它，一句说它错在哪（把哪个变量当成了唯一变量），给一个反例或对照（一两句）；没有时，这一段写成立条件的边界与观察项：哪个条件最先松动、看哪个读数。〔答案与主因（限定）〕
-段4：各部作用与观察项。各部按链的顺序担哪一环，章号随后；哪个读数出现就改判，写到读数与时间。〔各部作用、未见与改判〕
-短评可并成两段：段1答案与主因，段2条件、反驳（有可证的流行说法时）与改判。
+**Skeleton**
+Paragraph 1: Answer and main reason. The first sentence gives the main judgment (direction, degree, time, such as “会成为大雷，但不会在明年”), the second sentence the main reason; a tracking update writes what changed and what did not change from the last issue, and says directly what the last issue misjudged. [answer and main reason]
+Paragraph 2: Conditions under which it holds. The stakes take one passing sentence (a tracking update may refer back to the earlier article that set up the framework). Write the main reason as one chain, list the two or three conditions that must be met for it to hold (one sentence each), and point out the one most likely not to be met. [stakes, mechanism chain]
+Paragraph 3: Rebuttal or qualification. When there is a documented popular view (someone in the material says so, and the source can be pointed to), name it, say in one sentence where it is wrong (which variable it takes as the only variable), and give one counter-example or contrast (one or two sentences). When there is none, this paragraph writes the boundary of the conditions and the watch items: which condition loosens first, and which reading to watch. [answer and main reason (qualification)]
+Paragraph 4: The parts' roles and watch items. In the chain's order which link each part carries, the chapter number after that; which reading, once it appears, would change the answer, written down to the reading and the time. [parts' roles, unseen and what would change the answer]
+A short commentary may merge into two paragraphs: paragraph 1 the answer and main reason; paragraph 2 the conditions, the rebuttal (when there is a documented popular view) and what would change the answer.
 
-**例句（作者原文）**
-- 段1答案带时间：“所以，Private Credit市场确定、一定以及肯定会成为大雷，但不会在2026年。”（nine-sections.md 第157行）
-- 段1主判断与主因（月报）：“我们一直认为，资本流动是左右金融市场的最重要因素。如果观察到可持续的资金持续流入某一市场，那么这个市场肯定看好，反之亦然。”（exemplars.md 范本五第2段）
-- 段1跟踪更新直说上期判错：“所以2025年我们的汇率判断应该说是错了，要当成教训总结。”（nine-sections.md 第237行）
-- 段1本期答案：“2026年，汇率的趋势还在，所以大概率还会继续升值。”（nine-sections.md 第245行）
-- 段2成立条件：“总而言之，价驱使量是需要很多条件的，如果这些条件没达到，期待中的资金流动就会偏弱，甚至消失。”（exemplars.md 范本五第3段）
-- 段3反驳：“例如当下很流行的中美利差倒挂问题。需要指出，单纯利差倒挂并不能引起资金流动。”（exemplars.md 范本五第4段）
-- 段4改判条件：“如果我们不能推演到大量投资中国国债的资金转投美国国债，那么我们就不会认为中美利差倒挂会是一个严重影响资本流动的问题。”（exemplars.md 范本五第4段）
-- 段4改判条件：“一旦这几个故事消亡——如果发现血包补充的速度远远赶不上消耗的速度，散户的钱真的接不上了，或者企业已经花光了自有资金、需要大手大脚借杠杆甚至借短期的杠杆——即使再多人向你鼓吹便宜资产和伟大前程也千万不可恋恋不舍，已经到了当机立断斩泡沫的时期了。”（exemplars.md 范本三末段）
-- 注意：范本五原文先写流行说法、再说“我们并不认可”，主判断在第2段；照本排法，把“我们一直认为”一句提到段1首句，流行说法移到段3。
+**Examples (author's original)**
+- Paragraph 1, an answer with its time: “所以，Private Credit市场确定、一定以及肯定会成为大雷，但不会在2026年。”（nine-sections.md 第157行）
+- Paragraph 1, main judgment and main reason (monthly report): “我们一直认为，资本流动是左右金融市场的最重要因素。如果观察到可持续的资金持续流入某一市场，那么这个市场肯定看好，反之亦然。”（exemplars.md 范本五第2段）
+- Paragraph 1, a tracking update says directly what the last issue misjudged: “所以2025年我们的汇率判断应该说是错了，要当成教训总结。”（nine-sections.md 第237行）
+- Paragraph 1, this issue's answer: “2026年，汇率的趋势还在，所以大概率还会继续升值。”（nine-sections.md 第245行）
+- Paragraph 2, conditions under which it holds: “总而言之，价驱使量是需要很多条件的，如果这些条件没达到，期待中的资金流动就会偏弱，甚至消失。”（exemplars.md 范本五第3段）
+- Paragraph 3, rebuttal: “例如当下很流行的中美利差倒挂问题。需要指出，单纯利差倒挂并不能引起资金流动。”（exemplars.md 范本五第4段）
+- Paragraph 4, a condition that would change the answer: “如果我们不能推演到大量投资中国国债的资金转投美国国债，那么我们就不会认为中美利差倒挂会是一个严重影响资本流动的问题。”（exemplars.md 范本五第4段）
+- Paragraph 4, a condition that would change the answer: “一旦这几个故事消亡——如果发现血包补充的速度远远赶不上消耗的速度，散户的钱真的接不上了，或者企业已经花光了自有资金、需要大手大脚借杠杆甚至借短期的杠杆——即使再多人向你鼓吹便宜资产和伟大前程也千万不可恋恋不舍，已经到了当机立断斩泡沫的时期了。”（exemplars.md 范本三末段）
+- Note: the original of model text 5 first writes the popular view and then says “我们并不认可”, and its main judgment is in paragraph 2. In this pattern, the sentence with “我们一直认为” moves up to be the first sentence of paragraph 1, and the popular view moves to paragraph 3.
 
-**常见错**
-- 答案句只有态度（“我们维持谨慎”），没有方向、程度或时间。
-- 跟踪更新把本期全部读数排进导语；导语只说答案变没变、为什么。
-- 条件写成“仍需观察多种因素”，不列条件本身。
-- 反驳的说法不点名，或材料里没人这样说、为反驳造一个说法，或反驳占了导语大半（那是 P4）。
-- 短评省掉改判条件。
+**Common faults**
+- The answer sentence has only an attitude (“我们维持谨慎”), with no direction, degree or time.
+- A tracking update lays all of this issue's readings out in the lead; the lead says only whether the answer changed, and why.
+- The conditions are written as “仍需观察多种因素”, without listing the conditions themselves.
+- The view rebutted is not named; or nobody in the material says it, and a view is made up for the sake of rebutting it; or the rebuttal takes up most of the lead (that is P4).
+- A short commentary leaves out the conditions that would change the answer.
 
-**与其他排法的区别**：P4 先摆担心再答；P7 先答，流行说法只在段3作反驳，且只在有可证的说法时。P2 先交代为何要紧；P7 假定读者已知，为何重要一句带过。入口类里只有 P7 的答案在段1首句。
+**Difference from other patterns**: P4 sets out the worry first and then answers; P7 answers first, and the popular view comes only in paragraph 3, to be rebutted, and only when there is a documented one. P2 first says why the question matters; P7 assumes the reader knows, and the stakes take one passing sentence. Among the entrance patterns only P7 has the answer in the first sentence of paragraph 1.

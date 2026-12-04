@@ -8,7 +8,7 @@ Core levels and section-length requirements: [FICCOutline.md](../FICCOutline.md)
 
 Section length counts only prose, not table rows, fenced code blocks, or image reference lines. Verification ledgers, source lists, and comparison records under `## 附录N ……` are not subject to the 2000-character limit; neither are list-dominated parts where numbered or bulleted lines make up 35% or more of the non-empty lines. A knowledge point that runs to 1500 characters need not be cut by force; two knowledge points squeezed into 800 characters may be split.
 
-Figures the text points to are numbered 图1, 图2 … (FICCOutline.md O92). After its paragraph come the image, the title (`图N …`) and a note: measurement basis, data cutoff and source (institution, report, date; an original's own figure number and page). The docx and its image check: deliver-to-drive (Before uploading a document). `scripts/inline-seat/build_docx.py` embeds no images: use pandoc or python-docx.
+Figures the text points to are numbered “图1”, “图2” … (FICCOutline.md O92). After its paragraph come the image, the title (`图N …`) and a note: measurement basis, data cutoff and source (institution, report, date; an original's own figure number and page). The docx and its image check: deliver-to-drive (Before uploading a document). `scripts/inline-seat/build_docx.py` embeds no images: use pandoc or python-docx.
 
 Chinese punctuation conversion must protect the following:
 
@@ -41,8 +41,8 @@ Keep evidence and process apart. Keep the records of verification ledgers, sourc
 
 Use （作者本机路径） when it exists on the current host and this round needs it; if it does not exist, check by hand.
 
-- `heading_check.py <file.md> --len`: checks the five numeric levels, ordinal continuity, the 附录 series, `## 结语` and section length; its warnings on statement headings and posed-question headings are reminders only.
+- `heading_check.py <file.md> --len`: checks the five numeric levels, ordinal continuity, the appendix (`附录`) series, `## 结语` and section length; its warnings on statement headings and posed-question headings are reminders only.
 - `punct_normalize.py --check <file.md>`; `--apply` is for authorized punctuation conversion, and content integrity must still be confirmed.
 - `prose_mechanics.py`, `EDITOR-BRIEF-template.md`: use as the editing task requires.
-- Before submission, run `scripts/voice_check.py <稿件> --clarity --names <提纲>`; handle the report per references/clarity-acceptance.md.
+- Before submission, run `scripts/voice_check.py <draft> --clarity --names <outline>`; handle the report per references/clarity-acceptance.md.
 - After changing any heading or section number of the three main files (FICCOutline.md, FICCStructure.md, FICCVoice.md), run `scripts/xref_check.py`, fix every MISSING and STALE? it reports, then install. Run it too after rewording any line of a rule body (fix each STALE-QUOTE in the rationale files) and after editing a `ficc-*.md` card (fix each card MISSING, STALE-TITLE, NO-TITLE or MISSING-RULE).

@@ -24,7 +24,7 @@ This file holds the rationale, examples, transition sentences, and history moved
 
 ## 2.1
 
-- Origin (ledger L127a): the original sentence carried “（用户2026-10-11（七））” (user, 2026-10-11, item 七). Per the contract, the terse version drops the marker; the rule stays in S09.
+- Origin (ledger L127a): the original sentence carried “（用户2026-10-11（七））” (user, 2026-10-11, item 7). Per the contract, the terse version drops the marker; the rule stays in S09.
 
 ## 2.4
 
@@ -40,7 +40,7 @@ This file holds the rationale, examples, transition sentences, and history moved
 
 ## 3.1
 
-- Origin (ledger L205): the original sentence carried “（10-10（三）裁定）” (ruling of 10-10, item 三). Per the contract, the terse version drops the marker; the rule stays in S21.
+- Origin (ledger L205): the original sentence carried “（10-10（三）裁定）” (ruling of 10-10, item 3). Per the contract, the terse version drops the marker; the rule stays in S21.
 - Original (ledger L224b): side by side in expression, yet still growing heavier step by step in meaning,
   Supports: S23 “Treat a short progression as parallel in writing, and mark ‘而且’ (moreover) and ‘甚至’ (even) as usual.” The reason a short progression is written as parallel but still judged as progression: the expression is side by side, and the meaning grows heavier step by step.
 - (S21) Numbering reports only position.
@@ -145,7 +145,7 @@ This file holds the rationale, examples, transition sentences, and history moved
 ## 9
 
 - Original (ledger L562): With relations marked, the results of judgment and placement are to be written into a relation sheet for the writer.
-  Supports: S74 “Give each relation one home (`分担`, `接前`, `关键边表`) and unseal an edge only with one linking source sentence.” The transition from section 8 to section 9: with relations marked, the results are written down for the writer, each relation in its one slot of the living outline.
+  Supports: S74 “Give each relation one home (allocation, prior link, key-edge table) and unseal an edge only with one linking source sentence.” The transition from section 8 to section 9: with relations marked, the results are written down for the writer, each relation in its one slot of the living outline.
 
 ## 9.1
 
@@ -154,7 +154,7 @@ This file holds the rationale, examples, transition sentences, and history moved
 
 ## 10
 
-- Origin (ledger L621): the original sentence carried “（依用户2026-10-12（十五）的结构编辑规格）” (per the user's 2026-10-12 (十五) structural editing specification). Per the contract, the terse version drops the marker; the rule stays in S85.
+- Origin (ledger L621): the original sentence carried “（依用户2026-10-12（十五）的结构编辑规格）” (per the user's 2026-10-12 (item 15) structural editing specification). Per the contract, the terse version drops the marker; the rule stays in S85.
 
 ## 10.1
 

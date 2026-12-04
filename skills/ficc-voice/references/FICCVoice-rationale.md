@@ -18,11 +18,11 @@ From the FICCStructure rationale, sections 6, 6.1 and 7.1 (moved 2026-11-21):
 
 - Original (ledger L301): With cross-branch relations also judged, the next step is to place them in positions in the body text, starting with openings, carry-overs, between layers, and closes at section level and above.
   Supports: C01 “At every layer, the conclusion comes at the opening.” The transition from section 5 to section 6: after cross-branch relations are judged, place them first in the openings, carry-overs, between layers, and closes at section level and above.
-- Origin (ledger L309): the original sentence carried “（依用户2026-10-10“主旨—承接—分论点—总结收尾”的格式和2026-10-11（六）用到所有层级的裁定）” (per the user's 2026-10-10 format “claim–carry-over–sub-points–summary close” and the 2026-10-11 (六) ruling applying it to all levels). Per the contract, the terse version drops the marker; the rule stays in C01.
-- Origin (ledger L416): the original sentence carried “（用户2026-10-10）” (user, 2026-10-10). Per the contract, the terse version drops the marker; the rule stays in C01.
-- Original (ledger L417a): The same day, item (五) added a requirement on information content:
-  Supports: C01 “The first sentence not only governs what follows but also states the view itself” and C01 “The second sentence then carries the main reasons.” The origin of the first sentence “stating the view itself”: the user's 10-10 item (五) added the requirement on information content.
-- Origin (ledger L418a): the original sentence carried “（用户2026-10-14）” (user, 2026-10-14). Per the contract, the terse version drops the marker; the rule stays in C01.
+- Origin (ledger L309): the original sentence carried “(per the user's 2026-10-10 format ‘claim–carry-over–sub-points–summary close’ and the 2026-10-11 item (6) ruling applying it to all levels)”. Per the contract, the terse version drops the marker; the rule stays in C01.
+- Origin (ledger L416): the original sentence carried “(user, 2026-10-10)”. Per the contract, the terse version drops the marker; the rule stays in C01.
+- Original (ledger L417a): The same day, item (5) added a requirement on information content:
+  Supports: C01 “The first sentence not only governs what follows but also states the view itself” and C01 “The second sentence then carries the main reasons.” The origin of the first sentence “stating the view itself”: the user's 10-10 item (5) added the requirement on information content.
+- Origin (ledger L418a): the original sentence carried “(user, 2026-10-14)”. Per the contract, the terse version drops the marker; the rule stays in C01.
 - Original (ledger L418c): The user's example is “所谓财政重新定价的观点有很大争议” (the so-called fiscal repricing view is highly contested).
   Supports: C01 “A paragraph opening must be the paragraph's claim or its topic.” The user's example of a topic sentence, showing that “the topic states the subject's current state”.
 - Original (ledger L419): The following items are defaults T0 derived on 2026-10-14 from the user's example and the 10-10 ruling; they are not the user's original words.
@@ -54,13 +54,13 @@ From the FICCStructure rationale, section 9.1 (moved 2026-11-21):
 - Original (ledger L587b): The same story placed in different positions and written in different ways can have completely different effects,
   Supports: C12 “A story's length, level of detail, narrative angle, and order of appearance are all decided by its task in the whole tree.” The reason to set position before the way of writing: the same story in different positions and written differently has completely different effects.
 - Original (ledger L595): That the length cap still holds after adding full names and base periods rests on exactly this rule; it compresses restatement, not facts;
-  Supports: C12 “‘压缩’ (compress) cuts only wording and detail.” The role of the designated full-statement place: the length cap still holds after adding full names and base periods; it compresses restatement, not facts.
+  Supports: C12 “‘Compress’ cuts only wording and detail.” The role of the designated full-statement place: the length cap still holds after adding full names and base periods; it compresses restatement, not facts.
 
 ## C13
 
 From the FICCStructure rationale, section 6.3 (moved 2026-11-21):
 
-- Origin (ledger L362): the original sentence carried “（依用户2026-10-10的格式裁定）” (per the user's 2026-10-10 format ruling). Per the contract, the terse version drops the marker; the rule stays in C13.
+- Origin (ledger L362): the original sentence carried “(per the user's 2026-10-10 format ruling)”. Per the contract, the terse version drops the marker; the rule stays in C13.
 
 ## C14
 
@@ -85,7 +85,7 @@ From the FICCStructure rationale, section 6.4 (moved 2026-11-21):
   Supports: C17 “The close gathers the child nodes back into this block's claim and moves one step forward.” The division of labor of the close: openings and seams govern how a block comes in, and the close governs how it goes out.
 - Original (ledger L385): The opening foreshadows the middle, and the ending recalls the earlier claim; only then are beginning and end one body.
   Supports: C17 “The close gathers the child nodes back into this block's claim and moves one step forward” and C17 “Do not restate the claim in other words.” The rationale for beginning and end as one body: the opening foreshadows the middle, and the ending recalls the earlier claim.
-- Origin (ledger L396): the original sentence carried “（依用户2026-10-10“总结收尾”的格式）” (per the user's 2026-10-10 “summary close” format). Per the contract, the terse version drops the marker; the rule stays in C17.
+- Origin (ledger L396): the original sentence carried “(per the user's 2026-10-10 ‘summary close’ format)”. Per the contract, the terse version drops the marker; the rule stays in C17.
 - (C17) This does not conflict with a claim at the opening.
 
 ## C19
@@ -95,9 +95,9 @@ From the FICCStructure rationale, sections 2.4 and 6.4 (moved 2026-11-21):
 - Original (ledger L182a): An aside that is not brought back dilutes the close of the node it sits in:
   Supports: C19 “After a story, example, or scene, state in one sentence what it shows.” The reason to delete tails that do not lead back to the conclusion: an aside not brought back dilutes the close of its node.
 - Original (ledger L400b): Writing it for every block turns it into end-of-paragraph uplift.
-  Supports: C19 “Do not write every layer as ‘总起—分述—总之’ (overall opening–itemized account–in sum).” The reason “这意味着什么” (what this means) is not written for every block: writing it for every block turns it into end-of-paragraph uplift.
+  Supports: C19 “Do not write every layer as an overall opening, an itemized account and then ‘总之’ (in sum).” The reason “这意味着什么” (what this means) is not written for every block: writing it for every block turns it into end-of-paragraph uplift.
 - Original (ledger L401b): It reads as a formula; better not to add it.
-  Supports: C19 “Do not write every layer as ‘总起—分述—总之’ (overall opening–itemized account–in sum).” The reason not to force carry-overs and closes to fill a format: it reads as a formula, so it is better not to add them.
+  Supports: C19 “Do not write every layer as an overall opening, an itemized account and then ‘总之’ (in sum).” The reason not to force carry-overs and closes to fill a format: it reads as a formula, so it is better not to add them.
 
 ## C20
 
@@ -151,12 +151,12 @@ From the FICCStructure rationale, sections 7.1, 8, 8.1 and 8.2 (moved 2026-11-21
   Supports: V22 “In a paragraph opening and a node's opening sentence, show the relation at the very start” and V22 “The relation is to the level above and to the sibling it follows.” The grounds for showing the relation at the sentence start: the user's original words of 10-14.
 - Original (ledger L436): The following items are defaults T0 set the same day from the user's words; they are not the user's original words.
   Supports: V22 “In a paragraph opening and a node's opening sentence, show the relation at the very start” and V22 “The relation is to the level above and to the sibling it follows.” Origin: the connective list in V22 and the two exceptions in V22 are defaults T0 set the same day from the user's words.
-- Origin (ledger L444): the original sentence carried “（T0同日的默认）” (T0's default of the same day). Per the contract, the terse version drops the marker; the rule stays in V22.
+- Origin (ledger L444): the original sentence carried “(T0's default of the same day)”. Per the contract, the terse version drops the marker; the rule stays in V22.
 - Original (ledger L529): With paragraphs written correctly and each sentence attached, the relations have reached the leaves;
   Supports: V22 “Make the relation at each seam visible to the reader, especially turn, cause and effect, condition, limitation, and concession.” The transition from section 7 to section 8: with paragraphs and sentences each attached, the relations have reached the leaves.
 - Original (ledger L530): What remains is to mark them at every seam.
   Supports: V22 “Make the relation at each seam visible to the reader, especially turn, cause and effect, condition, limitation, and concession.” The transition from section 7 to section 8: what remains is to mark the relations at every seam.
-- Origin (ledger L542): the original sentence carried “（用户2026-10-14）” (user, 2026-10-14). Per the contract, the terse version drops the marker; the rule stays in V22.
+- Origin (ledger L542): the original sentence carried “(user, 2026-10-14)”. Per the contract, the terse version drops the marker; the rule stays in V22.
 - Original (ledger L551): Grammar research calls this a general rule of colloquial complex sentences.
   Supports: V22 “Do not omit the latter-clause relation marker” and V22 “Add a former-clause marker only when the relation needs to show early.” The grounds for not omitting latter-clause markers: grammar research calls this a general rule of colloquial complex sentences.
 - Original (ledger L552): A progression often has only a latter-clause marker; the earlier sentence carries no word, and the relation is still clear;
@@ -168,7 +168,7 @@ From the FICCStructure rationale, sections 7.1, 8, 8.1 and 8.2 (moved 2026-11-21
 
 From the FICCStructure rationale, section 7.3 (moved 2026-11-21):
 
-- Origin (ledger L475): the original sentence carried “（用户10-16）” (user, 10-16). Per the contract, the terse version drops the marker; the rule stays in V25.
+- Origin (ledger L475): the original sentence carried “(user, 10-16)”. Per the contract, the terse version drops the marker; the rule stays in V25.
 
 ## V29
 
@@ -180,7 +180,7 @@ From the FICCStructure rationale, section 7.5 (moved 2026-11-21):
 
 ## V33
 
-- Ruling 2026-10-11 (user): 统一，术语公司名之类的都用英文 (unify: terms, company names and the like all in English); home: FICCOutline.md O33, the language rule after the name table. The same day added: 承购方、兜底、残值担保用中文，中国机构不改英文，人名改英文 (offtaker, backstop and residual-value guarantee in Chinese; Chinese institutions stay in Chinese; personal names in English). V33 keeps only the order of precedence and the note that standard terms the table does not list follow O33.
+- Ruling 2026-10-11 (user): “统一，术语公司名之类的都用英文” (unify: terms, company names and the like all in English); home: FICCOutline.md O33, the language rule after the name table. The same day added: “承购方、兜底、残值担保用中文，中国机构不改英文，人名改英文” (offtaker, backstop and residual-value guarantee in Chinese; Chinese institutions stay in Chinese; personal names in English). V33 keeps only the order of precedence and the note that standard terms the table does not list follow O33.
 
 ## V37
 
@@ -199,4 +199,4 @@ From the FICCStructure rationale, section 8.1 (moved 2026-11-21):
 
 ## V57
 
-- Change (2026-10-24): the Check regex now equals voice_check H9 after the data-based trim (框架, 让步, 的分量 removed: 0 true hits in the 10 that voice_check gave on the 1009, 1012 and 1018 finals and the 3 on the 1009 pre-clean draft; counts and scopes in FICCVoice-provenance.md 33). The prose is unchanged.
+- Change (2026-10-24): the Check regex now equals voice_check H9 after the data-based trim (`框架`, `让步`, `的分量` removed: 0 true hits in the 10 that voice_check gave on the 1009, 1012 and 1018 finals and the 3 on the 1009 pre-clean draft; counts and scopes in FICCVoice-provenance.md 33). The prose is unchanged.

@@ -5,7 +5,7 @@ Shared by the English rule files (FICCVoice.md, FICCStructure.md, FICCOutline.md
 ## 1 Conventions
 
 - Section numbers stay as anchors, in numeric levels: “## 1 English title”, “### 1.1 English title”, “#### 1.1.1 …”. The rationale files (-rationale) and examples-and-rewrites follow the section numbers of the rule files, gaps allowed. FICCStructure-rationale.md keeps the FICCStructure.md numbering of 2026-10-16, mapped in its header. Rule IDs (V, S, O and C numbers) are not section numbers and stay unchanged.
-- Chinese kept in the English text: words, punctuation, and fixed phrases that the writer produces or must avoid in the Chinese article (connectives, quoted phrases, name-table column names, user-fixed expressions, script arguments). Write the Chinese first, then one English gloss in parentheses, e.g. “既然” (since).
+- Chinese kept in the English text (panel ruling, 2026-12-04): write all skill prose in English under the one name this glossary gives. Keep Chinese only where the exact characters are the point: article wording the writer must use or avoid (in “”, e.g. “既然” (since)); a string a seat must write or a script must match (in backticks, with the English name beside it at first mention); a block that is copied whole into a Chinese file; quoted examples, user words and frontmatter keywords. Test: if an English word would change no seat's output and no script's match, write English. Outline slots keep their Chinese labels in the outline file; the slot map in FICCVoice.md §0, FICCStructure.md §6 and FICCOutline.md §4.2 pairs them with their English names.
 - File names and pointers: point to a section with the file name, one space, and the section number, e.g. references/connectives.md, FICCStructure.md 3.4 (without .md also works: FICCStructure 3.4). In Chinese context put no space between Han characters and digits (“第35节”); in English context write “section 35”.
 - Spacing: in the English files, put a space between English and kept Chinese as English usage requires. The no-space convention governs Chinese body text only.
 
@@ -281,7 +281,7 @@ Shared by the English rule files (FICCVoice.md, FICCStructure.md, FICCOutline.md
 | 总起 | overall opening | |
 | 主旨行 | claim line | |
 | 展开一行 | unfolding line | |
-| 〔标题〕行 | 〔标题〕 (heading) line | tag kept in Chinese |
+| 〔标题〕行 | published-heading line | tag kept in Chinese; not the `### N…` line, the working title |
 | 头（提纲的头） | header | |
 | 承上句 | linking-back sentence | |
 | 兄弟节点 | sibling node | same as 同级 |
@@ -520,7 +520,7 @@ Shared by the English rule files (FICCVoice.md, FICCStructure.md, FICCOutline.md
 |---|---|---|
 | 资料核对席 | source-check seat | the seat that checks facts against sources per shared-protocols/source-check.md; its check is the tie-out (对账) named there |
 | 反方席 | counter-view seat | built from 反方 = counter-view |
-| 标题级反驳席 | 标题级反驳席 (kept in Chinese; new name of the counter-view seat) | 标题级反驳席 = 原 counter-view 席，ficc-voice SKILL.md ⑥，refuter-t1e 卡（top-review: card and model per model-tiers.md, Task seat profiles），2026-10-30 裁定五 |
+| 标题级反驳席 | heading-level refuter | formerly the counter-view seat; refuter-t1e or refuter card (top-review: model-tiers.md, Task seat profiles) |
 | 资料索引 | materials index | FICCHand deliverable `<文稿名>-资料索引.md`; format file references/materials-manifest.md in ficc-hand |
 | 表达修订稿 | revised node | the writer's output in polish mode, as in agents/ficc-writer.md |
 | 观点提纲／观点树 | view outline / view tree | FICCHand deliverable `<文稿名>-提纲.md` |
@@ -610,3 +610,45 @@ One row per concept with no earlier English name, from the B1–B4 change notes 
 | 节点稿 | node draft | |
 | 源泉（作者比喻） | wellspring | author's liquidity metaphor; not 出处 = source |
 | 血包（作者比喻） | blood pack | author's metaphor |
+
+## 8 Added by the second English pass (2026-12-04)
+
+Outline slots, tables, question-card fields and values: the literal stays in the outline file and in the slot maps; the prose uses the English name.
+
+| 中文 | English | Note |
+|---|---|---|
+| 接前 | prior link | relation slot |
+| 分担 | allocation | trunk / chain link / satellite |
+| 边／关键边表 | edge / key-edge table | |
+| 事实／算式／消歧 | fact row / derivation row / disambiguation row | |
+| 段 | paragraph row | 段0 paragraph row 0 |
+| 图（提纲行） | figure line | |
+| 配图表／改号表 | figure table / renumber table | |
+| 排法 | lead pattern | not 排法 = arrangement (relations between paragraphs) |
+| 问题卡 | question card | |
+| 为何重要／开工问／答于 | stakes / start-work question / answer node | |
+| 必带判据：门槛／分母／窗口 | required criteria: threshold / denominator / window | |
+| 若材料未决 | if-unresolved slot | |
+| 任务头 | task header | |
+| 已定／待据／不成立 | settled / pending evidence / refuted | edge status |
+| 推定／未给／不设 | inferred / not given / waived | |
+| 写全／回指／留表 | full statement / back-reference / table only | fact states |
+| 方向：缺口／盈余 | direction: gap or surplus | |
+| 本单元写 | what this unit writes | |
+| 思路／正文／回执 | approach / body text / result sheet | output sections; kept as literals where a seat writes them |
+| 两端禁写边界 | forbidden claims at both ends | |
+| 下游禁改边界 | downstream no-change boundary | |
+| 动笔前四问 | the four pre-draft questions | |
+| 主旨四栏 | the four claim slots | |
+| 段首款 | paragraph-opening clause | |
+| 遮住测试 | cover test | |
+| 修补纪律 | patch discipline | |
+| 三报五禁 | three reports, five bans | |
+| 瘦身方式甲 | slimming method A | |
+| 重段待处置 | heavy-paragraph list | script label kept as the token `重段待处置` |
+| 选择与混用 | choosing and combining | section of references/lead-patterns.md; the heading stays Chinese |
+| 适用／骨架／常见错／与其他排法的区别 | Fit / Skeleton / Common faults / Difference from other patterns | labels in references/lead-patterns.md |
+| 入口类／形状类 | entrance pattern / shape pattern | the literal `入口类（P…）` stays: the script reads it |
+| 各部作用／未见与改判 | parts' roles / unseen and what would change the answer | of the lead's five things |
+| 落点 | landing | where the answer falls |
+| 悬问／参照案例／分账 | open question / reference case / answer by account | |
