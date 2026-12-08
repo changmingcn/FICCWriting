@@ -145,7 +145,7 @@ This file holds the rationale, examples, transition sentences, and history moved
 ## 9
 
 - Original (ledger L562): With relations marked, the results of judgment and placement are to be written into a relation sheet for the writer.
-  Supports: S74 “Give each relation one home (allocation, prior link, key-edge table) and unseal an edge only with one linking source sentence.” The transition from section 8 to section 9: with relations marked, the results are written down for the writer, each relation in its one slot of the living outline.
+  Supports: S74 “Give each relation one home: causal, funding or dependency edges need one linking source sentence; non-causal inference needs anchored premises.” The transition from section 8 to section 9: with relations marked, the results are written down for the writer, each relation in its one slot of the living outline.
 
 ## 9.1
 

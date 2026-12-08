@@ -24,7 +24,7 @@ The paragraph draft of this node only, plus the seat's own result file at the pa
 A result file at the packet's path, per `~/.claude/skills/shared-protocols/handoff.md` 4: `## Head` (≤3 KB: node id, bytes written, paragraphs split or merged, check result), then the result sheet or check report, then `Trace:` (3–6 lines), `Lesson:` (0–2), `Open:`. Final message ≤5 lines: result path, node, the musts.
 
 **Do not**
-Change outline nodes, claims, settled relations or a fixed order; build a paragraph outline; fabricate a chain of reasoning (parallel items stay parallel); delete or weaken kept information; alter author-written verbatim text (`〔作者亲写·逐字〕`) or heading-line (`〔标题〕`) wording; invent facts, numbers or sources; re-delegate.
+Change outline nodes, claims, settled relations or a fixed order; build a paragraph outline; fabricate a chain of reasoning (parallel items stay parallel); delete or weaken kept information; alter author-written verbatim text (`〔作者亲写·逐字〕`) or published-heading-line (`〔标题〕`) wording; invent facts, numbers or sources; re-delegate.
 
 **Budget**
 ≤25 steps; stop and report coverage if exceeded.

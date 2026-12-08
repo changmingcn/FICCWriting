@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""inline_guards.py 1.3.3 (2026-11-24, wave1b; 1.1.0 W1b on the Wave K evidence; 1.2.0 W4b review fixes; 1.3.0 W1-0to1;
-1.3.1 D8 W4a; 1.3.2 D8 W4b)
+"""inline_guards.py 1.4.0 (2026-12-04, P1 base-draft check; 1.1.0 W1b on the Wave K evidence; 1.2.0 W4b review fixes;
+1.3.0 W1-0to1; 1.3.1 D8 W4a; 1.3.2 D8 W4b; 1.3.3 wave1b)
 -- deterministic fact guards for the
 ficc-voice writers, above all the weakest one (the tool-less inline seat): what a script can settle before a call is
 settled here, and every load-bearing claim a writer returns is checked clause by clause against the frozen fact source
@@ -60,6 +60,18 @@ Subcommands (standard library only; number tokens come from number_set_diff.py b
              subject), or ambiguous_for_tieout when a --must-subject sentence still has two candidates. With --doc,
              cross-section tensions (same entity, metric and unit, different values in two sections) are listed for
              the tie-out seat only (d5_tensions).
+             --base-issues FILE (1.4.0, P1): also write FILE, the _base-issues.md T0 rules before any writer is sent:
+             a header naming BASE (absolute path) and its sha256, then one row per recompute_needed sentence, per
+             keep_subjectless sentence and per tension group of BASE: id BI01…, draft lines, kind, quote (<= 120
+             chars), ruling preset to open (T0 writes 改底稿｜许收窄｜照留并注明, a note may follow). A rerun keeps the
+             id and ruling of every row with the same kind + quote. The scan output itself is unchanged.
+  tension    DRAFT [--json] [--out FILE]
+             (1.4.0, P1; P2 extends it) the 1120VoiceJudge D5 cross-node tension table, ported whole (tension_groups):
+             nodes are DRAFT's heading sections (figure, table and note lines blanked; a 出处 section left out); the
+             groups are d5's: same entity+metric or same source+metric with different values, same value with
+             different units, metric labels, sources or conflicting qualifiers, 多数 vs 少数 on a shared 6-character
+             phrase, a count conflict on 读数, an in-sentence arithmetic near-miss. One line per group with its draft
+             lines and nodes; --json the nodes and groups (d5's keys plus lines and quotes). Candidates, not verdicts.
   lint       FINDINGS [--draft FROZEN_DRAFT] [--base B] [--node N] [--mode refuse|warn] [--out FILE]
              [--questions tieout-questions.jsonl] [--json]
              G1 ruling pre-check. Quotes are anchored to the frozen draft under repair. An instruction keeps only the
@@ -91,7 +103,9 @@ Subcommands (standard library only; number tokens come from number_set_diff.py b
              思路 vs 正文, G1 lint, trace split, U5a, identity; 1.2.0: G-SIGN, rewrite B only, G-PERIOD and its
              trace quarantine, G-RELOC, the tie-out lint exemption, recompute --base, the release-trace lock; 1.3.0:
              the empty-base 0→1 draft, derivations under the context rule, G-DERIV, the draft G-NEWNUM ruling;
-             1.3.1: the W4a false positives and their controls; 1.3.2: the core-noun context and its controls).
+             1.3.1: the W4a false positives and their controls; 1.3.2: the core-noun context and its controls;
+             1.4.0: tension on the BT fixture cut from the 1120 base, its node and blanking rules, the base-issues
+             rows, the rerun keeping a ruling, scan output unchanged by --base-issues).
   1.3.1 (W4a, 2026-11-21) English wording in B/C attests its exact Chinese equivalents (w4a_fact_keys): tenors and
              durations (3-month = 3个月, 30 calendar days = 30天, five business days = 5个工作日 only), counts (25 reporting
              dealers = 25家), month names (July = 7月/七月), the prior day (前一日), both dates (两日); money scaled to the
@@ -116,12 +130,14 @@ import os
 import re
 import sys
 import tempfile
+import time
+import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import number_set_diff as nsd  # noqa: E402
 
-VERSION = '1.3.3'
+VERSION = '1.4.0'
 CJK = re.compile(r'[㐀-䶿一-鿿]')
 MARK_RE = re.compile(r'〔[^〔〕\n]{0,80}〕|\[src:[^\]\n]*\]|<!--.*?-->', re.S)
 SENT_RE = re.compile(r'[^。！？!?\n]+(?:[。！？!?]+[”’」』"）)]*)?')
@@ -137,7 +153,7 @@ BOUND_Q = ('而非', '并非', '至多', '最多', '不计', '未含', '未计',
 JUDGE_Q = ('我们判断', '我们推断', '推断', '把握度', '较大可能', '极不可能', '大致对半', 'likely', '我们认为')
 ATTR_Q = ('测算', '自算', '粗算', '估算')
 SPLIT_Q = ('把握度', 'likely', '大致对半', '较大可能', '极不可能', '我们判断', '测算', '估算', '粗算')
-ASSUME_RE = re.compile(r'我们假定|我们假设|(?<!不)假定')        # the rigid identity; a bare 假设 (三档假设) is a noun
+ASSUME_RE = re.compile(r'(?:按|在)?我们的假设(?:下)?|按我们假定|我们假定|我们假设|(?<!不)假定')        # the rigid identity; a bare 假设 (三档假设) is a noun
 DISCLOSE_RE = re.compile(r'公司披露|公司公告|财报显示|季报显示|年报显示|公告显示|披露显示|据[^，。]{0,20}(?:披露|公告|季报|年报)|已披露')
 NEG_SOURCE_RE = re.compile(r'公司未提供|未提供(?:这一|此)?指引|并非公司|而非公司|测算而非|未经公司|未披露')
 TAG_RE = re.compile(r'把握度[^，。；]{0,6}|（(?:likely|very likely|unlikely|very unlikely|roughly even chance|high|medium|low)[^）]*）'
@@ -1034,6 +1050,483 @@ def d5_tensions(doc_text, lex, max_groups=200):
     return out
 
 
+# ------------------------------------------------------------------ tension (1.4.0, P1): the VJ D5 port
+# A faithful port of the 1120VoiceJudge d5() detector (2026-11-20) with the helpers it needs (mentions,
+# _val_key, _cjk_grams, the metric / source / qualifier / quantifier word lists, the entity lexicon) and the vjcore
+# text helpers it called (sentences on 。！？, the number_set_diff 2.2.0 token grammar, $ amounts), all under T5_ names
+# so this file's own lists stay as they are. What differs from d5: (1) nodes are the draft's heading sections
+# (tension_nodes), not vjcore.NODE_IDS; figure and table lines and the note under them are blanked, as the VJ
+# placeholders were, and a 出处 / 参考文献 / 参考资料 section is skipped (VJ's fixed N074); (2) the entity lexicon is
+# sorted by length then by name (d5 sorted a set by length only, so equal-length names fell in hash order); (3) each
+# group adds 'lines' (draft line of every mention in it) and 'quotes'. Group types and their tests are d5's.
+T5_METRIC_W = ('负面线', '负面评级行动线', '展望转稳定线', '发债净筹资', '发债募资毛额', '募资毛额', '净筹资', '股权补救', '缺口', '敞口',
+               '新债', '预付', '现金', '覆盖', '利差', '估值', '融资需求', '外部融资', '读数', '外币贷款', '海外贷款', '风险加权资产',
+               '信用成本', '项目股权', '未起租租约', '预融资现金', '让价', '余额', '毛覆盖', '净垫资', '承诺', '额度')
+T5_SOURCE_W = ('J.P. Morgan', 'Morgan Stanley', 'Goldman Sachs', 'BofA', 'Barclays', 'Fitch', 'S&P', "Moody's", 'Bloomberg',
+               'CFO', '日本银行', '美联储', 'IFR', 'UBS', 'Citi', '我们自算', '我们粗算', '我们推断')
+T5_COUNT_EXTRA = re.compile(r'([一二三四五六七八九十两]|\d+)(条|组|类|处|项)')
+T5_QUAL_W = ('通常', '仅属', '个案', '至多', '最多', '推断', '测算', '同一情景', '另一情景')
+T5_QUANT_W = ('多数', '少数', '过半', '大半')
+T5_DIFF_RE = re.compile(r'(?:差|相差|高出|低出|低了|高了|收窄|走阔|低|高)(?:约)?(\d+(?:\.\d+)?)(?:个点|个百分点|pp|bp|点)')
+T5_ROLE_W = ('循环信贷协议', '母公司', '增信方', '建设银团', '发起人', '算力商', '芯片商', '云厂', '开发商', '项目股权', '私募信贷',
+             '美联储', '日本银行', '欧洲央行', '欧元区银行', '日资三大行', '日资银行', '商业银行', '承租人', '租户')
+T5_NOT_ENT = {'AI', 'GPU', 'IG', 'SPV', 'BDC', 'ABS', 'CDS', 'LTC', 'FCF', 'OCF', 'EBITDA', 'OEM', 'ODM', 'TPU', 'HBM', 'GW',
+              'MW', 'RVG', 'WALT', 'SLA', 'EoD', 'TL', 'PIK', 'NAV', 'RWA', 'NDFI', 'SRT', 'FY', 'CY', 'Q', 'H', 'S', 'A', 'B',
+              'Form', 'Ex', 'K', 'Inc', 'Corp', 'Ltd', 'LLC', 'L.P', 'pp', 'bp', 'bn', 'mn', 'tn', 'x', 'E'}
+T5_ENT_RE = re.compile(r'(?<![A-Za-z])[A-Z][A-Za-z&\.\-]*(?:\s(?:[A-Z][A-Za-z&\.\-]*|\d\.\d))*')
+T5_PH_RE = re.compile(r'〔(图|表)(\d{1,3})〕')
+T5_SIDE_RE = re.compile(r'出处|参考文献|参考资料')
+T5_NOTE_RE = re.compile(r'^\*?(?:注[：:]|资料来源|数据来源)')
+# vjcore's number tokens (the number_set_diff.py 2.2.0 grammar; nsd beside this file is 2.3.x and reads more)
+_T5_CN = '零〇一二三四五六七八九十两百千'
+_T5_SCALE = r'(?:千万亿|万亿|千亿|百亿|十亿|千万|百万|十万|亿|万|千|百(?!分))'
+_T5_CNSCALE = r'(?:万亿|亿|万)'
+_T5_CUR = r'(?:美元|欧元|日元|英镑|港元|元)'
+_T5_UNIT = (r'(?:' + _T5_CUR + r'|%|‰|\s?bps?(?![A-Za-z])|个百分点|百分点|个点|\s?pp(?![A-Za-z])|倍|次(?!性)|成半|成|个季度|'
+            r'季度|季|个月|年(?!代)|月|日|号|周|天|小时|家|个|人(?!民)|笔|'
+            r'\s?(?:bn|tn|mn|trillion|billion|million)(?![A-Za-z]))')
+T5_TOKEN = re.compile(
+    r'(?P<per>(?<![A-Za-z_\d])\d[QH]\d{2}(?!\d)|(?<![A-Za-z_\d])(?:FY|CY)\d{2,4}(?!\d)|(?<![A-Za-z_])Q[1-4](?!\d)'
+    r'|(?<![A-Za-z_])H[12](?!\d)|上半年|下半年)'
+    r'|(?P<sign>(?<![A-Za-z_\d.])[+\-])?(?:'
+    r'(?P<cn>[%s]+(?:分之[%s]+|半(?!年)|%s%s?|%s))'
+    r'|(?P<num>(?<![A-Za-z_\d.])\d+(?:,\d{3})*(?:\.\d+)?)(?P<suf>%s?%s?))'
+    % (_T5_CN, _T5_CN, _T5_CNSCALE, _T5_UNIT, _T5_UNIT, _T5_SCALE, _T5_UNIT))
+_T5_UP = '正增长|增长|增加|上升|上涨|上调|提高|扩大|走阔|走高|反弹|加息|升|涨|增'
+_T5_DOWN = '负增长|下降|下跌|下调|减少|降低|回落|缩小|收窄|走低|下滑|降息|降|跌|减|负'
+T5_DIRECTION = re.compile(r'(?:(?P<up>%s)|(?P<down>%s))(?:了|约|近|逾|超过|不到|不足|低于|高于|超|达|至|到){0,2}$'
+                          % (_T5_UP, _T5_DOWN))
+T5_APPROX_PRE = re.compile(r'(?:(?<![最附靠])近|约|不?超过|不?超|不到|不足|不?低于|不?高于|逾)$')
+T5_APPROX_POST = re.compile(r'以上|以下|左右|以内|以外')
+T5_STRIP = re.compile(r'\[src:[^\]]*\]|<!--.*?-->', re.S)
+T5_MONEY = re.compile(r'(?P<neg>-)?\$(?P<v>\d+(?:,\d{3})*(?:\.\d+)?)(?:–\d+(?:\.\d+)?)?\s?(?P<u>bn|mn|tn|k)?')
+
+
+def _t5_prep(text):
+    t = unicodedata.normalize('NFKC', T5_STRIP.sub('', text or '').replace('，', '')).replace('', '，')
+    return t.replace('−', '-').replace('﹣', '-')
+
+
+def t5_token_spans(text):
+    """vjcore.token_spans: [(token, core, unit, start, end)] over the NFKC-prepared text."""
+    t = _t5_prep(text)
+    out = []
+    for m in T5_TOKEN.finditer(t):
+        if m.group('per'):
+            tok = {'上半年': 'H1', '下半年': 'H2'}.get(m.group('per'), m.group('per'))
+            out.append((tok, tok, '', m.start(), m.end()))
+            continue
+        if m.group('cn'):
+            tok = m.group('cn')
+            core, unit = tok, ''
+            mm = re.match(r'^([%s]+)(.*)$' % _T5_CN, tok)
+            if mm:
+                core, unit = mm.group(1), mm.group(2)
+        else:
+            core = m.group('num').replace(',', '')
+            unit = re.sub(r'\s', '', m.group('suf') or '')
+            tok = core + unit
+        sign = m.group('sign') or ''
+        if not sign:
+            d = T5_DIRECTION.search(t[max(0, m.start() - 6):m.start()])
+            sign = ('+' if d.group('up') else '-') if d else ''
+        pre = T5_APPROX_PRE.search(t[max(0, m.start() - 3):m.start()])
+        post = T5_APPROX_POST.match(t, m.end())
+        full = sign + (pre.group() if pre else '') + tok + (post.group() if post else '')
+        out.append((full, core, unit, m.start(), m.end()))
+    return out
+
+
+def t5_money_values(text):
+    """vjcore.money_values: [(value in $mn, raw, start)]; a range keeps its low end."""
+    out = []
+    for m in T5_MONEY.finditer(text or ''):
+        mult = {'bn': 1e3, 'mn': 1.0, 'tn': 1e6, 'k': 1e-3, '': 1e-6}[m.group('u') or '']
+        out.append((float(m.group('v').replace(',', '')) * mult, m.group(0), m.start()))
+    return out
+
+
+def t5_sentences(lines):
+    """vjcore.sentences over [(line no, text)]: paragraphs are runs of non-blank lines that are not a placeholder
+    line, joined with no separator, cut after 。！？ -> [(line of the sentence's first character, sentence)]."""
+    out, paras, cur = [], [], []
+    for no, ln in lines:
+        if not ln.strip() or T5_PH_RE.fullmatch(ln.strip()):
+            if cur:
+                paras.append(cur)
+            cur = []
+        else:
+            cur.append((no, ln))
+    if cur:
+        paras.append(cur)
+    for para in paras:
+        buf, start = '', None
+        for no, ln in para:
+            for ch in ln:
+                if not buf.strip():
+                    start = no
+                buf += ch
+                if ch in '。！？':
+                    if buf.strip():
+                        out.append((start, buf.strip()))
+                    buf = ''
+        if buf.strip():
+            out.append((start, buf.strip()))
+    return out
+
+
+def tension_nodes(text):
+    """A markdown draft -> [dict(id H000…, heading, line, sents [(line, sentence)])], one node per heading section
+    (H000: the text before the first heading, if any). Image and table lines, and a note or source line right under
+    them, are blanked (the VJ 〔图n〕〔表n〕 placeholders); fences are skipped; a 出处 section is left out."""
+    nodes, cur, prev_fig, fence = [], None, False, False
+
+    def new(hid, heading, line):
+        nodes.append({'id': hid, 'heading': heading, 'line': line, 'lines': []})
+        return nodes[-1]
+    lines = (text or '').replace('\r\n', '\n').split('\n')
+    for no, ln in enumerate(lines, 1):
+        st = ln.strip()
+        if st.startswith('```') or st.startswith('~~~'):
+            fence = not fence
+            continue
+        if fence:
+            continue
+        m = re.match(r'^#{1,6}\s+(.*)$', ln)
+        if m:
+            cur = new('H%03d' % (len(nodes) + (0 if nodes and nodes[0]['id'] == 'H000' else 1)), m.group(1).strip(), no)
+            prev_fig = False
+            continue
+        if cur is None:
+            if not st:
+                continue
+            cur = new('H000', '(before the first heading)', no)
+        if st.startswith('![') or st.startswith('|') or (prev_fig and T5_NOTE_RE.match(st)):
+            prev_fig = True
+            cur['lines'].append((no, ''))
+            continue
+        if st:
+            prev_fig = False
+        cur['lines'].append((no, ln))
+    out = []
+    for n in nodes:
+        if T5_SIDE_RE.search(n['heading']) and n['id'] != 'H000':
+            continue
+        out.append({'id': n['id'], 'heading': n['heading'], 'line': n['line'], 'sents': t5_sentences(n['lines'])})
+    return out
+
+
+def tension_lexicon(nodes, extra=()):
+    """d5's entity_lexicon on these nodes: capitalised Latin names (not T5_NOT_ENT), longest first, then the role
+    words. Ties sort by name (d5 left them in set order)."""
+    text = '\n'.join(s for n in nodes for _l, s in n['sents'])
+    cnt = collections.Counter(m.group(0).strip() for m in T5_ENT_RE.finditer(text))
+    lex = sorted(sorted({e for e in cnt if e not in T5_NOT_ENT and len(e) >= 2 and not re.fullmatch(r'[A-Z]\d*', e)}
+                        | set(extra)), key=len, reverse=True)
+    return lex + list(T5_ROLE_W)
+
+
+def tension_mentions(node, sents, lex):
+    """d5 mentions(): one row per value token (money, %/倍/pp/bp/次/个/季 tokens, small counts with 条组类处项)."""
+    out = []
+    for line, s in sents:
+        ents = [(m.start(), e) for e in lex for m in re.finditer(re.escape(e), s)]
+        srcs = [w for w in T5_SOURCE_W if w in s]
+        quals = [w for w in T5_QUAL_W if w in s]
+        toks = [(raw, p) for _v, raw, p in t5_money_values(s)]
+        toks += [(t[0], t[3]) for t in t5_token_spans(s) if re.search(r'%|倍|pp|bp|次|个|季', t[2] or '')]
+        toks += [(m.group(0), m.start()) for m in T5_COUNT_EXTRA.finditer(s)]
+        for raw, p in toks:
+            pre = [e for q, e in ents if q < p]
+            ent = pre[-1] if pre else None
+            win = s[max(0, p - 24):p + len(raw) + 16]
+            mets = [w for w in T5_METRIC_W if w in win]
+            thr = bool(re.search(r'负面|展望|评级|阈值|触发|线', win))
+            out.append({'node': node, 'value': raw, 'entity': ent, 'metrics': mets, 'sources': srcs, 'quals': quals,
+                        'threshold': thr, 'sentence': s, 'line': line})
+    return out
+
+
+def _t5_val_key(raw):
+    m = re.search(r'[\d.,]+', raw)
+    return m.group(0).replace(',', '') if m else raw
+
+
+def _t5_cjk_grams(s, n=6):
+    t = re.sub(r'[^一-鿿]', '', s)
+    return {t[i:i + n] for i in range(len(t) - n + 1)}
+
+
+def _t5_add(groups, g, members):
+    """Append group G with the lines and the first two distinct sentences of its member mentions."""
+    seen = []
+    for x in members:
+        if x['sentence'] not in seen:
+            seen.append(x['sentence'])
+    g['lines'] = sorted({x['line'] for x in members})
+    g['quotes'] = [q if len(q) <= 80 else q[:78] + '…' for q in seen[:2]]
+    groups.append(g)
+
+
+def tension_groups(nodes, lex=None):
+    """d5(): NODES from tension_nodes -> tension groups (candidates for a judge, never verdicts). Types: same
+    entity+metric, different values | same source+metric, different values | same value, different units | same
+    value, different metric labels | same value, different sources | same value, conflicting qualifiers |
+    quantifier conflict | count conflict | arithmetic near-miss."""
+    lex = lex if lex is not None else tension_lexicon(nodes)
+    ms = [m for n in nodes for m in tension_mentions(n['id'], n['sents'], lex)]
+    groups = []
+    by_em = collections.defaultdict(list)
+    for m in ms:
+        for met in m['metrics']:
+            if m['entity']:
+                by_em[(m['entity'], met)].append(m)
+    for (e, met), lst in by_em.items():
+        vals = {(_t5_val_key(x['value']), re.sub(r'[\d.,\s约逾近$]', '', x['value'])) for x in lst}
+        nids = sorted({x['node'] for x in lst})
+        if len(nids) >= 2 and len({v for v, _u in vals}) >= 2 and len(vals) <= 4:
+            _t5_add(groups, {'type': 'same entity+metric, different values', 'entity': e, 'metric': met,
+                             'values': sorted({x['value'] for x in lst}), 'nodes': nids}, lst)
+    # the same source's threshold or metric quoted with different values in different nodes
+    by_sm = collections.defaultdict(list)
+    for m in ms:
+        for src in m['sources']:
+            if src.startswith('我们'):
+                continue
+            if m['threshold'] and m['value'].startswith('$'):
+                by_sm[(src, 'threshold')].append(m)
+            for met in m['metrics']:
+                by_sm[(src, met)].append(m)
+    for (src, met), lst in by_sm.items():
+        nids = sorted({x['node'] for x in lst})
+        vals = sorted({x['value'] for x in lst})
+        if len(nids) >= 2 and 2 <= len({_t5_val_key(v) for v in vals}) <= 4:
+            _t5_add(groups, {'type': 'same source+metric, different values', 'source': src, 'metric': met,
+                             'values': vals, 'nodes': nids}, lst)
+    by_v = collections.defaultdict(list)
+    for m in ms:
+        by_v[_t5_val_key(m['value'])].append(m)
+    # the same small count with different units under one metric (3个财月 vs 限用3次)
+    by_vm = collections.defaultdict(list)
+    for m in ms:
+        for met in m['metrics']:
+            by_vm[(_t5_val_key(m['value']), met)].append(m)
+    for (k, met), lst in by_vm.items():
+        units = {re.sub(r'[\d.,\s约逾近$+\-]', '', x['value']) for x in lst}
+        nids = sorted({x['node'] for x in lst})
+        if len(nids) >= 2 and len(units) >= 2 and len(k.replace('.', '')) <= 2:
+            _t5_add(groups, {'type': 'same value, different units', 'value': k, 'metric': met, 'units': sorted(units),
+                             'nodes': nids}, lst)
+    for k, lst in by_v.items():
+        nids = sorted({x['node'] for x in lst})
+        if len(nids) < 2:
+            continue
+        distinctive = len(k.replace('.', '')) >= 3 or '.' in k
+        units = {re.sub(r'[\d.,\s约逾近$+\-]', '', x['value']) for x in lst}
+        mets = {tuple(sorted(x['metrics'])) for x in lst if x['metrics']}
+        srcs = {tuple(sorted(set(x['sources']) - {'我们推断'})) for x in lst if x['sources']}
+        ents = {x['entity'] for x in lst if x['entity']}
+        if len(units) >= 2 and len(ents) <= 2 and (distinctive or any(u in ('次', '个') for u in units)):
+            _t5_add(groups, {'type': 'same value, different units', 'value': k, 'units': sorted(units), 'nodes': nids,
+                             'entities': sorted(e for e in ents)}, lst)
+        flat = {m for t in mets for m in t}
+        if distinctive and len(mets) >= 2 and len(ents) <= 2 and len(flat) >= 2 and not any(set(t) >= flat for t in mets):
+            _t5_add(groups, {'type': 'same value, different metric labels', 'value': k,
+                             'labels': sorted('/'.join(t) for t in mets), 'nodes': nids},
+                    [x for x in lst if x['metrics']])
+        if len(srcs) >= 2 and len(ents) <= 2 and len({s for t in srcs for s in t}) >= 2:
+            _t5_add(groups, {'type': 'same value, different sources', 'value': k, 'entities': sorted(ents),
+                             'sources': sorted('/'.join(t) for t in srcs), 'nodes': nids},
+                    [x for x in lst if x['sources']])
+        qs = {tuple(sorted(x['quals'])) for x in lst if x['quals']}
+        flatq = {q for t in qs for q in t}
+        if ('通常' in flatq and ('仅属' in flatq or '个案' in flatq)) or ('同一情景' in flatq and '另一情景' in flatq):
+            _t5_add(groups, {'type': 'same value, conflicting qualifiers', 'value': k, 'qualifiers': sorted(flatq),
+                             'nodes': nids}, [x for x in lst if x['quals']])
+    # quantifier conflict on the same claim: a shared 6-character phrase under 多数 in one node, 少数 in another
+    q_sents = [(n['id'], line, s, [q for q in T5_QUANT_W if q in s]) for n in nodes for line, s in n['sents']
+               if any(q in s for q in T5_QUANT_W)]
+    for i, (n1, l1, s1, q1) in enumerate(q_sents):
+        for n2, l2, s2, q2 in q_sents[i + 1:]:
+            if n1 == n2:
+                continue
+            if ('多数' in q1 and '少数' in q2) or ('少数' in q1 and '多数' in q2):
+                common = _t5_cjk_grams(s1) & _t5_cjk_grams(s2)
+                if common:
+                    _t5_add(groups, {'type': 'quantifier conflict', 'phrase': sorted(common)[0], 'nodes': [n1, n2],
+                                     'quantifiers': sorted(set(q1) | set(q2))},
+                            [{'line': l1, 'sentence': s1}, {'line': l2, 'sentence': s2}])
+    # count conflict on the same counted object (六条读数 vs 四组读数)
+    cnt = collections.defaultdict(set)
+    where = collections.defaultdict(list)
+    for n in nodes:
+        for line, s in n['sents']:
+            for m in re.finditer(r'([一二三四五六七八九十两]|\d+)(条|组)([一-鿿]{0,4}读数)', s):
+                cnt['读数'].add((n['id'], m.group(1) + m.group(2)))
+                where['读数'].append({'line': line, 'sentence': s})
+    for obj, st in cnt.items():
+        if len({c for _n, c in st}) >= 2:
+            _t5_add(groups, {'type': 'count conflict', 'object': obj, 'counts': sorted({c for _n, c in st}),
+                             'nodes': sorted({n for n, _c in st})}, where[obj])
+    # arithmetic near-miss inside one sentence: two amounts and a stated gap that does not equal their difference
+    for n in nodes:
+        for line, s in n['sents']:
+            md = T5_DIFF_RE.search(s)
+            if not md:
+                continue
+            vals = [float(x) for x in re.findall(r'(?<![\d.])\$?(\d+\.\d+)(?![\d.])', s[:md.start()])]
+            stated = float(md.group(1))
+            for i in range(len(vals)):
+                for j in range(i + 1, len(vals)):
+                    d = abs(vals[i] - vals[j])
+                    if 0 < abs(d - stated) <= max(0.25 * stated, 0.2) and abs(d - stated) > 0.049:
+                        _t5_add(groups, {'type': 'arithmetic near-miss', 'values': [vals[i], vals[j]],
+                                         'stated_gap': stated, 'actual_gap': round(d, 3), 'nodes': [n['id']]},
+                                [{'line': line, 'sentence': s}])
+    return groups
+
+
+def tension(text, lex=None):
+    """tension groups of one markdown draft -> (nodes, groups)."""
+    nodes = tension_nodes(text)
+    return nodes, tension_groups(nodes, lex)
+
+
+def tension_label(g):
+    """One-line summary of a tension group (its type's own keys), stable across runs."""
+    t = g['type']
+    if t == 'same entity+metric, different values':
+        return '%s｜%s｜%s' % (g['entity'], g['metric'], ' / '.join(g['values']))
+    if t == 'same source+metric, different values':
+        return '%s｜%s｜%s' % (g['source'], g['metric'], ' / '.join(g['values']))
+    if t == 'same value, different units':
+        return '%s｜%s%s' % (g['value'], ' / '.join(g['units']), ('｜' + g['metric']) if g.get('metric') else '')
+    if t == 'same value, different metric labels':
+        return '%s｜%s' % (g['value'], ' vs '.join(g['labels']))
+    if t == 'same value, different sources':
+        return '%s｜%s' % (g['value'], ' vs '.join(g['sources']))
+    if t == 'same value, conflicting qualifiers':
+        return '%s｜%s' % (g['value'], '/'.join(g['qualifiers']))
+    if t == 'quantifier conflict':
+        return '%s｜“%s”' % ('/'.join(g['quantifiers']), g['phrase'])
+    if t == 'count conflict':
+        return '%s｜%s' % (g['object'], ' vs '.join(g['counts']))
+    if t == 'arithmetic near-miss':
+        return '%s−%s 实差 %s，写 %s' % (max(g['values']), min(g['values']), g['actual_gap'], g['stated_gap'])
+    return json.dumps(g, ensure_ascii=False)[:80]
+
+
+def _lines_text(lines):
+    return ', '.join('L%d' % x for x in lines)
+
+
+# ------------------------------------------------------------------ base issues (1.4.0, P1): _base-issues.md
+BI_RULINGS = ('改底稿', '许收窄', '照留并注明')
+# Preset of the scan kinds (recompute_needed, keep_subjectless): listed for T0, never held. On the T1120 and T1122s
+# replays 0 of 26 sampled scan rows were real, and both kinds
+# already reach the writer as G rows. Only tension rows are preset open.
+BI_INFO = '仅参考'
+BI_PASS = BI_RULINGS + (BI_INFO,)
+# Tension types preset BI_INFO too: on the T1120 base they gave 93 of its 122 tension rows and 1 real one (BT12);
+# the six other types gave 29 rows with about 10 real (both replays: same mix on T1122s). In-sample: recheck at the
+# batch review after the next 5 long pieces.
+BI_INFO_TENSION = ('same value, different units', 'same entity+metric, different values', 'same value, different sources')
+BI_ROW_RE = re.compile(r'^\|\s*(BI\d+)\s*\|([^|\n]*)\|([^|\n]*)\|([^|\n]*)\|([^|\n]*)\|\s*$')
+
+
+def bad_base_issue_rows(text):
+    """Lines that start like a base-issue row (| BI…) but do not parse as one (RV11): a gate must not drop them."""
+    out = []
+    for ln in (text or '').split('\n'):
+        if not re.match(r'^\s*\|\s*BI\d+', ln):
+            continue
+        m = BI_ROW_RE.match(ln)
+        if not m or not re.search(r'L\d+', m.group(2)):  # indented, extra cells, or no line numbers: holds nothing
+            out.append(ln.strip()[:80])
+    return out
+
+
+def _bi_cell(s, n=120):
+    s = re.sub(r'\s+', ' ', (s or '').replace('|', '｜')).strip()
+    return s if len(s) <= n else s[:n - 1] + '…'
+
+
+def read_base_issues(text):
+    """_base-issues.md -> {'base', 'sha256', 'rows': [dict(id, lines, kind, quote, ruling)]} (rows as written)."""
+    out = {'base': None, 'sha256': None, 'rows': []}
+    for ln in (text or '').split('\n'):
+        m = re.match(r'^-\s*底稿[：:]\s*(.+?)\s*$', ln)
+        if m:
+            out['base'] = m.group(1)
+        m = re.match(r'^-\s*sha256[：:]\s*([0-9a-f]{64})\s*$', ln)
+        if m:
+            out['sha256'] = m.group(1)
+        m = BI_ROW_RE.match(ln)
+        if m:
+            out['rows'].append({'id': m.group(1), 'lines': [int(x) for x in re.findall(r'L(\d+)', m.group(2))],
+                                'kind': m.group(3).strip(), 'quote': m.group(4).strip(), 'ruling': m.group(5).strip()})
+    return out
+
+
+def base_issue_rows(base_text, scan_res, groups):
+    """Every recompute_needed row, every keep_subjectless row (scan) and every tension group -> [dict(lines, kind,
+    quote, preset)], in draft order. Scan rows and the BI_INFO_TENSION types are preset BI_INFO (not held); the
+    other tension types open."""
+    line_of = {u['id']: u['line'] for u in split_sentences(base_text)}
+    rows = []
+    for r in scan_res['sentences']:
+        if r.get('recompute_needed'):
+            rows.append({'lines': [line_of.get(r['id'], 0)], 'kind': 'recompute_needed', 'quote': _bi_cell(r['text']),
+                         'preset': BI_INFO})
+        if r['binding']['how'] == 'keep_subjectless':
+            rows.append({'lines': [line_of.get(r['id'], 0)], 'kind': 'keep_subjectless', 'quote': _bi_cell(r['text']),
+                         'preset': BI_INFO})
+    for g in groups:
+        q = tension_label(g)
+        if g.get('quotes'):
+            q += ' ｜ ' + g['quotes'][0]
+        rows.append({'lines': g['lines'], 'kind': 'tension: ' + g['type'], 'quote': _bi_cell(q),
+                     'preset': BI_INFO if g['type'] in BI_INFO_TENSION else 'open'})
+    rows.sort(key=lambda r: (min(r['lines']) if r['lines'] else 0, r['kind']))
+    return rows
+
+
+def render_base_issues(base_path, base_text, rows, old_text=None):
+    """The _base-issues.md text: header (底稿 path, sha256), then one table row per issue, ruling preset to the row's
+    preset (open for tension, BI_INFO for the scan kinds).
+    Rows of OLD_TEXT with the same kind + quote keep their id and ruling; new rows get ids after the old maximum.
+    -> (text, stats)."""
+    old = read_base_issues(old_text) if old_text else {'rows': []}
+    keep = {(r['kind'], r['quote']): r for r in old['rows']}
+    nxt = max([int(r['id'][2:]) for r in old['rows']] + [0]) + 1
+    used, body, kept = set(), [], 0
+    for r in rows:
+        o = keep.get((r['kind'], r['quote']))
+        if o and o['id'] not in used:
+            rid, ruling = o['id'], o['ruling'] or r.get('preset', 'open')
+            kept += ruling not in ('open', BI_INFO)
+        else:
+            rid, ruling = 'BI%02d' % nxt, r.get('preset', 'open')
+            nxt += 1
+        used.add(rid)
+        body.append('| %s | %s | %s | %s | %s |' % (rid, _lines_text(r['lines']), r['kind'], r['quote'], ruling))
+    sha = hashlib.sha256(base_text.encode('utf-8')).hexdigest()
+    head = ['# 底稿体检（inline_guards.py scan --base-issues）', '',
+            '- 底稿：%s' % os.path.abspath(base_path),
+            '- sha256：%s' % sha,
+            '- 生成：%s（inline_guards %s）' % (time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), VERSION),
+            '- 裁定：ruling 列由 T0 填 改底稿｜许收窄｜照留并注明 之一（可在其后加说明）；open 为未裁；recompute_needed、keep_subjectless 行（已作 G 行进写手包）和 tension 中同值异单位、同实体同指标异值、'
+            '同值异来源三类预置 仅参考，不拦（回放里几乎全是误报），T0 认为要拦的改回 open。'
+            'pack_node 遇到与节点底稿行段重叠的'
+            ' open 行拒绝打包（--allow-open-base-issues 照打并在 pack.json 记一行）。重跑按 kind + quote 保留已填的 id 与裁定。',
+            '', '| id | lines | kind | quote | ruling |', '|---|---|---|---|---|']
+    gone = len([r for r in old['rows'] if r['id'] not in used])
+    stats = {'rows': len(body), 'open': sum(1 for ln in body if ln.endswith('| open |')), 'kept_rulings': kept,
+             'dropped_old_rows': gone,
+             'kinds': dict(collections.Counter(r['kind'].split(':')[0] for r in rows))}
+    return '\n'.join(head + body) + '\n', stats
+
+
 # ------------------------------------------------------------------ verify
 def align(base_units, new_units):
     bset = {norm(u['text']) for u in base_units}
@@ -1662,6 +2155,82 @@ def _relocation_check(base_units, rws, body, think, relocated, lex, add):
         add(f)
 
 
+def _assumption_clauses(text, lex=None):
+    """Carry marker-only frames to sentence end, stopping at an attribution/subject switch.
+
+    A bare topic followed immediately by a marked predicate is one proposition.
+    A marker attached to a complete proposition does not mark later propositions.
+    """
+    out = []
+    lex = lex or build_lexicon([text])
+    for sentence in re.split(r'[。！？!?]', text):
+        pending, subject = False, None
+        parts = re.split(r'[，,；;]', sentence)
+        i = 0
+        while i < len(parts):
+            clause = parts[i].strip()
+            i += 1
+            marked = bool(ASSUME_RE.search(clause))
+            content = ASSUME_RE.sub('', clause).strip(' ：:')
+            if not content:
+                pending = marked or pending
+                continue
+            # The topic must name an indicator and contain no predicate or value.
+            if (not marked and i < len(parts) and not re.search(r'\d|为|是|有|无|增长|下降|不变', content)
+                    and re.fullmatch(r'.{1,30}(?:收入|支出|利润|利率|现金|余额|债务|规模)', content)):
+                predicate = ASSUME_RE.sub('', parts[i]).strip()
+                if ASSUME_RE.search(parts[i]) and re.match(r'^(?:为|是|达|约|仅|不超过|至少)', predicate):
+                    clause += '，' + parts[i]
+                    content += predicate
+                    marked = True
+                    i += 1
+            holder, kind, _ = lead_holder(content, lex)
+            named = re.match(r'^([\u4e00-\u9fffA-Za-z][\u4e00-\u9fffA-Za-z0-9 .&-]{0,20}?(?:公司|银行|集团|基金))', content)
+            if named and not content.startswith(('在', '按', '若', '如果')):
+                holder, kind = named.group(1), 'explicit'
+            switched = kind == 'explicit' and subject is not None and holder != subject
+            disclosure = bool(DISCLOSE_RE.search(clause) or re.search(r'公告称|报告称|据[^，,]{1,30}(?:称|表示)', clause))
+            if disclosure or switched:
+                pending = False
+            if kind == 'explicit':
+                subject = holder
+            out.append((content, marked or pending, clause))
+    return out
+
+
+def _assumption_check(rws, base_units, add):
+    """Check each assumed proposition against aligned clauses; ambiguity remains visible."""
+    lex = build_lexicon([bu['text'] for bu in base_units] + [r['u']['text'] for r in rws])
+    for bu in base_units:
+        targets = [c for c, marked, _ in _assumption_clauses(bu['text'], lex) if marked]
+        if not targets:
+            continue
+        for target in targets:
+            ranked = []
+            for r in rws:
+                for content, marked, clause in _assumption_clauses(r['u']['text'], lex):
+                    score = difflib.SequenceMatcher(None, norm(target), norm(content), autojunk=False).ratio()
+                    if score >= .3:
+                        ranked.append((score, marked, clause, r))
+            ranked.sort(key=lambda x: x[0], reverse=True)
+            if not ranked:
+                if rws:
+                    add(_finding('G-ASSUME', 'assumption_identity', 'candidate', rws[0]['u'],
+                                 'assumed proposition could not be aligned to a clause: %s' % target, bu))
+                continue
+            score, marked, clause, r = ranked[0]
+            tied = [x for x in ranked if score - x[0] < .08]
+            ambiguous = any(x[1] != marked for x in tied)
+            if r['verbatim'] and marked:
+                continue
+            if not marked or (DISCLOSE_RE.search(clause) and not DISCLOSE_RE.search(target)):
+                add(_finding('G-ASSUME', 'assumption_identity', 'hard', r['u'],
+                             'assumed proposition lost its clause-scoped identity: %s -> %s' % (target, clause), bu))
+            elif ambiguous:
+                add(_finding('G-ASSUME', 'assumption_identity', 'candidate', r['u'],
+                             'ambiguous assumption attribution across aligned clauses: %s' % target, bu))
+
+
 def verify(base_text, body, think='', profile='rewrite', doc_text=None, sources_text='', lex=None, before=None,
            grade=None, rows=(), trace_lines=(), node=None, must=(), relocation=False, relocated=()):
     # 1.3.0 (W1-0to1): B may be empty or None (a 0→1 draft: C, the derivations and the 消歧 quotes are the source)
@@ -2023,23 +2592,7 @@ def verify(base_text, body, think='', profile='rewrite', doc_text=None, sources_
                              % ('; '.join(brc['relations']), rc['hint']), base_units[r['anchor']]))
     # qualifiers, attribution, assumption identity
     _qualifiers(rws, base_units, fact_text, body, add)
-    na, nb = len(ASSUME_RE.findall(body)), len(ASSUME_RE.findall(fact_text))
-    if nb > na:
-        lost = [bu for bu in base_units if ASSUME_RE.search(bu['text'])]
-        for bu in lost:
-            best = max((x for x in rws if not x['verbatim']), key=lambda x: coverage(norm(bu['text']), norm(x['u']['text'])),
-                       default=None)
-            if best and coverage(norm(bu['text']), norm(best['u']['text'])) >= 0.3 \
-                    and not ASSUME_RE.search(best['u']['text']):
-                why = 'assumption identity lost: the base says “%s”' % ASSUME_RE.search(bu['text']).group(0)
-                if DISCLOSE_RE.search(best['u']['text']):
-                    why += '; this sentence presents it as disclosed'
-                add(_finding('G-ASSUME', 'assumption_identity', 'hard', best['u'], why, bu))
-    for r in rws:
-        if not r['verbatim'] and r['anchor'] is not None and ASSUME_RE.search(base_units[r['anchor']]['text']) \
-                and DISCLOSE_RE.search(r['u']['text']) and not ASSUME_RE.search(r['u']['text']):
-            add(_finding('G-ASSUME', 'assumption_identity', 'hard', r['u'], 'an assumption (我们假定) rewritten as a '
-                         'disclosure', base_units[r['anchor']]))
+    _assumption_check(rws, base_units, add)
     # modal / causal additions
     for kind, words in (('modal', MODAL_W), ('causal/link', CAUSAL_W)):
         for w in words:
@@ -2741,6 +3294,12 @@ def main(argv=None):
     s.add_argument('--node')
     s.add_argument('--json', action='store_true')
     s.add_argument('--out')
+    s.add_argument('--base-issues', help='1.4.0 (P1): also write this _base-issues.md (recompute_needed, '
+                                         'keep_subjectless, tension rows of BASE; rulings kept on a rerun)')
+    te = sub.add_parser('tension')
+    te.add_argument('draft')
+    te.add_argument('--json', action='store_true')
+    te.add_argument('--out')
     li = sub.add_parser('lint')
     li.add_argument('findings')
     li.add_argument('--draft')
@@ -2794,6 +3353,32 @@ def main(argv=None):
             print(txt)
         if not a.json:
             print('scan: %s' % json.dumps(res['summary'], ensure_ascii=False), file=sys.stderr)
+        if a.base_issues:
+            _nodes, groups = tension(base)
+            old = _read(a.base_issues) if os.path.exists(a.base_issues) else None
+            bi, st = render_base_issues(a.base, base, base_issue_rows(base, res, groups), old)
+            atomic_write(a.base_issues, bi)
+            print('base-issues: %s -> %s' % (json.dumps(st, ensure_ascii=False), a.base_issues), file=sys.stderr)
+        return 0
+    if a.cmd == 'tension':
+        nodes, groups = tension(_read(a.draft))
+        if a.json:
+            txt = json.dumps({'tool': 'inline_guards.py tension', 'version': VERSION, 'draft': os.path.abspath(a.draft),
+                              'nodes': [{'id': n['id'], 'heading': n['heading'], 'line': n['line'],
+                                         'sentences': len(n['sents'])} for n in nodes], 'groups': groups},
+                             ensure_ascii=False, indent=1)
+        else:
+            head = {n['id']: n['heading'] for n in nodes}
+            out = []
+            for k, g in enumerate(groups, 1):
+                out.append('T%03d %s｜%s｜%s｜%s' % (k, g['type'], tension_label(g), _lines_text(g['lines']),
+                                                    ' vs '.join('%s %s' % (n, head.get(n, '')[:24]) for n in g['nodes'])))
+            txt = '\n'.join(out)
+        if a.out:
+            atomic_write(a.out, txt + '\n')
+        else:
+            print(txt)
+        print('tension: %d nodes, %d groups' % (len(nodes), len(groups)), file=sys.stderr)
         return 0
     if a.cmd == 'lint':
         res = lint(_read(a.findings), _read(a.draft) if a.draft else '', _read(a.base) if a.base else '', a.node,
@@ -2890,6 +3475,39 @@ SELF_BASE = {
              '融资应收净额半年内由$14.3bn增至$20.4bn。同期期末现金$11.57bn对含跨年采购义务总额$34.8bn及在制品的纯现金口径'
              '覆盖率为0.30x，现金毛覆盖约1.33季，若只计12个月内到期的$24.6bn则为1.88季。'),
 }
+# 1.4.0 (P1): the D5 port. Sentences cut down from the 1120 base where VJ's d5 found its 8 of 13 tensions (BT01 多数
+# vs 少数, BT02 Fitch $185bn vs $150bn, BT03 六条 vs 四组读数, BT05 30.2% 外币贷款 vs 海外贷款, BT06 $89.4 vs $92.8 差3.5,
+# BT11 20%–30% 通常 vs 仅属个案, BT12 3个财月 vs 3次); a table, a figure and its note, and a 出处 section are out.
+SELF_T5 = """# 甲稿
+
+我们判断，多数云厂在2026至2028年自由现金流转负的同时背负巨额未起租租约。后续我们另设六条读数跟踪上述判断。
+
+## 1 顶层
+
+单看顶层，我们推断其表外租约高度集中在2026至2028年自由现金流转负的少数公司身上。
+
+截至2026年二季度末，Barclays统计的BDC软件贷款估值为$89.4，较非软件敞口$92.8低3.5个点。
+
+这类架构通常由占20%–30%的项目股权吸收损失。如Broadcom距Fitch的$185bn负面线尚余约$36–78bn。
+
+同期日资三大行外币贷款中非银金融机构占比已达30.2%。且无限次股权补救截止日后每连续12个月最多动用3个财月。
+
+## 2 银行
+
+一旦Broadcom名义兜底超过$150bn，该公司评级展望即面临下调，据Fitch于10月27日报告评估。
+
+20%–30%的项目股权仅属个案。三家银行对非银已提贷款占海外贷款总额的30.2%。
+
+每笔贷款的股权补救最多限用3次。7.4节的四组先行读数可跟踪上述判断。
+
+| 表 | 外币贷款 30.2% 承诺 $99bn |
+![图1](x.png)
+*注：表注里的海外贷款 30.2% 不计。*
+
+## 附录 出处
+
+Fitch负面线$999bn，十组读数。
+"""
 SELF_DOC = (SELF_BASE['N059'] + '\n\n现金只够覆盖0.83季，短于同为整机商的Dell的1.33季。\n\n'
             '| 服务器整机与ODM | Dell | DELL | 核心链 | 0.30 | 0.26 |\n')
 
@@ -3035,6 +3653,41 @@ def selftest():
     # 我们假定 identity, source adverbial
     r = V(SELF_BASE['N046'], SELF_BASE['N046'].replace('我们假定Oracle无既有有担保债', '公司披露Oracle无既有有担保债'))
     check('我们假定 -> 公司披露: HARD_REJECT (G-ASSUME)', 'G-ASSUME' in codes(r), str(codes(r)))
+    for base, body in (
+        ('我们假定Oracle无既有有担保债。', '公司在2026年10-K中披露Oracle当前没有任何既有的有担保债务。'),
+        ('我们假定甲公司收入10亿元。', '甲公司去年全年营业收入约为10亿元人民币。'),
+    ):
+        r = V(base, body)
+        check('paraphrased assumption conversion: ' + body,
+              r['verdict'] == 'HARD_REJECT' and 'G-ASSUME' in codes(r), str(r['hard']))
+    for phrase in ('按我们的假设，', '在我们的假设下，', '按我们假定'):
+        r = V(SELF_BASE['N046'], SELF_BASE['N046'].replace('我们假定', phrase))
+        check('scoped assumption paraphrase: ' + phrase,
+              not any(x['code'] == 'G-ASSUME' for x in r['hard'] + r['candidates']),
+              str(r['hard'] + r['candidates']))
+    decoy = SELF_BASE['N046'].replace('我们假定Oracle', '按我们的假设，市场环境不变，公司披露Oracle')
+    r = V(SELF_BASE['N046'], decoy)
+    check('decoy assumption cannot license Oracle disclosure', 'G-ASSUME' in codes(r) and r['verdict'] == 'HARD_REJECT', str(codes(r)))
+    r = V('我们假定甲公司收入10亿元，乙公司收入20亿元。', '甲公司收入10亿元，我们假定乙公司收入20亿元。')
+    check('assumption subject swap fails or flags', any(x['code'] == 'G-ASSUME' for x in r['hard'] + r['candidates']), str(r['verdict']))
+    for base, body in (
+        ('我们假定利率不变时利息支出为5亿元。', '我们假定，在利率不变的情况下，利息支出为5亿元。'),
+        ('我们假定甲公司收入10亿元。', '甲公司收入，我们假定为10亿元。'),
+    ):
+        r = V(base, body)
+        check('marker frame/topic-predicate repro: ' + body,
+              not any(x['code'] == 'G-ASSUME' for x in r['hard'] + r['candidates']),
+              str(r['hard'] + r['candidates']))
+    for body in ('公司披露Oracle无既有有担保债', '按我们的假设，市场环境不变，公司披露Oracle无既有有担保债',
+                 '按我们的假设，市场环境不变，公告称Oracle无既有有担保债'):
+        r = V('我们假定Oracle无既有有担保债', body)
+        check('explicit disclosure overrides frame: ' + body,
+              r['verdict'] == 'HARD_REJECT' and 'G-ASSUME' in codes(r), str(r['hard']))
+    scoped = _assumption_clauses('按我们的假设，乙公司收入20亿元，甲公司收入10亿元。')
+    check('marker-only scope stops at an explicit subject switch', [m for _, m, _ in scoped] == [True, False], str(scoped))
+    same = '我们假定公司披露的收入保持稳定。'
+    r = V(same, same)
+    check('unchanged assumed proposition may mention disclosed premises', 'G-ASSUME' not in codes(r), str(codes(r)))
     units = bind_sentences(b59, build_lexicon([doc]), doc_index(doc, build_lexicon([doc])))
     cl = [c for u in units for c in u['clauses'] if '7.5bn' in c['text']]
     check('据Dell…季报 is a source adverbial: the $7.5bn clause binds to DFS', cl and cl[0]['holder'] == 'DFS',
@@ -3442,6 +4095,74 @@ def selftest():
     finally:
         import shutil
         shutil.rmtree(tmpd, ignore_errors=True)
+    # 1.4.0 (P1): tension (the VJ D5 port) and scan --base-issues
+    nodes, groups = tension(SELF_T5)
+    got = {(g['type'], tension_label(g), tuple(g['lines'])) for g in groups}
+    want = {('quantifier conflict', '多数/少数｜“在至年自由现”', (3, 7)),
+            ('count conflict', '读数｜六条 vs 四组', (3, 21)),
+            ('arithmetic near-miss', '92.8−89.4 实差 3.4，写 3.5', (9,)),
+            ('same value, different units', '3｜个 / 次｜股权补救', (13, 21)),
+            ('same source+metric, different values', 'Fitch｜threshold｜$150bn / $185bn / $36–78bn', (11, 17)),
+            ('same value, different metric labels', '30.2｜外币贷款 vs 海外贷款', (13, 19)),
+            ('same value, conflicting qualifiers', '20｜个案/仅属/通常', (11, 19))}
+    check('P1 tension (D5 port): the seven VJ-hit types on the fixture (BT01 BT03 BT06 BT12 BT02 BT05 BT11), each with '
+          'its draft lines; 3 heading nodes, the 出处 section left out', want <= got and len(groups) == 9
+          and [n['id'] for n in nodes] == ['H001', 'H002', 'H003'], json.dumps(sorted(got), ensure_ascii=False)[:600])
+    check('P1 tension: table, figure and note lines and the 出处 section join no group (no L23-L28, no $999bn or 十组)',
+          not any(x > 21 for g in groups for x in g['lines']) and '999' not in json.dumps(groups)
+          and '十组' not in json.dumps(groups, ensure_ascii=False))
+    flat = re.sub(r'(?m)^#.*$', '', SELF_T5)
+    _n1, g1 = tension(flat)
+    check('P1 tension control: the same text with no headings is one node: the cross-node types go; the count '
+          'conflict and the in-sentence near-miss stay (d5 does not ask two nodes of them)',
+          [g['type'] for g in g1] == ['count conflict', 'arithmetic near-miss'], str([g['type'] for g in g1]))
+    bi_base = ('# 乙稿\n\n截至9月末，现金$11.57bn对采购义务总额$34.8bn的覆盖率为0.30x。\n\n'
+               '## 一\n\n据我们测算，Dell融资$7.5bn扣除$2.4bn后余下$4.0bn。\n\n## 二\n\n大多数节点与少数节点并存。\n')
+    sc = scan(bi_base)
+    rows = base_issue_rows(bi_base, sc, tension(bi_base)[1])
+    txt, st = render_base_issues('/tmp/乙稿.md', bi_base, rows)
+    rr = read_base_issues(txt)
+    check('P1 base issues: every keep_subjectless and recompute_needed row of scan, ids BI01…, lines, ruling preset '
+          '仅参考 (not held, none open), header names the base and its sha256', rr['base'] == '/tmp/乙稿.md'
+          and len(rr['sha256'] or '') == 64
+          and {r['kind'] for r in rr['rows']} == {'keep_subjectless', 'recompute_needed'}
+          and [r['id'] for r in rr['rows']] == ['BI%02d' % k for k in range(1, len(rr['rows']) + 1)]
+          and all(r['ruling'] == BI_INFO and r['lines'] for r in rr['rows']) and st['open'] == 0,
+          txt[-600:])
+    pre = base_issue_rows('x\n', {'sentences': []}, [
+        {'type': 'same value, different units', 'value': '3', 'units': ['个', '次'], 'lines': [3, 5], 'quotes': []},
+        {'type': 'quantifier conflict', 'lines': [4, 6], 'quotes': [], 'quantifiers': ['多数', '少数'], 'phrase': '云厂'}])
+    check('P1 base issues: tension rows of the three noisy types are preset 仅参考, the other types open',
+          [r['preset'] for r in pre] == [BI_INFO, 'open'], str(pre))
+    ruled = txt.replace('| %s |' % BI_INFO, '| 许收窄：只写净额 |', 1)
+    first = read_base_issues(ruled)['rows'][0]
+    extra = rows + [{'lines': [9], 'kind': 'tension: quantifier conflict', 'quote': '多数/少数｜新行'}]
+    txt2, st2 = render_base_issues('/tmp/乙稿.md', bi_base, extra, ruled)
+    r2 = {r['id']: r for r in read_base_issues(txt2)['rows']}
+    check('P1 base issues rerun: a filled ruling stays on the row with the same kind + quote (same id); a new row gets '
+          'the next id, open', r2[first['id']]['ruling'] == '许收窄：只写净额' and st2['kept_rulings'] == 1
+          and r2['BI%02d' % (len(rows) + 1)]['kind'] == 'tension: quantifier conflict'
+          and r2['BI%02d' % (len(rows) + 1)]['ruling'] == 'open', txt2[-500:])
+    tmpb = tempfile.mkdtemp(prefix='ig-bi-')
+    try:
+        import contextlib
+        import io
+        pb, po, pi = (os.path.join(tmpb, x) for x in ('base.md', 'g.txt', '_base-issues.md'))
+        with open(pb, 'w', encoding='utf-8') as fh:
+            fh.write(bi_base)
+        e1, e2 = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(io.StringIO()) as o1, contextlib.redirect_stderr(e1):
+            c1 = main(['scan', pb])
+        with contextlib.redirect_stdout(io.StringIO()) as o2, contextlib.redirect_stderr(e2):
+            c2 = main(['scan', pb, '--base-issues', pi])
+            c3 = main(['tension', pb, '--json'])
+        check('P1 CLI: scan output is the same with and without --base-issues (the file is extra), the file is '
+              'written; tension --json exits 0', c1 == c2 == c3 == 0 and o1.getvalue() and
+              o2.getvalue().startswith(o1.getvalue()) and os.path.isfile(pi) and 'base-issues:' in e2.getvalue()
+              and read_base_issues(_read(pi))['rows'], (o1.getvalue()[:200], e2.getvalue()[-300:]))
+    finally:
+        import shutil
+        shutil.rmtree(tmpb, ignore_errors=True)
     ok = all(res) and res
     print('inline_guards self-test: %d of %d PASS' % (sum(res), len(res)))
     return 0 if ok else 1

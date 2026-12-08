@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""outline_slice.py (2026-10-25; 1.0.1 2026-11-05; 1.1.0 2026-11-11; 1.2.0 2026-11-21; 1.3.0 2026-11-26; 1.4.0 2026-11-26; 1.4.1 2026-11-26; 1.5.0 2026-12-03; 1.6.0 2026-12-03; 1.6.1 2026-12-03) -- slice a FICC outline (<文稿名>-提纲.md) by node id.
+"""outline_slice.py (2026-10-25; 1.0.1 2026-11-05; 1.1.0 2026-11-11; 1.2.0 2026-11-21; 1.3.0 2026-11-26; 1.4.0 2026-11-26; 1.4.1 2026-11-26; 1.5.0 2026-12-03; 1.6.0 2026-12-03; 1.6.1 2026-12-03; 1.7.0 2026-12-05; 1.8.0 2026-12-05; 1.9.0 2026-12-06; 1.10.0 2026-12-06; 1.10.1 2026-12-06) -- slice a FICC outline (<文稿名>-提纲.md) by node id.
 
 Outline format: FICCOutline.md 4.2; node ids N-prefixed, dotted, positional (N0 is the root,
 N3.1 sits under N3).  The outline file stays the one home: every slice is printed to stdout
@@ -30,7 +30,7 @@ pass the swap test (ids, years, quarters, FY25, 第2期, months, dates); a bare 
 sorted key on rows of different status (both ids named; same status: Z-EDGE?, warning), an endpoint not two node
 ids with blocks, no status, 已定 with an empty/<…> 凭据, 已定 causal (CAUSAL_WORDS) with no '@' in 凭据, a causal
 接前 (node or 段 row) with no '@'.  (e) Z-FACT one anchor 写全 in two nodes, a 回指 to an anchor 写全 nowhere or naming
-the wrong 写全处; Z-QUOTE (with --sources NAME=PATH) a 消歧 quote not a verbatim substring of its anchor's source,
+the wrong 写全处 (1.9.0: 入注 owns like 写全; an 入注 naming no destination); Z-QUOTE (with --sources NAME=PATH) a 消歧 quote not a verbatim substring of its anchor's source,
 whitespace-normalised, or a source not given; without --sources Z-QUOTE-SKIP.  (f) Z-PARA a heavy node (>5 写全
 facts or any 算式) with no 段k row (段：不拆 does not excuse it), a 段 row citing >5 facts; Z-SIGN (warning) an
 unsigned 算式 row.  Library: gate_findings(text, sources), swap_tokens(text).
@@ -82,6 +82,41 @@ other gate holds for the whole tree.
 1.6.2 (2026-12-03, the re-read of 1.6.1): any bullet opening on 段 and a digit, or on 段：不拆, that no reader takes is refused,
 whatever stands between the number and the colon (段2.1【限定】：, nested brackets).  Only a top row 段k is the plan a heavy
 node or the lead needs; an orphan 段1.1 is none.
+1.7.0 (2026-12-05, FICCVoice upgrade batch 1, P4 and the script half of P3): check-0to1 adds three warnings (gate h, exit code
+unchanged): Z-PARAQ? a 段 row, or an older outline's 第k段/末段 plan inside 展开, that answers two or more opening questions
+(答Q1、Q2, 答Q1–Q3) or carries 答Qk with the whole-piece reversal condition (改判 in N0 or next to 全篇/全文/根判断/总判断);
+Z-FIGNAME? a name-table name ending in 表 or 图 that the figure/table list (a 配图/图表 section, a node's 图表： line or cell)
+never names; Z-WORD? a working word (第N问, 开篇第N问, 根判断, 主判断, a Q-id next to a question cue and outside a 答/见
+pointer) in 主旨 判断/因/限, a 段 claim or an M row's 用： wording.  A word inside a term the name table publishes (本篇写法)
+is exempt.  H1_WORK_WORDS (voice_check imports it: H1 in 4.11, the 工作词待处置 review row since 4.12;
+inline_common.DEFAULT_LABELS keeps a twin), published_terms.
+`claims` prints what the widened outline refuter reads.
+1.8.0 (2026-12-05, user ruling: instruct before writing; a check after writing reports): `work-words` prints the
+working words that occur in this outline (H1_WORK_WORDS forms, 第N问 and 开篇第N问, question ids next to a question cue),
+each with the name table's published wording (本篇写法) or 'no published form: say it in plain words'; pack_node puts
+the same list into block 5 of every inline packet (outline_work_words, work_words_line: one function for both).
+1.9.0 (2026-12-06, user ruling FC87, the reader's chain of thought; FICCOutline.md O51): a fourth fact state, the
+note entry '入注 <anchor>（图N注／表m注／附录·口径与注解）' (FACT_MODE_RE).  Z-FACT counts it as the fact's owner beside
+写全 (one anchor 写全 and 入注 in the same node is one owner), a 回指 may point at it, and a note entry whose
+parenthesis names no figure note, table note or appendix (NOTE_DEST_RE) is hard.
+1.10.0 (2026-12-06, the fractal-layer panel D2, D4, D5, D6): `pack` prints the writer's node slice: the blocks as
+`node` prints them, a seat line before every top row 段k (k >= 1), '段k｜担：“<its 分担 element(s)>”｜接前：<its 接前>｜守不写：
+<fences>〔守不念〕｜入注：<anchor→destination, …>' (all derived from the outline's own fields, nothing hand-filled: 担 = the
+分担 items mapped to 段k, or on a parent the items of the child ids the row names, else 无; 守不写 = the 禁写 of the 消歧 rows
+whose anchor the row cites, the node's 下游禁改边界, the
+禁写 of the 消歧 rows no row cites; 入注 = the row's facts the node marks 入注, with their destination), and 〔守不念〕 (kept
+by the writer, never recited to the reader) after each 消歧 禁写 cell and the 下游禁改边界 cell of a 接前 line.  Library: pack_block(lines), the one
+function pack_node's living A1 uses.  A first 段k.j may write its 接前 as 承段k“<words of 段k's 判断>” (names_para reads the
+quote; 段k·解说 and a bare 承段k still read).  check-0to1 adds three warnings (gate i, exit code unchanged): Z-SEAT? a 分担
+element that is not a verbatim part (whitespace and width aside) of its node's 主旨 判断 cell (the text before the first ｜:
+a leaf's 分担 quotes its own 判断), or a 段k.j whose 接前 has no 承段k“…” quote, quotes another row, or quotes words not in
+段k's 判断 cell; Z-FENCE? a 段 row's 接前 holding fence wording (不读成, 不写成, 不等于, 不是……而是, 不与……并读; quotes aside):
+it belongs to 消歧·禁写 or the 下游禁改边界; Z-OPEN? a 段0 row saying how the section is written (分写, 先……再写/讲/看…).
+1.10.1 (2026-12-06, review fixes FX1): a figure row's 不能怎样读 is a caveat for the reader, its figure note: never marked
+〔守不念〕, never in 守不写.  Z-SEAT? on N0 reads the 主旨 判断 plus its 因 chain (S32), and warns on an N0 top row whose
+接前 reads 解说 (S18; Z-PARA still refuses it only below N0).  Z-FACT: an 入注 naming the appendix owns the fact only when
+the tree has that appendix node (heading or 〔标题〕 holding 附录 and the name after it); otherwise the 回指 and ownership
+errors stand and a warning Z-FACT? names the missing node.
 
 Usage:
   outline_slice.py nodes OUTLINE [--check] [--closes]
@@ -95,6 +130,12 @@ Usage:
                                                 non-empty parenthesis (CLOSE-WAIVER-NO-REASON) and is not on
                                                 N0 (CLOSE-WAIVED-ROOT), one per block (CLOSE-DUPLICATE); exit 2
   outline_slice.py node OUTLINE ID [ID ...]     those node blocks verbatim, in document order
+  outline_slice.py pack OUTLINE ID [ID ...]     the writer's slice (1.10.0): after a comment line, those node blocks in
+                                                document order with a seat line before every top row 段k (k >= 1):
+                                                '段k｜担：“…”｜接前：…｜守不写：…〔守不念〕｜入注：<anchor→destination>'
+                                                (担 无, 守不写 无, 入注 无 when the outline gives none), and 〔守不念〕
+                                                after every 消歧 禁写 cell, 下游禁改边界 cell and figure-row 据 clause
+                                                that says how not to read it (text kept by the writer, never recited)
   outline_slice.py chain OUTLINE ID [ID ...] [--path [N]]
                                                 ancestors of ID (root first, ID excluded).  Default, the position
                                                 card (1.6.0): after the usage line, the direct parent in full
@@ -133,6 +174,17 @@ Usage:
   outline_slice.py skeleton OUTLINE [ID ...]    the outline's skeleton, indented by tree depth: node id and 〔标题〕,
                                                 主旨 判断, 分担 (element→endpoint·role), then the claims of 段0, 段k and,
                                                 one step further in, 段k.j; no facts, 算式, 消歧 or 标注
+  outline_slice.py claims OUTLINE               the question card's Q rows (判断, 门槛, 分母, 窗口); N0 and every level-1
+                                                and level-2 node: heading, 〔标题〕, 主旨 判断 / 因 / 限 (性质与把握 when
+                                                written); every node's M rows (消歧 rows numbered from M1 per node, as
+                                                pack_node numbers them) as 'M<k>｜用：<固定写法>'; a deeper node prints only
+                                                for its M rows.  Nothing cut, nothing counted (1.7.0)
+  outline_slice.py work-words OUTLINE [--line]  the working words that occur in this outline (H1_WORK_WORDS forms in
+                                                table order, then 第N问 / 开篇第N问, then Q-ids next to a question cue),
+                                                one per line 'word → “本篇写法 cell”' or 'word → no published form: say
+                                                it in plain words'; a word inside a published term is not listed;
+                                                --line prints the block 5 line pack_node writes instead; none: no
+                                                stdout, a count on stderr, exit 0 (1.8.0)
   outline_slice.py fields OUTLINE [ID ...]      JSON on stdout (always JSON): version, outline, tree_rev, material_rev,
                                                 card, edges, edge_conflicts, renumber, nodes {id: heading, line, parent,
                                                 children, gist, task, order, follows, edges, share, expand, close, title,
@@ -145,7 +197,10 @@ Usage:
                                                 line}, sev hard / warn / skip; counts on stderr; exit 2 on any
                                                 hard finding.  Also `nodes OUTLINE --check-0to1 [--sources …]
                                                 [--patterns …]`: the node rows (and --check/--closes lines), then
-                                                the findings.  --patterns: the lead-pattern menu Z-PARA checks
+                                                the findings.  Warnings of 1.10.0 (gate i): Z-SEAT? (分担 element or
+                                                承段k“…” quote not verbatim in the 判断 above it; a 段k.j with no quote),
+                                                Z-FENCE? (fence wording in a 段 row's 接前), Z-OPEN? (段0 says how
+                                                it is written: 分写, 先……再写).  --patterns: the lead-pattern menu Z-PARA checks
                                                 N0's 排法 against (default LEAD_PATTERNS).  --for-nodes (after the
                                                 outline): the nodes to be written now, on an older outline (1.6.1)
   outline_slice.py --self-test                  synthetic fixture, assertions for every subcommand
@@ -170,7 +225,7 @@ import unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cjk_ids  # noqa: E402  (sibling module; the one home of the id patterns)
 
-VERSION = '1.6.2'
+VERSION = '1.10.1'
 NODE_RE = cjk_ids.NODE_HEADING_RE
 TREE_END_RE = re.compile(r'^#{1,2}\s+(?!N\d)')          # a non-node '#'/'##' heading ends the tree
 FIELD_RE = r'^\s*(?:[-*+]\s+)?'
@@ -867,7 +922,8 @@ SHARE_CELLS = (('cover_test', '遮住[^：:｜]*'), ('uncovered', '无人担'), 
 REV_MARK_RE = re.compile(r'〔判于\s*([^〔〕]*?)\s*〕')
 QUOTES = '“”"‘’「」『』'
 QUOTE_RE = re.compile(r'[“"「『]([^”"」』]*)[”"」』]')
-FACT_MODE_RE = re.compile(r'^(?:\*\*)?(写全|回指|留表)(?:\*\*)?\s*[：:]?\s*')
+FACT_MODE_RE = re.compile(r'^(?:\*\*)?(写全|回指|留表|入注)(?:\*\*)?\s*[：:]?\s*')
+NOTE_DEST_RE = re.compile(r'[图表][^（）()｜]{0,8}?注|附录')     # 1.9.0: an 入注 entry's destination
 FACT_ID_RE = re.compile(r'[A-Za-z]+[0-9][A-Za-z0-9_\-]*')
 FACT_ID_TAIL_RE = re.compile(r'[A-Za-z]+[0-9][A-Za-z0-9_\-]*$')
 ANCHOR_LINES_RE = re.compile(r'L([0-9]+)(?:\s*[–—\-~～至]+\s*L?([0-9]+))?\s*$')
@@ -1000,7 +1056,8 @@ def parse_anchor(tok):
 
 
 def parse_facts(text):
-    """'写全 <锚点>｜回指 <锚点（写全处N号）>｜留表 <锚点（入表m…）>' -> [{mode, anchor, id, doc, lines, note, raw}].
+    """'写全 <锚点>｜回指 <锚点（写全处N号）>｜留表 <锚点（入表m…）>｜入注 <锚点（图N注…）>' -> [{mode, anchor, id, doc,
+    lines, note, raw}].
     A cell without a mode word keeps the previous cell's mode (None at the start); '无…' -> []."""
     out, mode = [], None
     if text is None or text.strip().startswith('无'):
@@ -1485,6 +1542,56 @@ def cmd_fields(a, out):
     return 0
 
 
+def cmd_work_words(a, out):
+    """1.8.0: the outline's working words for the writer, before writing (outline_work_words; --line: work_words_line)."""
+    items = outline_work_words(read(a.outline))
+    if a.line:
+        ln = work_words_line(items)
+        if ln:
+            out.write(ln + '\n')
+    else:
+        for w, p in items:
+            out.write('%s → %s\n' % (w, '“%s”' % p if p else NO_PUBLISHED))
+    print('work-words: %d working word(s) in %s, %d with a published form'
+          % (len(items), a.outline, sum(1 for _, p in items if p)), file=sys.stderr)
+    return 0
+
+
+def cmd_claims(a, out):
+    """1.7.0 (upgrade P3): what the widened outline refuter reads.  The question card's Q rows (判断, 门槛, 分母, 窗口);
+    then in document order N0 and every level-1 and level-2 node with its 〔标题〕 and its 主旨 split into 判断, 因, 限
+    (性质与把握 when written); every node's M rows (消歧 rows other than 无…, numbered from M1 per node as pack_node
+    numbers them) as 'M<k>｜用：<固定写法>'; a node below level 2 prints only when it has an M row with a 用： wording.
+    Nothing is cut or counted."""
+    d = fields_json(read(a.outline), outline=a.outline)
+    w = ['<!-- claims view, outline_slice.py %s: the question card\'s 门槛／分母／窗口; 主旨 (判断、因、限) of N0 and of every '
+         'level-1 and level-2 node; every M row\'s 用： wording; the outline file stays the one home -->' % VERSION, '',
+         '## 问题卡']
+    qs = d['card']['questions']
+    w += ['- %s｜%s｜门槛：%s｜分母：%s｜窗口：%s' % (q['id'], q['judgment'] or '（无）', q['threshold'] or '（无）',
+                                            q['denominator'] or '（无）', q['window'] or '（无）') for q in qs] or ['（没有 Q 行）']
+    for nd, f in d['nodes'].items():
+        ms = [(k, x['fixed']) for k, x in enumerate([x for x in f['disambig'] if not x['none']], 1) if x['fixed']]
+        dp = depth(nd)
+        if dp > 2 and not ms:
+            continue
+        w += ['', '%s %s %s' % ('#' * min(dp + 2, 6), nd, f['heading'])]
+        if dp <= 2:
+            g = f['gist']
+            w += ['- 〔标题〕%s' % f['title']] if f['title'] else []
+            if g['raw'] is None:
+                w.append('- 主旨：（无主旨行）')
+            else:
+                w += ['- 主旨：%s' % (g['judgment'] or '（无）'), '  - 因：%s' % (g['cause'] or '（无）'),
+                      '  - 限：%s' % (g['limit'] or '（无）')]
+                w += ['  - 性质与把握：%s' % g['modality']] if g['modality'] else []
+        else:
+            w.append('（%d 级节点，只列 M 行）' % dp)
+        w += ['- M%d｜用：%s' % (k, fx) for k, fx in ms]
+    out.write('\n'.join(w) + '\n')
+    return 0
+
+
 def cmd_skeleton(a, out):
     """The skeleton (1.6.0): what each level says and how it splits, for the structure seat's three questions."""
     text = read(a.outline)
@@ -1640,9 +1747,9 @@ def reads_expository(t):
 
 def names_para(t, k):
     """True when a 接前 is tied to 段k: with its brackets, 〔…〕 marks and ｜ cut, it opens on 段k or 承段k as a whole token
-    (1.6.1).  段2 is neither 段21 nor 段2.1, and 承段1（不是段2） is tied to 段1 only."""
+    (1.6.1).  段2 is neither 段21 nor 段2.1, and 承段1（不是段2） is tied to 段1 only; 承段2“…” is tied to 段2 (1.10.0)."""
     t = FOLLOWS_MARK_RE.sub('', strip_asides(t or '')).strip()
-    return bool(re.match(r'(?:承\s*)?段\s*%s\s*(?:$|[·・•‧，,：:；;。])' % re.escape(k), t))
+    return bool(re.match(r'(?:承\s*)?段\s*%s\s*(?:$|[·・•‧，,：:；;。“"「『])' % re.escape(k), t))   # 1.10.0: 承段k“…”
 
 
 def top_paras(f):
@@ -1769,6 +1876,208 @@ def para_plan_faults(lines, paras):
     nums = [p['id'] for p in paras if p['id'] is not None]
     if nums and any(p['no_split'] for p in paras):
         out.append('段：不拆 stands beside %s: keep the rows or the waiver, not both' % '、'.join('段' + k for k in nums))
+    return out
+
+
+# 1.10.0 (2026-12-06, fractal-layer panel D2, D4, D5, D6): the seat line `pack` prints before each top row 段k, the
+# 〔守不念〕 marks, and the warnings Z-SEAT?, Z-FENCE?, Z-OPEN? (gate i; exit code unchanged)
+KEEP_MARK = '〔守不念〕'                    # kept by the writer, never recited to the reader (the rule text defines it)
+FENCE_RE = re.compile(r'不(?:读|写|当|看)(?:成|作)|不等于|不能读|不可读|不是[^｜。；;]{0,40}?而是'
+                      r'|不与[^｜。；;]{0,20}?(?:并读|相加|相比|连读|比较)')
+OPEN_RE = re.compile(r'分写|先[^。；;｜]{0,40}?再\s*来?(?:写|讲|说|看|谈|论|交代|介绍|分析|展开)'
+                     r'|(?:本文|本节|本章|本部分|这一节|这一部分|下面|下文|以下)[^。；;｜]{0,20}?先[^。；;｜]{0,40}?再')
+QUOTE_FOLLOW_RE = re.compile(r'承\s*段\s*([0-9]+)\s*[“"「『]([^”"」』]*)[”"」』]')
+KEEP_CELLS = (('消歧', '禁写'), ('接前', '下游禁改边界'))
+
+
+def seat_norm(s):
+    """Text for the verbatim test of Z-SEAT?: NFKC, whitespace and bold marks dropped."""
+    return re.sub(r'\s+', '', unicodedata.normalize('NFKC', s or '')).replace('*', '')
+
+
+def first_cell(text):
+    """A 判断 cell: the text before the first ｜ (主旨 after its label, a 段 row after its colon)."""
+    return (text or '').split('｜')[0].strip()
+
+
+def para_rows(lines):
+    """[(index in lines, para dict)] of a node block's 段 rows, as living_fields reads them."""
+    rx, out = dict(LIVING_RES)['para'], []
+    for at, text in top_entries(lines):
+        m = rx.match(text)
+        if m:
+            out.append((at - 1, parse_para(next((g for g in m.groups() if g), '') or None, text[m.end():].strip())))
+    return out
+
+
+def row_fact_modes(p, f):
+    """[(key, mode, note)] of a 段 row's 事实 cell: a mode word carries on, an unmarked anchor takes its mode and note
+    from the node's 事实 lines (the way opening_facts reads them)."""
+    own = {}
+    for x in f['facts']:
+        for k in (x['anchor'], x['id']):
+            if k:
+                own.setdefault(k, (x['mode'], x['note']))
+    out = []
+    for c in split_cells(p['raw'] or ''):
+        v = cell_value(c, '事实')
+        if v is None or v.startswith('无'):
+            continue
+        mode = None
+        for piece in split_top(v):
+            m = FACT_MODE_RE.match(piece)
+            mode = m.group(1) if m else mode
+            x = piece[m.end():].strip() if m else piece
+            mm = re.match(r'([^\s（(]*)\s*(.*)$', x, re.S)
+            a = parse_anchor(mm.group(1))
+            note = mm.group(2).strip()
+            note = note[1:-1].strip() if note[:1] in '（(' and note[-1:] in '）)' else note
+            known = own.get(a['anchor']) or own.get(a['id']) or (None, None)
+            out.append((a['id'] or a['anchor'], mode or known[0], note or known[1]))
+    return out
+
+
+def mark_kept(line):
+    """LINE with 〔守不念〕 after a 消歧 row's 禁写 cell and a 接前 line's 下游禁改边界 cell (1.10.1: a figure row's
+    不能怎样读 is for the reader and goes to its note, never marked); a cell already marked, empty, 无 or a placeholder is
+    left alone."""
+    if KEEP_MARK in line:
+        return line
+    cells = line.split('｜')
+    stem = BULLET_RE.sub('', cells[0], count=1).strip()
+    labels = [cell for lab, cell in KEEP_CELLS if re.match(r'^%s' % field_label(lab), stem)]
+    if not labels:
+        return line
+    for i, c in enumerate(cells):
+        body = c.rstrip()
+        tail = c[len(body):]
+        for lab in labels:
+            m = re.match(r'^\s*(?:\*\*)?%s(?:\*\*)?\s*[：:](?:\*\*)?\s*' % lab, body)
+            if m and body[m.end():].strip() and not placeholder(body[m.end():]) and not NIL_RE.match(body[m.end():].strip()):
+                cells[i] = body + KEEP_MARK + tail
+    return '｜'.join(cells)
+
+
+def seat_lines(lines):
+    """{index in lines: seat line} for the top rows 段k (k >= 1) of a node block (1.10.0, `pack`)."""
+    f = living_fields(lines)
+    rows = para_rows(lines)
+    tops = [(i, p) for i, p in rows if p['depth'] == 1]
+    if not tops:
+        return {}
+    items = (f['share'] or {}).get('items', [])
+    keys = {p['id']: set(k for k, _, _ in row_fact_modes(p, f)) for _, p in tops}
+    cited = set().union(*keys.values()) if keys else set()
+
+    def dis_keys(d):
+        a = parse_anchor(re.match(r'[^\s（(]*', (d['anchor'] or '').strip()).group(0))
+        return set(k for k in (a['id'], a['anchor']) if k)
+    dis = [d for d in f['disambig'] if not d['none'] and d['banned']]
+    own = downstream_bounds(lines)
+    out = {}
+    for i, p in tops:
+        k = p['id']
+        got = [it for it in items if it['child'] == '段' + k]
+        if not got:
+            ids = set(ID_TOKEN_RE.findall(p['raw'] or ''))
+            got = [it for it in items if it['child'] in ids]
+        share = '、'.join('“%s”' % it['element'] for it in got if it['element']) or '无'
+        fences = [d['banned'] for d in dis if dis_keys(d) & keys[k]]
+        fences += ([own] if own else []) + [d['banned'] for d in dis if not dis_keys(d) & cited]
+        fences = list(dict.fromkeys(x.strip() for x in fences if x and x.strip()))
+        notes = ['%s→%s' % (key, note or '?') for key, mode, note in row_fact_modes(p, f) if mode == '入注']
+        out[i] = '段%s｜担：%s｜接前：%s｜守不写：%s｜入注：%s' % (
+            k, share, (p['follows'] or '无').strip(), ('；'.join(fences) + KEEP_MARK) if fences else '无',
+            '，'.join(dict.fromkeys(notes)) or '无')
+    return out
+
+
+def pack_block(lines):
+    """A node block (its lines, heading first) as the writer's slice: the seat line before each top row 段k, the kept
+    cells marked 〔守不念〕 (1.10.0).  The one function for `pack` and pack_node's living A1."""
+    seats, out = seat_lines(lines), []
+    if any(p['depth'] == 2 for _, p in para_rows(lines)):
+        out.append('<!-- S14: 段k.j admits grounds/mechanism/condition/case only, never basis-only reconciliation. '
+                   'Preserve qualifiers; do not weld long parentheticals. Escalate to host rewrite (writer draft) '
+                   'or authorized note relocation with a host-retained decision boundary. -->')
+    for i, l in enumerate(lines):
+        if i in seats:
+            out.append(seats[i])
+        out.append(mark_kept(l))
+    return out
+
+
+def cmd_pack(a, out):
+    blocks = node_blocks(read(a.outline))
+    require(index(blocks), a.ids)
+    want, done, parts = set(a.ids), set(), []
+    for nd, _, lines in blocks:
+        if nd in want and nd not in done:
+            parts.append('\n'.join(pack_block(lines)))
+            done.add(nd)
+    out.write('<!-- writer slice of %s, outline_slice.py %s: a seat line before each 段k row; 〔守不念〕 marks what the '
+              'writer keeps and never recites to the reader -->\n' % (' '.join(a.ids), VERSION))
+    out.write('\n\n'.join(parts) + '\n')
+    return 0
+
+
+def auxiliary_seat(f):
+    """Explicit auxiliary container only; this does not classify the content of a claim."""
+    labels = [f.get('heading') or '', f.get('title') or '']
+    return side_part(f) or any(re.search(r'(?:^|\s)(?:口径与注解|资料清单|注解清单)(?:$|[\s：:｜])', x)
+                               for x in labels) or bool(re.search(
+        r'(?:不承担|不承载|不担任|不担)(?:正文)?(?:主张|主旨|主判断)|不承载主论点',
+        str(f.get('task') or '') + str(f.get('expand') or '')))
+
+
+def seat_findings(nd, f, auxiliary_children=()):
+    """[(code, where, why)] of gate i (1.10.0, warnings only): Z-SEAT? a 分担 element not verbatim in the node's 主旨
+    判断 cell, a 段k.j 接前 without a 承段k“…” quote of 段k's 判断 cell; Z-FENCE? fence wording in a 段 row's 接前;
+    Z-OPEN? a 段0 row saying how the section is written.  1.10.1: on N0 an element may quote the 因 chain too (S32), and
+    an N0 top row whose 接前 reads 解说 warns (Z-SEAT?; S18)."""
+    out = []
+    j = first_cell(f['gist']['raw'])
+    chain = (f['gist'].get('cause') or '') if nd == 'N0' else ''
+    if f['share'] and j and not placeholder(j) and not auxiliary_seat(f) and nd not in auxiliary_children:
+        for it in f['share']['items']:
+            el = it['element'] or ''
+            if it['child'] in auxiliary_children:
+                continue
+            if el and not placeholder(el) and seat_norm(el) not in seat_norm(j) and seat_norm(el) not in seat_norm(chain):
+                out.append(('Z-SEAT?', nd, '分担 element “%s”→%s is not a verbatim part of the 主旨 判断%s “%s”: an element '
+                            'quotes the judgment above it, else it has no seat (S08)'
+                            % (el, it['child'], ' or its 因' if nd == 'N0' else '', j[:60])))
+    claims = dict((p['id'], first_cell(p['raw'])) for p in f['paras'] if p['id'] is not None)
+    for p in f['paras']:
+        if p['id'] is None:
+            continue
+        where, fol = '%s 段%s' % (nd, p['id']), (p['follows'] or '').strip()
+        up = p['parent']
+        if p['depth'] == 2 and up in claims and up != '0':
+            m = QUOTE_FOLLOW_RE.search(fol)
+            if not m:
+                legacy = bool(re.search(r'(?:承段|段)\s*' + re.escape(up) + r'(?:$|[·\s])', fol))
+                prefix = 'legacy attachment (compatibility advice): ' if legacy else 'missing host quotation: '
+                out.append(('Z-SEAT?', where, prefix + '接前 “%s” quotes no words of 段%s\'s 判断: write 承段%s“<its words>” (the old '
+                            '段%s·解说 or a bare 承段%s still reads)' % (fol, up, up, up, up)))
+            elif str(int(m.group(1))) != up:
+                out.append(('Z-SEAT?', where, '接前 quotes 段%s, but the row sits under 段%s' % (m.group(1), up)))
+            elif not m.group(2).strip() or seat_norm(m.group(2)) not in seat_norm(claims[up]):
+                out.append(('Z-SEAT?', where, '承段%s“%s” is not a verbatim part of 段%s\'s 判断 “%s”'
+                            % (up, m.group(2), up, claims[up][:60])))
+        if nd == 'N0' and p['depth'] == 1 and reads_expository(fol):
+            out.append(('Z-SEAT?', where, '接前 “%s” reads 解说: explication is a satellite on N0 too (S18); give the row a '
+                        'seated relation, or write it as 段%s.1 with 承段%s“<its words>”' % (fol, p['parent'] or 'k',
+                                                                                         p['parent'] or 'k')))
+        hit = FENCE_RE.search(QUOTE_RE.sub('', fol))
+        if hit:
+            out.append(('Z-FENCE?', where, '接前 holds the fence wording “%s”: 接前 says the relation and why; what must not '
+                        'be read or written goes to 消歧·禁写 or the 下游禁改边界 (kept, never recited)' % hit.group(0)))
+        if p['depth'] == 0:
+            m = OPEN_RE.search(p['raw'] or '')
+            if m:
+                out.append(('Z-OPEN?', where, '段0 says how the section is written (“%s”): name the aspects by their content, '
+                            'never “先……再……分写”' % m.group(0)))
     return out
 
 
@@ -1932,27 +2241,48 @@ def gate_findings(text, sources=None, patterns=None, for_nodes=None):
                 add('Z-EDGE', 'hard', where, '接前 names a causal relation (%s) with no @ anchor: paste the linking '
                     'sentence (凭：@原件锚点; an inference that states no cause, funding source or dependency: each premise’s anchor) or seal it 待据' % causal_word(t), f['line'])
 
-    # (e) Z-FACT: one 写全 owner per fact anchor, every 回指 points at one; Z-QUOTE: 消歧 quotes verbatim in the source
+    # (e) Z-FACT: one owner (写全, or 入注 since 1.9.0) per fact anchor, every 回指 points at one, every 入注 names its
+    # destination; Z-QUOTE: 消歧 quotes verbatim in the source
     def fkey(x):
         return x['id'] or x['anchor']
-    owners = {}
+
+    def appendix_missing(dest):  # 1.10.1: an appendix destination needs its node (heading or 〔标题〕: 附录 + the name)
+        m = re.search(r'附录[·・\s]*([^（）()｜]*)', dest or '')
+        if not m:
+            return False
+        name = seat_norm(m.group(1))
+        return not any('附录' in h and name in h for h in
+                       (seat_norm((g.get('heading') or '') + (g.get('title') or '')) for g in nodes.values()))
+    owners, noted = {}, set()
     for nd, f in nodes.items():
         for x in f['facts']:
-            if x['mode'] == '写全' and x['anchor'] and not placeholder(x['anchor']):
+            if x['mode'] in ('写全', '入注') and x['anchor'] and not placeholder(x['anchor']):
                 own = owners.setdefault(fkey(x), [])
                 if nd not in own:
                     own.append(nd)
+                if x['mode'] == '入注':
+                    noted.add(fkey(x))
+                    if appendix_missing(x['note']):
+                        if nd in own and not any(y['mode'] == '写全' and fkey(y) == fkey(x) for y in f['facts']):
+                            own.remove(nd)
+                        add('Z-FACT?', 'warn', nd, '入注 %s names %s, but the tree has no such appendix node: it owns '
+                            'nothing until that node exists (O51)' % (fkey(x), x['note']), f['line'])
+                    if not NOTE_DEST_RE.search(x['note'] or ''):
+                        add('Z-FACT', 'hard', nd, '入注 %s names no destination: add （图N注）, （表m注） or （附录·口径与注解）'
+                            % fkey(x), f['line'])
     for key, own in owners.items():
         if len(own) > 1:
-            add('Z-FACT', 'hard', key, 'written in full (写全) in %s: one owner per fact anchor, the others 回指 it'
-                % '、'.join(own), nodes[own[1]]['line'])
+            add('Z-FACT', 'hard', key, '%s in %s: one owner per fact anchor, the others 回指 it'
+                % ('owned (写全 or 入注)' if key in noted else 'written in full (写全)', '、'.join(own)),
+                nodes[own[1]]['line'])
     for nd, f in nodes.items():
         for x in f['facts']:
             if x['mode'] != '回指' or not x['anchor'] or placeholder(x['anchor']):
                 continue
             own, named = owners.get(fkey(x)), ID_TOKEN_RE.findall(x['note'] or '')
             if not own:
-                add('Z-FACT', 'hard', nd, '回指 %s: the anchor is written in full (写全) in no node' % fkey(x), f['line'])
+                add('Z-FACT', 'hard', nd, '回指 %s: the anchor is written in full (写全) or noted (入注) in no node'
+                    % fkey(x), f['line'])
             elif named and named[0] not in own:
                 add('Z-FACT', 'hard', nd, '回指 %s names 写全处%s, but %s writes it in full'
                     % (fkey(x), named[0], '、'.join(own)), f['line'])
@@ -2028,6 +2358,19 @@ def gate_findings(text, sources=None, patterns=None, for_nodes=None):
     # (g) Z-LEAD? (1.3.0, warnings only, no threshold): the N0 plan reads as the parts' digest (O76, O84)
     for k, why in lead_findings(nodes, owners):
         add('Z-LEAD?', 'warn', k, why, nodes['N0']['line'] if 'N0' in nodes else None)
+
+    # (h) outline working words (1.7.0, upgrade P4; warnings only, exit code unchanged): Z-PARAQ?, Z-WORD?, Z-FIGNAME?
+    for code, where, why, line in work_findings(text, nodes):
+        add(code, 'warn', where, why, line)
+
+    # (i) seats (1.10.0, fractal-layer panel D2, D4, D5; warnings only, exit code unchanged): Z-SEAT?, Z-FENCE?, Z-OPEN?
+    roots = {k for k, v in nodes.items() if auxiliary_seat(v)}
+    auxiliary = {k for k in nodes if any(k == root or k.startswith(root + '.') for root in roots)}
+    for nd, f in nodes.items():
+        row_lines = {p['id']: f['line'] + i for i, p in para_rows(blocks[nd][1])}
+        for code, where, why in seat_findings(nd, f, auxiliary):
+            row = re.search(r' 段([0-9.]+)$', where)
+            add(code, 'warn', where, why, row_lines.get(row.group(1), f['line']) if row else f['line'])
     return out
 
 
@@ -2175,6 +2518,312 @@ def lead_findings(nodes, owners):
         if hits:
             out.append((where, '%s holds retired lead wording %s: the lead answers each Q in words and maps the '
                                'parts; re-plan N0\'s 段 rows and 展开 by O76' % (where, quoted(hits))))
+    return out
+
+
+# ------------------------------------------------------------------ outline working words (1.7.0, upgrade P4)
+# Words the outline organises itself with (问题卡 Q-ids, 第N问, 根判断, 主判断) leak into prose when they sit in a slot
+# the writer copies: 主旨 判断/因/限, a 段 row's claim, an M row's 用： wording.  check-0to1 warns, never refuses (Z-PARAQ?,
+# Z-FIGNAME?, Z-WORD?).  The prose side: voice_check imports H1_WORK_WORDS (工作词待处置 review rows since voice_check
+# 4.12, 1.8.0 here); inline_common.DEFAULT_LABELS keeps a twin
+# (keep the two in step).  A word inside a term the name table publishes (本篇写法) is exempt on both sides.
+# 留表 is left out: in credit drafts it is a finance term (kept on balance sheet), all 23 false positives of the
+# P4 replay; the outline's 留表 fact mode stays in FACT_MODE_RE.
+H1_WORK_WORDS = (('根判断', r'(?<!压)根判断'), ('主判断', r'(?:(?<=[作列视成]为)|(?<![自为]))主判断'),
+                 ('开篇第N问', r'开篇第[一二三四五六七八九十两0-9０-９]+问'), ('问题卡', r'问题卡(?![在住着了死壳])'),
+                 ('写全处', r'写全处'), ('回指', r'(?<!来)回指(?![令引标数南导挥示定])'),
+                 ('段行', r'(?<![阶手])段行(?![情为使驶权业文动进走程军])'),
+                 ('限栏', r'限栏'), ('摘要层', r'摘要层'), ('旧稿', r'旧稿'))
+H1_WORK_RE = re.compile('|'.join('(?:%s)' % p for _, p in H1_WORK_WORDS))
+WORK_WORD_RE = re.compile(r'(?:开篇)?第[一二三四五六七八九十两0-9]+问|(?<!压)根判断|(?:(?<=[作列视成]为)|(?<![自为]))主判断')    # read on NFKC text
+Q_TOKEN_RE = re.compile(r'(?<![A-Za-z0-9])Q[0-9]+(?![0-9])')
+Q_LIST = r'Q[0-9]+(?:\s*(?:[、,/和与及]|[–—\-~至到]|\.{2,3})\s*Q?[0-9]+)*'           # NFKC: … reads ...
+Q_POINTER_RE = re.compile(r'(?:答|见)\s*(?:问题卡\s*)?' + Q_LIST)                 # 答Q1、答 Q1–Q3、见问题卡Q2: a pointer
+Q_ANSWER_RE = re.compile(r'答\s*(?:问题卡\s*)?(' + Q_LIST + ')')
+QUARTER_BEFORE_RE = re.compile(r'(?:[0-9]|FY|年|财年|季度)\s*$')                     # 2026Q3, FY27 Q1: a quarter
+QUARTER_AFTER_RE = re.compile(r'^\s*(?:[–—\-~至到]\s*Q?[0-9]+\s*)?(?:季|财|单季|末|业绩)')
+Q_CUE_BEFORE_RE = re.compile(r'(?:按|依|照|问题卡|开篇)\s*$')                      # a bare Qk is a question only next to
+Q_CUE_AFTER_RE = re.compile(r'^[^|;。]{0,6}?(?:门槛|判据|答|问|改判|分母|窗口)')     # a cue (Q4指引, Q3 10-Q are quarters)
+WORK_NEG_RE = re.compile(r'(?:不写|禁写|不用|勿用|不出现|不提|不说)[^|;。,]{0,4}$')
+REVERSAL_RE = re.compile(r'改判')
+WHOLE_PIECE_RE = re.compile(r'全篇|全文|根判断|总判断')
+PLAN_SEG_RE = re.compile(r'第\s*[0-9一二三四五六七八九十]+\s*段|末段|首段')            # an older outline's plan in 展开
+FIG_NAME_SKIP_RE = re.compile(r'(?:报表|负债表|利润表|损益表|流量表|头寸表|时间表|日程表|占表|出表|入表|缩表|扩表|收表|并表'
+                              r'|意图|企图|试图|蓝图|版图|地图|构图|力图)$')   # a statement or a verb, not a coined figure name
+FIG_HEAD_RE = re.compile(r'^(#{1,6})\s+.*(?:配图|图表)')
+FIG_LINE_RE = re.compile(FIELD_RE + r'(?:\*\*)?(?:图表|配图|图|表)(?:\*\*)?\s*[：:]')
+FIG_CELL_RE = re.compile(r'图表[：:][^｜]*')
+
+
+def published_terms(text):
+    """1.7.0: the terms of the name table's 本篇写法 column (its 名字 column when it has none); [] without a name table.
+    A working word inside one of them is the published wording and is never flagged (check-0to1, voice_check H1)."""
+    try:
+        head, _, rows, _ = name_table(text)
+    except SliceError:
+        return []
+    h = cells(head)
+    k = next((i for i, c in enumerate(h) if '本篇写法' in c), None)
+    k = next(i for i, c in enumerate(h) if '名字' in c) if k is None else k
+    out = []
+    for r in rows:
+        c = cells(r)
+        if k < len(c):
+            out += [unicodedata.normalize('NFKC', t) for t in terms(c[k])]
+    return list(dict.fromkeys(out))
+
+
+def exempt_at(text, start, end, exempt):
+    """True when text[start:end] lies inside an occurrence of an exempt term."""
+    for w in exempt or ():
+        for m in re.finditer(re.escape(w), text):
+            if m.start() <= start and end <= m.end():
+                return True
+    return False
+
+
+def work_words(text, exempt=(), n_questions=None):
+    """1.7.0: the working words of one prose slot, each once, in order (read on NFKC text): 第N问 and 开篇第N问, 根判断,
+    主判断 (not 自主判断), and a Q-id that is no 答/见 pointer and no quarter (2026Q3, FY27 Q1, Q3季报), stands next to a
+    question cue (按Q2, 开篇Q2, Q2 门槛, Q2就改答) and, when n_questions is given, names a card question; a hit right after
+    不写/禁写/不用… or inside an exempt term is dropped."""
+    t = unicodedata.normalize('NFKC', text or '')
+    hits = list(WORK_WORD_RE.finditer(t))
+    spans = [m.span() for m in Q_POINTER_RE.finditer(t)]
+    for m in Q_TOKEN_RE.finditer(t):
+        if any(s <= m.start() and m.end() <= e for s, e in spans):
+            continue
+        if QUARTER_BEFORE_RE.search(t[:m.start()]) or QUARTER_AFTER_RE.match(t[m.end():]):
+            continue
+        if not (Q_CUE_BEFORE_RE.search(t[:m.start()]) or Q_CUE_AFTER_RE.match(t[m.end():])):
+            continue
+        if n_questions is not None and int(m.group(0)[1:]) > n_questions:
+            continue
+        hits.append(m)
+    out = []
+    for m in sorted(hits, key=lambda x: x.start()):
+        if WORK_NEG_RE.search(t[:m.start()].rstrip('“"「『‘\'')) or exempt_at(t, m.start(), m.end(), exempt):
+            continue
+        if m.group(0) not in out:
+            out.append(m.group(0))
+    return out
+
+
+NO_PUBLISHED = 'no published form: say it in plain words'
+
+
+def outline_work_words(text):
+    """1.8.0 (user ruling 2026-12-05: instruct before writing): the working words that occur anywhere in this outline,
+    for the writer's packet (pack_node block 5) and `work-words` -> [(word, published)], each word once: the
+    H1_WORK_WORDS forms in table order, then 第N问 / 开篇第N问 forms, then question ids (Q1 …) by number, each group in
+    order of first occurrence.  Read on NFKC text, line by line; a Q-id counts as work_words reads it (next to a
+    question cue, no quarter, no 答/见 pointer, within the card's questions); a hit inside a term the name table
+    publishes (本篇写法) does not count.  published: the 本篇写法 cell (asides kept; the 名字 cell when the table has no
+    本篇写法 column) of the first name-table row that names the word or bans it (a 名字 or 不许用 term equal to it,
+    spaces dropped), else None.  A cell that only mentions the word publishes nothing for it (corpus replay: the
+    本篇写法 prose "所指回指N0", the ban "与旧稿读数拼接")."""
+    t = unicodedata.normalize('NFKC', text or '')
+    exempt = published_terms(text)
+    try:
+        nq = len(tree_head(text)['card']['questions']) or None
+    except SliceError:
+        nq = None
+    rank = [re.compile(p) for _, p in H1_WORK_WORDS]
+    found = {}                                          # word -> (group, sub-rank, first position)
+    pos = 0
+    for line in t.split('\n'):
+        for m in H1_WORK_RE.finditer(line):
+            w = m.group(0)
+            if w not in found and not exempt_at(line, m.start(), m.end(), exempt):
+                found[w] = (0, next((i for i, rx in enumerate(rank) if rx.fullmatch(w)), len(rank)), pos + m.start())
+        for w in work_words(line, exempt, nq):
+            if w not in found:
+                if Q_TOKEN_RE.fullmatch(w):
+                    found[w] = (2, int(w[1:]), 0)
+                else:
+                    found[w] = (1, 0, pos + max(line.find(w), 0))
+        pos += len(line) + 1
+    words = sorted(found, key=lambda w: found[w])
+    pub = {}
+    try:
+        head, _, rows, _ = name_table(text)
+    except SliceError:
+        rows = []
+    if rows:
+        h = cells(head)
+        ni = next(i for i, c in enumerate(h) if '名字' in c)
+        wi = next((i for i, c in enumerate(h) if '本篇写法' in c), None)
+        fi = next(i for i, c in enumerate(h) if '不许用' in c)
+        pc = ni if wi is None else wi
+        for r in rows:
+            c = cells(r)
+            ts = {re.sub(r'\s', '', unicodedata.normalize('NFKC', y)) for i in (ni, fi) if i < len(c) for y in terms(c[i])}
+            cell = c[pc].strip() if pc < len(c) else ''
+            if not terms(cell):
+                continue
+            for w in words:
+                if w not in pub and w in ts:
+                    pub[w] = cell  # whole cell: a cut could drop a limit the outliner wrote (review R1, 2026-12-05)
+    return [(w, pub.get(w)) for w in words]
+
+
+def work_words_line(items):
+    """1.8.0: the one block 5 line pack_node writes from outline_work_words (None when the list is empty)."""
+    if not items:
+        return None
+    got = [(w, p) for w, p in items if p]
+    bare = [w for w, p in items if not p]
+    tail = []
+    if got:
+        tail.append(', '.join('%s → “%s”' % (w, p) for w, p in got))
+    if bare:
+        tail.append(('no published form for %s: say each in plain words (what the question or judgment is)'
+                     % '、'.join(bare)) if got else 'no published form: say each in plain words (what the question or '
+                    'judgment is)')
+    return ('- Outline working words, never in the body: %s; write instead: %s.'
+            % ('、'.join(w for w, _ in items), '; '.join(tail)))
+
+
+def answered_qs(text):
+    """1.7.0: the Q numbers one paragraph row says it answers, sorted: 答Q1, 答 Q1、Q3, 答Q1–Q3 or 答Q1…Q4 read as a range
+    (every Q in it), 答问题卡Q2; a 见 pointer answers nothing.  Only Q-ids count: '四问的答案' may name a text's own four questions."""
+    t = unicodedata.normalize('NFKC', text or '')
+    got = set()
+    for m in Q_ANSWER_RE.finditer(t):
+        prev = None
+        for sep, n in re.findall(r'([–—\-~至到]|\.{2,3})?\s*Q?([0-9]+)', m.group(1)):
+            n = int(n)
+            if sep and prev is not None and prev < n <= prev + 9:
+                got.update(range(prev + 1, n + 1))
+            else:
+                got.add(n)
+            prev = n
+    return sorted(got)
+
+
+def plan_segments(expand):
+    """1.7.0: an older outline's paragraph plan inside 展开 ('第1段答 Q1–Q3…｜第2段表1…｜末段答 Q4…'): [(label, text)],
+    one per 第k段 / 末段 / 首段, running to the next one or the end of its ｜ cell."""
+    out = []
+    for cell in split_cells(expand or ''):
+        ms = list(PLAN_SEG_RE.finditer(cell))
+        for i, m in enumerate(ms):
+            out.append((re.sub(r'\s', '', m.group(0)), cell[m.start():ms[i + 1].start() if i + 1 < len(ms) else len(cell)]))
+    return out
+
+
+def row_lines(block_lines, first_line):
+    """1.7.0: {field name: [file line, …]} of a node block's top-level rows in order, as living_fields reads them
+    (index k of 'para' is paras[k], of '消歧' is disambig[k])."""
+    got = {}
+    for at, t in top_entries(block_lines, first_line):
+        for name, rx in LIVING_RES:
+            if rx.match(t):
+                got.setdefault(name, []).append(at)
+                break
+    return got
+
+
+def figure_list_text(text):
+    """1.7.0: the outline's figure/table list: every section outside the node blocks headed 配图 or 图表 (to the next
+    heading of its level or higher), every node line 图表：/配图：/图：/表：, and every 图表：… cell of a node line."""
+    lines = text.split('\n')
+    mask = outside_mask(lines)
+    out, k = [], 0
+    while k < len(lines):
+        m = FIG_HEAD_RE.match(lines[k]) if mask[k] else None
+        if not m:
+            if not mask[k]:
+                if FIG_LINE_RE.match(lines[k]):
+                    out.append(lines[k])
+                else:
+                    out += FIG_CELL_RE.findall(lines[k])
+            k += 1
+            continue
+        lvl, j = len(m.group(1)), k + 1
+        while j < len(lines) and not re.match(r'^#{1,%d}\s' % lvl, lines[j]) and not NODE_RE.match(lines[j]):
+            j += 1
+        out += lines[k:j]
+        k = j
+    return '\n'.join(out)
+
+
+def work_findings(text, nodes):
+    """1.7.0 (FICCVoice upgrade P4), warnings only, in document order -> [(code, where, why, line)]:
+    Z-PARAQ? a 段 row (or, in an older outline, a 第k段/末段 plan inside 展开) that answers two or more opening questions,
+    or carries both 答Qk and the whole-piece reversal condition (改判 in N0, or next to 全篇/全文/根判断/总判断).
+    Z-FIGNAME? a name-table name (名字 column, 3 characters or more, statement and verb endings such as 资产负债表 or
+    蓝图 skipped) ending in 表 or 图 that the figure/table list never names; a source's own table the piece cites
+    by name (BofA当日表) warns too, and the outliner keeps it with a reason (review RV13/R5: no blanket limit).
+    Z-WORD? a working word (work_words) in 主旨 判断/因/限, a 段 row's claim or an M row's 用： wording."""
+    out = []
+    exempt = published_terms(text)
+    nq = len(tree_head(text)['card']['questions']) or None
+    at = {}
+    for nd, _, lines, first in node_blocks_at(text):
+        at.setdefault(nd, row_lines(lines, first))
+    for nd, f in nodes.items():
+        rl = at.get(nd, {})
+        pl, dl = rl.get('para') or [], rl.get('消歧') or []
+        rows = [('%s 段%s' % (nd, '' if p['k'] is None else p['k']), p['raw'] or '', pl[i] if i < len(pl) else f['line'])
+                for i, p in enumerate(f['paras'])]
+        rows += [('%s 展开 %s' % (nd, lab), seg, (rl.get('展开') or [f['line']])[0]) for lab, seg in plan_segments(f['expand'])]
+        for where, raw, line in rows:
+            qs = answered_qs(raw)
+            if len(qs) >= 2:
+                out.append(('Z-PARAQ?', where, '%s answers %s: one paragraph answers one opening question; split the row '
+                            '(S24 #16)' % (where, '、'.join('Q%d' % q for q in qs)), line))
+            elif qs and REVERSAL_RE.search(raw) and (nd == 'N0' or WHOLE_PIECE_RE.search(raw)):
+                out.append(('Z-PARAQ?', where, '%s carries 答Q%d and the whole-piece reversal condition (改判): the '
+                            'writer opens on Q%d and folds the reversal into it; give the reversal its own row (S24 #16)'
+                            % (where, qs[0], qs[0]), line))
+        g = f['gist']
+        for slot, key in (('判断', 'judgment'), ('因', 'cause'), ('限', 'limit')):
+            hits = work_words(g[key], exempt, nq) if g[key] and not placeholder(g[key]) else []
+            if hits:
+                out.append(('Z-WORD?', nd, '主旨 %s carries the working word %s: it is written into prose as is; say '
+                            'what the question or judgment is (S24 #7)' % (slot, quoted(hits)),
+                            (rl.get('gist') or [f['line']])[0]))
+        for i, p in enumerate(f['paras']):
+            hits = work_words(p['claim'], exempt, nq) if p['claim'] and not placeholder(p['claim']) else []
+            if hits:
+                line = pl[i] if i < len(pl) else f['line']
+                out.append(('Z-WORD?', '%s 段%s' % (nd, '' if p['k'] is None else p['k']), '段 claim carries the '
+                            'working word %s: the writer copies it into the paragraph (S24 #7, #10)' % quoted(hits), line))
+        k = 0
+        for i, d in enumerate(f['disambig']):
+            if d['none']:
+                continue
+            k += 1
+            hits = work_words(d['fixed'], exempt, nq) if d['fixed'] else []
+            if hits:
+                line = dl[i] if i < len(dl) else f['line']
+                out.append(('Z-WORD?', '%s M%d' % (nd, k), 'M row 用： wording carries the working word %s: it is '
+                            'written verbatim (T4 ds A12)' % quoted(hits), line))
+    try:
+        head, _, rows, _ = name_table(text)
+    except SliceError:
+        return out
+    h = cells(head)
+    cols = [i for i, c in enumerate(h) if '名字' in c][:1]
+    figs = unicodedata.normalize('NFKC', figure_list_text(text))
+    lines = text.split('\n')
+    blocks = [(nd, '\n'.join(ls)) for nd, _, ls, _ in node_blocks_at(text)]
+    seen = set()
+    for r in rows:
+        c = cells(r)
+        for t in [t for i in cols if i < len(c) for t in terms(c[i])]:
+            t = unicodedata.normalize('NFKC', t)
+            if t in seen or not t.endswith(('表', '图')) or len(t) < 3 or FIG_NAME_SKIP_RE.search(t):
+                continue
+            seen.add(t)
+            if t in figs:
+                continue
+            first = next((nd for nd, b in blocks if t in unicodedata.normalize('NFKC', b)), None)
+            out.append(('Z-FIGNAME?', first or '名字表', 'name-table name “%s” ends in %s, but the figure/table list '
+                        '(配图表 rows, 图表： cells) has no row for it: the reader looks for a %s that never appears; add '
+                        'the row or rename it (S24 #19)' % (t, t[-1], t[-1]),
+                        lines.index(r) + 1 if r in lines else None))
     return out
 
 
@@ -3222,6 +3871,25 @@ def gate_checks(tmp, run, check):
                          has=['写全) in N1.2、N2.1'])
           and trips(mut(('回指 E012@甲档:L40', '回指 E099@甲档:L90')), [('Z-FACT', 'N2.1')], has=['回指 E099'])
           and trips(mut(('（写全处N1.2）', '（写全处N1.1）')), [('Z-FACT', 'N2.1')], has=['names 写全处N1.1, but N1.2']))
+    pf = parse_facts('写全 E012@甲档:L40｜入注 E030@甲档:L50（图2注）、E031（附录·口径与注解）')
+    check('G10b 入注 (1.9.0, FC87): parsed as a fourth mode with its destination; an 入注 owner plus a 写全 in another node '
+          'is two owners; an 入注 with no destination is hard; 写全 and 入注 of one anchor in one node, and a 回指 to an '
+          'anchor only noted, pass',
+          [(x['mode'], x['id'], x['note']) for x in pf] == [('写全', 'E012', None), ('入注', 'E030', '图2注'),
+                                                            ('入注', 'E031', '附录·口径与注解')]
+          and trips(mut(('回指 E012@甲档:L40（写全处N1.2）', '入注 E012@甲档:L40（图1注）')), [('Z-FACT', 'E012')],
+                    has=['owned (写全 or 入注) in N1.2、N2.1'])
+          and trips(mut(('写全 E011@甲档:L41', '写全 E011@甲档:L41｜入注 E014@甲档:L13')), [('Z-FACT', 'N1.1')],
+                    has=['入注 E014 names no destination'])
+          and trips(mut(('写全 E011@甲档:L41', '写全 E011@甲档:L41｜入注 E011@甲档:L41（附录·口径与注解）、E014@甲档:L13（图1注）'),
+                        ('回指 E012@甲档:L40（写全处N1.2）', '回指 E012@甲档:L40（写全处N1.2）、E014@甲档:L13（写全处N1.1）')),
+                    [('Z-FACT?', 'N1.1')], 0, has=['no such appendix node']))
+    app = ('写全 E012@甲档:L40、E013@甲档:L12', '写全 E013@甲档:L12｜入注 E012@甲档:L40（附录·口径与注解）')
+    check('G10c 入注 to the appendix (1.10.1, FX1 X-5): with no appendix node it owns nothing, so the 回指 error stands '
+          '(hard) and a warning names the missing node; with the node 附录·口径与注解 in the tree it owns (exit 0)',
+          trips(mut(app), [('Z-FACT?', 'N1.2'), ('Z-FACT', 'N2.1')], has=['no such appendix node', 'in no node'])
+          and trips(mut(app, ('｜遮住任一部少哪一步', '｜“现金覆盖”→N3·卫星｜遮住任一部少哪一步')) + '\n### N3 附录·口径与注解\n- 〔标题〕附录 口径与注解\n- **主旨**：口径逐条列出｜因：口径表'
+                    '｜限：无｜性质与把握：披露\n', [], 0))
     check('G11 Z-QUOTE with --sources: the quote found across a line break (whitespace-normalised) passes (G1); an '
           'altered quote or an anchor document not among --sources is hard; a bad --sources entry exits 2',
           trips(mut(('“仅含合并范围内应收”', '“仅含合并范围内全部应收”')), [('Z-QUOTE', 'N1.1')], has=['not a verbatim'])
@@ -3398,7 +4066,7 @@ def lead_checks(tmp, run, check):
           and entry_patterns(mp) == {'P1', 'P7'} and entry_patterns({'choose': None}) == set())
 
 
-def layer_checks(tmp, run, check):
+def layer_checks(tmp, run, check, raw=None):
     """1.6.0: 段0 and 段k.j read, the leaf 分担 gates, the paragraph-layer gates and warnings, skeleton."""
     srcs = ['--sources', '甲档=' + os.path.join(tmp, '甲档.txt')]
     flat = ('- 段1：应收增量来自赊销｜接前：承节题｜事实：E012@甲档:L40\n'
@@ -3408,7 +4076,7 @@ def layer_checks(tmp, run, check):
     opening = '- 段0：应收增量来自赊销，规模与比较各担一项｜接前：承节题｜事实：无\n'
     sub = ('- 段2.1：比较只用合并口径｜接前：段2·解说｜事实：无\n- 段2.2：口径之外的一例｜接前：段2.1·并列·附加｜事实：无\n')
 
-    def gate(*pairs):
+    def gate(*pairs, **kw):
         t = GATED
         for old, new in pairs:
             if t.count(old) != 1:
@@ -3417,7 +4085,7 @@ def layer_checks(tmp, run, check):
         p = os.path.join(tmp, 'layer-提纲.md')
         with open(p, 'w', encoding='utf-8') as fh:
             fh.write(t)
-        c, o, e = run(['check-0to1', p, '--json'] + srcs)
+        c, o, e = (kw.get('via') or run)(['check-0to1', p, '--json'] + srcs)
         return c, json.loads(o) if o.startswith('[') else None
 
     def trips(want, has, *pairs, **kw):                            # exactly these findings, the fragments in their whys
@@ -3463,11 +4131,14 @@ def layer_checks(tmp, run, check):
                     (flat, opening + '- 段0.1：开场的例子｜接前：段0·解说\n' + flat)))
     exp2 = ('对照·凭：@甲档:L12', '段1·并列·解说（例证）·凭：@甲档:L12')
     n0 = '- 展开：上限600字｜本单元写：全篇导语\n'
-    check('Y5 Z-PARA: a top row below N0 whose 接前 reads 解说 is refused; 不写成解说, 解说 inside a bracket, a 段k.j and N0 are not',
+    n0x = (n0, n0 + '- 段1：现金覆盖短债，第2章立｜接前：承题\n- 段2：账期与应收，第1章立｜接前：段1·并列·解说\n')
+    n0g = [(x['code'], x['where']) for x in (gate(n0x, via=raw)[1] or []) if x['where'].startswith('N0 段')]
+    check('Y5 Z-PARA: a top row below N0 whose 接前 reads 解说 is refused; 不写成解说, 解说 inside a bracket, a 段k.j and N0 are not'
+          ' (1.10.1: on N0 it is the warning Z-SEAT?, S18)',
           trips([('Z-PARA', N + ' 段2')], ['one level down'], exp2)
           and trips([], [], ('对照·凭：@甲档:L12', '段1·对照，不写成解说·凭：@甲档:L12'), code=0)
           and trips([], [], ('对照·凭：@甲档:L12', '段1·对照（解说见段1）·凭：@甲档:L12'), code=0)
-          and trips([], [], (n0, n0 + '- 段1：现金覆盖短债，第2章立｜接前：承题\n- 段2：账期与应收，第1章立｜接前：段1·并列·解说\n'), code=0))
+          and trips([], [], n0x, code=0) and (raw is None or n0g == [('Z-SEAT?', 'N0 段2')]))
     ref = '｜回指 E021@甲档:L22（写全处N2.1）'
     facts = ('- 事实：写全 E012@甲档:L40、E013@甲档:L12', '- 事实：写全 E012@甲档:L40、E013@甲档:L12' + ref)
     check('Y6 Z-PARA: two 主干 rows without 段0; 段0 citing 写全, or an unmarked anchor the node writes in full; a 回指, '
@@ -3714,6 +4385,264 @@ def new_checks(tmp, run, check):
           and '- 顺序：乙放最后。' in o)
 
 
+WORK_FIG = ('\n## 配图表\n| 图号 | 关键点 | 取自 | 节点 |\n|---|---|---|---|\n| 表1 | 覆盖表：现金对短债 | 自画 | N2.1 |\n')
+WORK_ROW = '| 甲公司 | 合并报表主体@甲档:L1 | 甲公司 | 甲集团 |\n'
+
+
+def work_checks(tmp, run, check):
+    """1.7.0 (upgrade P4, P3): the three warnings of gate (h) on GATED mutations, each with negatives (exit 0 throughout,
+    the clean outline still has no finding: G1); the claims view on the clean GATED outline."""
+    def put(name, text):
+        p = os.path.join(tmp, name)
+        with open(p, 'w', encoding='utf-8') as fh:
+            fh.write(text)
+        return p
+
+    def mut(*pairs):
+        t = GATED
+        for old, new in pairs:
+            if t.count(old) != 1:
+                return ''
+            t = t.replace(old, new)
+        return t
+
+    def found(text):  # (exit code, [(code, where, line)])
+        c, o, e = run(['check-0to1', put('work-提纲.md', text), '--json', '--sources', '甲档=' + put('甲档.txt', GATED_SRC)])
+        try:
+            return c, [(x['code'], x['where'], x['line']) for x in json.loads(o)]
+        except ValueError:
+            return c, None
+
+    def at(text, s):  # file line of the line holding s
+        return next(i for i, l in enumerate(text.split('\n'), 1) if s in l)
+
+    t1 = mut(('段1：应收增量来自赊销｜', '段1：应收增量来自赊销，答Q1、Q2｜'))
+    t2 = mut(('本单元写：全篇导语', '本单元写：全篇导语。第1段答Q1｜末段答 Q2，并写改判条件'))
+    t3 = mut(('段2：增量仍小于收入增量｜', '段2：增量仍小于收入增量，答Q2–Q4｜'))
+    neg = mut(('本单元写：全篇导语', '本单元写：全篇导语。第1段答Q1｜末段写还没看见的事'),
+              ('段2：增量仍小于收入增量｜', '段2：增量仍小于收入增量，答Q2，改判见N2｜'))
+    check('W1 Z-PARAQ? (1a): a 段 row answering Q1、Q2, a range 答Q2–Q4, and N0\'s older 展开 plan whose 末段 carries 答Q2 '
+          'with the reversal condition warn at their own line (exit 0); one Q per row, or 改判 off N0 without 全篇, pass',
+          found(t1) == (0, [('Z-PARAQ?', 'N1.2 段1', at(t1, '段1：应收增量来自赊销'))])
+          and found(t3) == (0, [('Z-PARAQ?', 'N1.2 段2', at(t3, '段2：增量仍小于收入增量'))])
+          and found(t2) == (0, [('Z-PARAQ?', 'N0 展开 末段', at(t2, '本单元写：全篇导语'))]) and found(neg) == (0, []))
+    f1 = GATED.replace(WORK_ROW, WORK_ROW + '| 覆盖表 | 现金对短债 | 覆盖表 | 覆盖矩阵 |\n| 资产负债表 | 年报 | 资产负债表 | 账本 |\n')
+    f4 = GATED.replace(WORK_ROW, WORK_ROW + '| 全球融资压力监测表 | 监测 | 全球融资压力监测表 | 监测矩阵 |\n| AI融资表 | 融资 | AI融资表 | 融资矩阵 |\n')
+    f2 = f1.replace('\n## 3. 关键边表', WORK_FIG + '\n## 3. 关键边表')
+    f3 = f1.replace('- 段1：不受限现金足以覆盖短债｜', '- 图表：表1 覆盖表（自画）\n- 段1：不受限现金足以覆盖短债｜')
+    check('W2 Z-FIGNAME? (1b): a name-table name ending in 表 that no figure/table list names warns at its name-table '
+          'line; a 配图表 row or a node\'s 图表： line naming it passes; 资产负债表 is no figure name',
+          found(f1) == (0, [('Z-FIGNAME?', '名字表', at(f1, '| 覆盖表 |'))]) and found(f2) == (0, [])
+          and found(f3) == (0, []))
+    check('W2b Z-FIGNAME? (review R5): a coined name of nine characters and one with Latin letters warn too',
+          found(f4) == (0, [('Z-FIGNAME?', '名字表', at(f4, '| 全球融资压力监测表 |')), ('Z-FIGNAME?', '名字表', at(f4, '| AI融资表 |'))]))
+    w1 = mut(('现金覆盖短债｜因：不受限现金大于短期借款', '现金覆盖短债｜因：根判断要求不受限现金大于短期借款'),
+             ('- 段1：不受限现金足以覆盖短债｜', '- 段1：门槛按Q1，不受限现金足以覆盖短债｜'),
+             ('→固定写法：合并口径应收', '→固定写法：开篇第二问里的合并口径应收'))
+    w2 = mut(('现金覆盖短债｜因：不受限现金大于短期借款', '现金覆盖短债｜因：银行自主判断，不写主判断，Q4指引下不受限现金大于短期借款'),
+             ('→固定写法：合并口径应收', '→固定写法：主判断里的合并口径应收'),
+             (WORK_ROW, WORK_ROW + '| 主判断 | 全篇 | 主判断 | 核心判断 |\n'))
+    check('W3 Z-WORD? (1c): 根判断 in a 主旨 因, a Q-id next to 按 in a 段 claim, 开篇第二问 in an M row\'s 用： wording warn '
+          'at their rows; 自主判断, a negated word, a quarter (Q4指引), a 答Q/见Q pointer (G1) and a word the name table '
+          'publishes (本篇写法) pass',
+          found(w1) == (0, [('Z-WORD?', 'N1.1 M1', at(w1, '开篇第二问里')), ('Z-WORD?', 'N2', at(w1, '因：根判断要求')),
+                            ('Z-WORD?', 'N2.1 段1', at(w1, '门槛按Q1'))])
+          and found(w2) == (0, []))
+    c, o, e = run(['claims', put('claims-提纲.md', GATED + '\n##### N2.1.1 子项\n- **主旨**：子项｜因：甲｜限：乙\n'
+                                 '- 消歧：无（六类已查）\n- 消歧：同名｜E021@甲档:L22｜“现金”→固定写法：货币资金｜禁写：存款\n')])
+    want = ['## 问题卡', '- Q1｜短债能否靠现金覆盖｜门槛：现金覆盖短债1.0倍｜分母：短期借款30.0亿元@甲档:L30，新增额不入分母｜'
+            '窗口：2025年末至2026年中报', '- Q2｜账龄是否拉长｜门槛：一年以上应收出现增加｜分母：（无）｜窗口：2026年中报',
+            '## N0 导语', '- 〔标题〕无（导语不设标题）', '- 主旨：甲公司2025年末短债可由现金覆盖',
+            '  - 因：甲档第2期账期条款未改，回款节奏与FY25同口径持平', '  - 限：见问题卡Q1、Q2', '  - 性质与把握：我们推断·大概率',
+            '### N1 回款', '#### N1.1 账期', '- M1｜用：合并口径应收', '#### N1.2 应收', '  - 限：分母为营业收入', '### N2 偿债',
+            '#### N2.1 现金覆盖', '##### N2.1.1 子项', '（3 级节点，只列 M 行）', '- M1｜用：货币资金']
+    lines = o.split('\n')
+    check('W4 claims (P3): the card\'s 门槛/分母/窗口 per Q; N0 and every level-1 and level-2 node with 〔标题〕 and 主旨 split '
+          'into 判断, 因, 限, 性质与把握; every M row\'s 用： wording (a level-3 node only for its M rows, M numbered past a '
+          '无 row as pack_node does); no counts, no 段 or 事实 rows',
+          c == 0 and lines[0].startswith('<!-- claims view, outline_slice.py %s' % VERSION)
+          and all(x in lines for x in want) and [x for x in lines if x in want] == want
+          and '字' not in o and '段1' not in o and '事实' not in o and '子项' in o and '甲' in o.split('##### N2.1.1')[0])
+    x = mut((WORK_ROW, WORK_ROW + '| 根判断 | 全篇 | 全篇的判断（第一次写明） | 总判断 |\n'
+                                  '| 全篇结论 | 全篇 | 全篇结论 | 主判断、Q12 |\n'
+                                  '| 两条线 | 两条合同链 | 之后写“两条线”，所指回指N0，不另立含义 | 双链、与写全处拼接 |\n'),
+            ('现金覆盖短债｜因：不受限现金大于短期借款', '现金覆盖短债｜因：根判断要求不受限现金大于短期借款'),
+            ('- 段1：不受限现金足以覆盖短债｜', '- 段1：门槛按Q1，主判断成立，不受限现金足以覆盖短债｜'),
+            ('→固定写法：合并口径应收', '→固定写法：开篇第二问里的合并口径应收'))
+    c, o, e = run(['work-words', put('ww-提纲.md', x)])
+    c2, o2, _ = run(['work-words', put('ww-提纲.md', x), '--line'])
+    c3, o3, e3 = run(['work-words', put('ww0-提纲.md', '# 无词-提纲\n\n## N0：导语\n\n- **主旨**：甲公司短债可由现金覆盖。\n')])
+    check('W5 work-words (1.8.0, ex-ante list): every working word of the outline once, H1 forms in table order, then '
+          '第N问 forms, then Q-ids; the published 本篇写法 of a row naming the word in 名字 or 不许用 (Q1 is not Q12), else '
+          '"no published form" (a 本篇写法 cell whose prose mentions 回指, a ban phrase holding 写全处: nothing); --line '
+          'is the block 5 line; an outline with none prints nothing (exit 0)',
+          c == 0 and o.split('\n') == ['根判断 → “全篇的判断（第一次写明）”', '主判断 → “全篇结论”',
+                                       '开篇第二问 → ' + NO_PUBLISHED, '问题卡 → ' + NO_PUBLISHED,
+                                       '写全处 → ' + NO_PUBLISHED, '回指 → ' + NO_PUBLISHED, 'Q1 → ' + NO_PUBLISHED, '']
+          and '7 working word(s)' in e and '2 with a published form' in e
+          and c2 == 0 and o2 == work_words_line(outline_work_words(x)) + '\n'
+          and o2.startswith('- Outline working words, never in the body: 根判断、主判断、开篇第二问、问题卡、写全处、回指、Q1; '
+                            'write instead: 根判断 → “全篇的判断（第一次写明）”, 主判断 → “全篇结论”; no published form '
+                            'for 开篇第二问、问题卡、写全处、回指、Q1: say each in plain words')
+          and c3 == 0 and o3 == '' and '0 working word(s)' in e3 and work_words_line([]) is None)
+
+
+SEAT_CODES = ('Z-SEAT?', 'Z-FENCE?', 'Z-OPEN?')
+
+
+def pre110(run):
+    """run() for the fixtures written before 1.10.0: the gate-i warnings (SEAT_CODES) are dropped from check-0to1's
+    JSON, text lines and stderr count, so the older assertions keep testing the gates they were written for; gate i
+    and `pack` are tested by seat_checks on their own (warnings never change the exit code)."""
+    def wrapped(argv):
+        c, o, e = run(argv)
+        if 'check-0to1' not in argv and '--check-0to1' not in argv:
+            return c, o, e
+        if o.startswith('['):
+            got = json.loads(o)
+            keep = [x for x in got if x['code'] not in SEAT_CODES]
+            drop, o = len(got) - len(keep), json.dumps(keep, ensure_ascii=False, indent=1) + '\n'
+        else:
+            ls = o.splitlines(True)
+            keep = [x for x in ls if not x.startswith(tuple(k + ' ' for k in SEAT_CODES))]
+            drop, o = len(ls) - len(keep), ''.join(keep)
+        if drop:
+            e = re.sub(r'(\d+) warnings', lambda m: '%d warnings' % (int(m.group(1)) - drop), e, count=1)
+        return c, o, e
+    return wrapped
+
+
+def seat_checks(tmp, run, check):
+    """1.10.0: `pack` (seat lines, 〔守不念〕), the 承段k“…” form, the gate-i warnings Z-SEAT?, Z-FENCE?, Z-OPEN?.  CLI only,
+    so the same checks run against an older outline_slice (red there)."""
+    src = os.path.join(tmp, 'seat-甲档.txt')
+    with open(src, 'w', encoding='utf-8') as fh:
+        fh.write(GATED_SRC)
+    srcs = ['--sources', '甲档=' + src]
+    share = next(l for l in GATED.split('\n') if l.startswith('- 分担：“增量来自赊销”')) + '\n'
+    s3 = share.replace('“增量小于收入增量”→段2·链环', '“增量小于收入增量”→段2·主干')
+    flat = ('- 段1：应收增量来自赊销｜接前：承节题｜事实：E012@甲档:L40\n'
+            '- 段2：增量仍小于收入增量｜接前：对照·凭：@甲档:L12｜事实：E013@甲档:L12\n')
+    opening = '- 段0：应收增量来自赊销，规模与比较各担一项｜接前：承节题｜事实：无\n'
+    sub = '- 段2.1：比较只用合并口径｜接前：承段2“仍小于收入”｜事实：无\n'
+    s3q = s3.replace('“增量来自赊销”', '“增量 来自赊销”').replace('“增量小于收入增量”', '“来自赊销”')
+
+    def put(name, *pairs):
+        t = GATED
+        for old, new in pairs:
+            if t.count(old) != 1:
+                return None
+            t = t.replace(old, new)
+        p = os.path.join(tmp, name)
+        with open(p, 'w', encoding='utf-8') as fh:
+            fh.write(t)
+        return p
+
+    def seats(*pairs, **kw):                       # (exit code, [(code, where)] of gate i, whys of gate i, all findings)
+        p = put('seat-提纲.md', *pairs)
+        c, o, e = run(['check-0to1', p, '--json'] + srcs) if p else (None, '', '')
+        f = json.loads(o) if o.startswith('[') else []
+        g = [x for x in f if x['code'] in SEAT_CODES and x['where'].startswith(kw.get('node', 'N1.2'))]
+        return c, [(x['code'], x['where']) for x in g], ' '.join(x['why'] for x in g), f
+    base = (share, s3q), (flat, opening + flat + sub)
+    c, g, w, f = seats(*base)
+    check('S1 gate i: the leaf N1.2 with 分担 elements quoted from its 判断 (whitespace aside), a 承段2“…” sub-row and a '
+          'content 段0 has no gate-i finding (an element not in it is Z-SEAT?); the quoted 接前 counts as naming 段2 (no '
+          'Z-PARA); exit 0',
+          c == 0 and g == [] and not [x for x in f if x['sev'] == 'hard']
+          and seats((share, s3q.replace('“来自赊销”', '“收入增量”')), base[1])[:2] == (0, [('Z-SEAT?', 'N1.2')]))
+    c, g, w, f = seats((share, s3), base[1], node='N')
+    check('S2 Z-SEAT? (a) on every node: an element not verbatim in its own node\'s 主旨 判断 (N0 ×2, N1 ×2, N1.2 ×1, '
+          'N2 ×1), warnings only, exit 0', c == 0 and g == [('Z-SEAT?', x) for x in ('N0', 'N0', 'N1', 'N1', 'N1.2', 'N2')]
+          and '“增量小于收入增量”→段2 is not a verbatim part of the 主旨 判断 “应收增量来自赊销”' in w)
+    old = seats((share, s3q), (flat, opening + flat + sub.replace('承段2“仍小于收入”', '段2·解说')
+                              + '- 段2.2：口径之外的一例｜接前：段2.1·并列·附加｜事实：无\n'))
+    wrong = seats((share, s3q), (flat, opening + flat + sub.replace('仍小于收入', '收入增量很大')))
+    other = seats((share, s3q), (flat, opening + flat + sub.replace('承段2“仍小于收入”', '承段1“应收增量”')))
+    check('S3 Z-SEAT? (b): 段2·解说 and 段2.1·并列·附加 (old forms, still read: no Z-PARA) warn on each sub-row; a quote '
+          'not in 段2\'s 判断 warns; 承段1“…” under 段2 warns and is the hard Z-PARA it was',
+          old[0] == 0 and old[1] == [('Z-SEAT?', 'N1.2 段2.1'), ('Z-SEAT?', 'N1.2 段2.2')] and 'quotes no words of 段2' in old[2]
+          and wrong[0] == 0 and wrong[1] == [('Z-SEAT?', 'N1.2 段2.1')] and '“收入增量很大” is not a verbatim part' in wrong[2]
+          and other[0] == 2 and other[1] == [('Z-SEAT?', 'N1.2 段2.1')] and 'sits under 段2' in other[2]
+          and [x['where'] for x in other[3] if x['code'] == 'Z-PARA'] == ['N1.2 段2.1'])
+    fence = seats((share, s3q), (flat, opening + flat.replace('对照·凭：@甲档:L12', '对照·凭：@甲档:L12（增量不读成坏账）')
+                                + sub.replace('仍小于收入', '仍小于收入')))
+    quoted_ = seats((share, s3q), (flat, opening + flat + sub.replace('承段2“仍小于收入”', '承段2“仍小于收入”（凭：不等于）')))
+    node_fence = seats((share, s3q), (flat, opening + flat + sub),
+                       ('- 接前：因果·账期延长导致应收增加·凭：@甲档:L41\n',
+                        '- 接前：因果·账期延长导致应收增加·凭：@甲档:L41｜下游禁改边界：增量不与存量相加\n'))
+    check('S4 Z-FENCE?: 不读成 (不等于 too) in a 段 row\'s 接前 warns at the row, exit 0; a node 接前\'s 下游禁改边界 is the '
+          'right home and does not', fence[0] == 0 and fence[1] == [('Z-FENCE?', 'N1.2 段2')] and '“不读成”' in fence[2]
+          and quoted_[1] == [('Z-FENCE?', 'N1.2 段2.1')] and node_fence[:2] == (0, []))
+    op = seats((share, s3q), (flat, opening.replace('应收增量来自赊销，规模与比较各担一项', '先写规模再写比较，两段分写') + flat))
+    op2 = seats((share, s3q), (flat, opening.replace('应收增量来自赊销，规模与比较各担一项', '应收增量来自赊销，规模与比较两段分写')
+                              + flat))
+    content = seats((share, s3q), (flat, opening.replace('应收增量来自赊销', '应收增量先降再升') + flat))
+    check('S5 Z-OPEN?: a 段0 saying how the section is written (先写……再写, 分写) warns, exit 0; 先降再升 (content) does not',
+          op[:2] == (0, [('Z-OPEN?', 'N1.2 段0')]) and '“先写规模再写”' in op[2] and op2[:2] == (0, [('Z-OPEN?', 'N1.2 段0')])
+          and content[:2] == (0, []))
+    note_fact = '- 事实：写全 E012@甲档:L40、E013@甲档:L12\n'
+    pk = put('pack-提纲.md', (share, s3), (flat, opening + flat.replace('事实：E013@甲档:L12', '事实：E013@甲档:L12、E014')
+                                          + sub + '- 图：图1｜段2后｜看：增量与收入｜据：自画@甲档:L12；不是全部应收\n'),
+             (note_fact, note_fact.rstrip('\n') + '｜入注 E014@甲档:L13（图1注）\n'),
+             ('- 消歧：无（六类已查）\n', '- 消歧：条件｜E013@甲档:L12｜“仅含合并范围内应收”→固定写法：合并口径应收｜禁写：全部应收\n'),
+             ('- 接前：因果·账期延长导致应收增加·凭：@甲档:L41\n',
+              '- 接前：因果·账期延长导致应收增加·凭：@甲档:L41｜下游禁改边界：增量不与存量相加\n'))
+    c, o, e = run(['pack', pk, 'N1.2', 'N1.1'])
+    ls = o.split('\n')
+    s1 = '段1｜担：“增量来自赊销”｜接前：承节题｜守不写：增量不与存量相加〔守不念〕｜入注：无'
+    s2 = ('段2｜担：“增量小于收入增量”｜接前：对照·凭：@甲档:L12｜守不写：全部应收；增量不与存量相加〔守不念〕'
+          '｜入注：E014→图1注')
+    check('S6 pack: a comment line, the blocks in document order, a seat line right before each top row 段k (担 the 分担 '
+          'element, 接前, 守不写 = the cited 消歧 禁写 and the 下游禁改边界, never the figure\'s 不能怎样读 (1.10.1); 入注 anchor→'
+          'destination), none before 段0 or 段2.1; exit 0', c == 0 and ls[0].startswith('<!-- writer slice of N1.2 N1.1, '
+          'outline_slice.py %s' % VERSION) and o.index('#### N1.1 ') < o.index('#### N1.2 ')
+          and ls[ls.index('- 段1：应收增量来自赊销｜接前：承节题｜事实：E012@甲档:L40') - 1] == s1
+          and ls[ls.index('- 段2：增量仍小于收入增量｜接前：对照·凭：@甲档:L12｜事实：E013@甲档:L12、E014') - 1] == s2
+          and sum(1 for x in ls if re.match(r'段[0-9.]+｜担：', x)) == 2)
+    check('S7 pack: 〔守不念〕 after the 消歧 禁写 cells (N1.1 and N1.2) and the 下游禁改边界 cell; the figure row\'s '
+          '不能怎样读 is for the reader and stays unmarked (1.10.1); `node` stays verbatim; an unknown id exits 2',
+          '｜禁写：全部应收〔守不念〕' in o and o.count('禁写：全部应收〔守不念〕') == 2
+          and '- 接前：因果·账期延长导致应收增加·凭：@甲档:L41｜下游禁改边界：增量不与存量相加〔守不念〕' in ls
+          and '- 图：图1｜段2后｜看：增量与收入｜据：自画@甲档:L12；不是全部应收' in ls
+          and '〔守不念〕' not in run(['node', pk, 'N1.2'])[1] and run(['pack', pk, 'N9'])[0] == 2)
+    chain_ = seats(('回款节奏与FY25同口径持平', '回款未失速'), node='N0')
+    expl = ('- 展开：上限600字｜本单元写：全篇导语\n', '- 展开：上限600字｜本单元写：全篇导语\n- 段1：现金覆盖短债，第2章立｜接前：承题\n'
+            '- 段2：账期与应收，第1章立｜接前：段1·并列·解说\n')
+    check('S9 Z-SEAT? on N0 (1.10.1, FX1 C-F1, C-F6): an element quoted from N0\'s 因 has a seat (N1\'s 因 still does not '
+          'count, S2); an N0 top row whose 接前 reads 解说 warns, 段1·递进 does not; exit 0',
+          chain_[:2] == (0, [('Z-SEAT?', 'N0')]) and '“现金覆盖短债”' in chain_[2] and 'or its 因' in chain_[2]
+          and seats(expl, node='N0 段')[:2] == (0, [('Z-SEAT?', 'N0 段2')])
+          and 'reads 解说' in seats(expl, node='N0 段')[2]
+          and seats((expl[0], expl[1].replace('段1·并列·解说', '段1·递进')), node='N0 段')[:2] == (0, []))
+    one = put('pack1-提纲.md')
+    c, o, e = run(['pack', one, 'N2'])
+    check('S8 pack on a node with no 段 row and nothing kept: the block verbatim after the comment line',
+          c == 0 and o.split('\n', 1)[1] == run(['node', one, 'N2'])[1])
+
+
+def upgrade_checks(check):
+    text = ('## N0 根\n- 主旨：融资约束影响现金流｜因：收入回款慢\n'
+            '- 分担：“现金流”→N1；“出处”→N8；“注解”→N9｜无人担：无｜重复担：无｜子项合计仍证不出：无\n'
+            '### N1 正文\n- 主旨：现金流趋紧\n- 段1：现金流趋紧｜接前：承题\n'
+            '- 段1.1：回款影响现金流｜接前：承段1“错误引文”\n'
+            '### N8 出处清单\n- 主旨：辅助资料\n- 分担：“出处”→段1｜无人担：无｜重复担：无｜子项合计仍证不出：无\n'
+            '### N9 口径与注解\n- 主旨：辅助资料\n- 分担：“注解”→段1｜无人担：无｜重复担：无｜子项合计仍证不出：无\n')
+    fs = [x for x in gate_findings(text) if x['code'] == 'Z-SEAT?']
+    check('upgrade auxiliary branches excluded, body misquote retained at exact row',
+          len(fs) == 1 and fs[0]['where'] == 'N1 段1.1' and fs[0]['line'] == 7)
+    f = fields_json(text)['nodes']['N1']
+    f['paras'][1]['follows'] = '承段1'
+    check('upgrade legacy attachment advice distinguished from misquote',
+          'legacy attachment' in seat_findings('N1', f)[0][2] and 'legacy attachment' not in fs[0]['why'])
+    check('upgrade economic sequences are not layout openings',
+          all(not OPEN_RE.search(x) for x in ('现金先进入银行再转给企业', '先融资再给供应商', '先回答需求再列入资产')))
+    block = ['### N1 正文', '- 段1：现金流趋紧｜接前：承题', '- 段1.1：回款变慢｜接前：承段1“现金流”']
+    packed = '\n'.join(pack_block(block))
+    check('upgrade pack has one S14 cue and host/note exit', packed.count('<!-- S14:') == 1
+          and 'basis-only' in packed and 'writer draft' in packed and 'note relocation' in packed)
+
+
 def run(argv):
     """main(argv) in-process -> (exit code, stdout, stderr)."""
     out, err = io.StringIO(), io.StringIO()
@@ -3828,16 +4757,20 @@ def self_test():
         check('glued ids: chain of N1.10 = N0, N1', c == 0
               and [l for l in o.splitlines() if l.startswith('#')] == ['## N0 根〔段群〕', '## N1一、外部账户〔标题〕'])
 
-        new_checks(tmp, run, check)
-        ruling_checks(tmp, run, check)
-        unit_checks(tmp, run, check)
-        wave2_checks(tmp, run, check)
-        path_regressions(tmp, run, check)
-        fix_checks(tmp, run, check)
-        living_checks(tmp, run, check)
-        gate_checks(tmp, run, check)
-        lead_checks(tmp, run, check)
-        layer_checks(tmp, run, check)
+        old = pre110(run)                         # 1.10.0: the fixtures before gate i see the gates they were written for
+        new_checks(tmp, old, check)
+        ruling_checks(tmp, old, check)
+        unit_checks(tmp, old, check)
+        wave2_checks(tmp, old, check)
+        path_regressions(tmp, old, check)
+        fix_checks(tmp, old, check)
+        living_checks(tmp, old, check)
+        gate_checks(tmp, old, check)
+        lead_checks(tmp, old, check)
+        layer_checks(tmp, old, check, raw=run)
+        work_checks(tmp, old, check)
+        seat_checks(tmp, run, check)
+        upgrade_checks(check)
 
     ok = all(results)
     print('outline_slice self-test: %s (%d checks)' % ('PASS' if ok else 'FAIL', len(results)))
@@ -3867,6 +4800,10 @@ def main(argv=None):
     p = sub.add_parser('node', help='print node blocks verbatim, in document order')
     p.add_argument('outline')
     p.add_argument('ids', nargs='+', metavar='ID')
+    p = sub.add_parser('pack', help='the writer\'s slice (1.10.0): node blocks with a seat line before each 段k row '
+                                    '(段k｜担｜接前｜守不写｜入注) and 〔守不念〕 on the kept cells')
+    p.add_argument('outline')
+    p.add_argument('ids', nargs='+', metavar='ID')
     p = sub.add_parser('chain', help='ancestor chain of a node or a unit of nodes (default: the position card, '
                                      'the parent in full, N0 as its 主旨 without 因, the neighbours in one line each; --path: '
                                      '关系 to its parent, edge 顺序); 收尾 duty line in every mode')
@@ -3888,8 +4825,17 @@ def main(argv=None):
     p = sub.add_parser('skeleton', help='headings, 判断, 分担 and paragraph claims as an indented tree (all nodes, or ids)')
     p.add_argument('outline')
     p.add_argument('ids', nargs='*', metavar='ID')
+    p = sub.add_parser('claims', help='the question card\'s 门槛/分母/窗口, 主旨 (判断, 因, 限) of N0 and every level-1 and '
+                                      'level-2 node, every M row\'s 用： wording (the outline refuter\'s read)')
+    p.add_argument('outline')
+    p = sub.add_parser('work-words', help='the working words that occur in this outline, each with the name table\'s '
+                                          'published wording (本篇写法) or none (1.8.0; the list pack_node writes into block 5)')
+    p.add_argument('outline')
+    p.add_argument('--line', action='store_true', help='print the block 5 line pack_node writes instead')
     p = sub.add_parser('check-0to1', help='pre-prose gates on the living outline (FICCOutline.md §9, FICCStructure.md §7): Z-SWAP Z-GIST Z-DENOM Z-Q '
-                                          'Z-SHARE Z-EDGE Z-FACT Z-QUOTE Z-PARA Z-SIGN Z-LEAD?; exit 2 on a hard finding')
+                                          'Z-SHARE Z-EDGE Z-FACT Z-QUOTE Z-PARA Z-SIGN Z-LEAD?; warnings Z-PARAQ? '
+                                          'Z-WORD? Z-FIGNAME? (1.7.0), Z-SEAT? Z-FENCE? Z-OPEN? (1.10.0); exit 2 on a '
+                                          'hard finding')
     p.add_argument('--patterns', metavar='MENU', help='the lead-pattern menu N0\'s 排法 is checked against (default %s)'
                    % LEAD_PATTERNS)
     p.add_argument('outline')
@@ -3905,9 +4851,9 @@ def main(argv=None):
         ap.print_usage(sys.stderr)
         return 2
     try:
-        return {'nodes': cmd_nodes, 'node': cmd_node, 'chain': cmd_chain,
+        return {'nodes': cmd_nodes, 'node': cmd_node, 'pack': cmd_pack, 'chain': cmd_chain,
                 'names': cmd_names, 'view': cmd_view, 'fields': cmd_fields, 'skeleton': cmd_skeleton,
-                'check-0to1': cmd_check0}[a.cmd](a, sys.stdout)
+                'claims': cmd_claims, 'work-words': cmd_work_words, 'check-0to1': cmd_check0}[a.cmd](a, sys.stdout)
     except SliceError as e:
         print('outline_slice.py: %s' % e, file=sys.stderr)
         return 2

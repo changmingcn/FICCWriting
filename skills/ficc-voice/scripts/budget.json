@@ -3,14 +3,14 @@
   "measure": "len(text) of the UTF-8 file",
   "root": "~/.claude",
   "files": {
-    "skills/ficc-voice/FICCVoice.md": 60522,
-    "skills/ficc-voice/FICCOutline.md": 56974,
-    "skills/ficc-voice/FICCStructure.md": 40898,
-    "skills/ficc-voice/references/clarity-acceptance.md": 7701,
-    "agents/ficc-outliner.md": 4339,
+    "skills/ficc-voice/FICCVoice.md": 62236,
+    "skills/ficc-voice/FICCOutline.md": 60131,
+    "skills/ficc-voice/FICCStructure.md": 42841,
+    "skills/ficc-voice/references/clarity-acceptance.md": 8205,
+    "agents/ficc-outliner.md": 4368,
     "agents/ficc-structurer.md": 3485,
-    "agents/ficc-composer.md": 3148,
-    "agents/ficc-writer.md": 3897
+    "agents/ficc-composer.md": 3158,
+    "agents/ficc-writer.md": 3907
   },
   "history": [
     {
@@ -788,6 +788,146 @@
         "agents/ficc-writer.md": [
           3880,
           3897
+        ]
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "reason": "User rulings 2026-12-05: FC83 (rule files in English; Chinese concept nouns replaced, literal tokens paired with English names) and FC82 (clarity-acceptance: working words listed beforehand, 工作词待处置 disposed of before handover)",
+      "changes": {
+        "skills/ficc-voice/FICCVoice.md": [
+          60522,
+          60558
+        ]
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "reason": "User rulings 2026-12-05: FC83 (rule files in English; Chinese concept nouns replaced, literal tokens paired with English names) and FC82 (clarity-acceptance: working words listed beforehand, 工作词待处置 disposed of before handover)",
+      "changes": {
+        "skills/ficc-voice/FICCOutline.md": [
+          56974,
+          57999
+        ]
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "reason": "User rulings 2026-12-05: FC83 (rule files in English; Chinese concept nouns replaced, literal tokens paired with English names) and FC82 (clarity-acceptance: working words listed beforehand, 工作词待处置 disposed of before handover)",
+      "changes": {
+        "skills/ficc-voice/FICCStructure.md": [
+          40898,
+          41242
+        ]
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "reason": "User rulings 2026-12-05: FC83 (rule files in English; Chinese concept nouns replaced, literal tokens paired with English names) and FC82 (clarity-acceptance: working words listed beforehand, 工作词待处置 disposed of before handover)",
+      "changes": {
+        "skills/ficc-voice/references/clarity-acceptance.md": [
+          7701,
+          7879
+        ]
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "reason": "User rulings 2026-12-05: FC83 (rule files in English; Chinese concept nouns replaced, literal tokens paired with English names) and FC82 (clarity-acceptance: working words listed beforehand, 工作词待处置 disposed of before handover)",
+      "changes": {
+        "agents/ficc-outliner.md": [
+          4339,
+          4368
+        ]
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "reason": "User rulings 2026-12-05: FC83 (rule files in English; Chinese concept nouns replaced, literal tokens paired with English names) and FC82 (clarity-acceptance: working words listed beforehand, 工作词待处置 disposed of before handover)",
+      "changes": {
+        "agents/ficc-composer.md": [
+          3148,
+          3158
+        ]
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "reason": "User rulings 2026-12-05: FC83 (rule files in English; Chinese concept nouns replaced, literal tokens paired with English names) and FC82 (clarity-acceptance: working words listed beforehand, 工作词待处置 disposed of before handover)",
+      "changes": {
+        "agents/ficc-writer.md": [
+          3897,
+          3907
+        ]
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "reason": "Review fix F1 of the FC83 pass: the finding format is a literal ficc-ledger matches, so the Chinese action words return with their English gloss",
+      "changes": {
+        "skills/ficc-voice/references/clarity-acceptance.md": [
+          7879,
+          7971
+        ]
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "reason": "User ruling FC84 2026-12-05 (options collected continuously): the cold reader's optional 写得好 rows feed ficc-ledger's option candidates",
+      "changes": {
+        "skills/ficc-voice/references/clarity-acceptance.md": [
+          7971,
+          8141
+        ]
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "reason": "FC87 (user 2026-12-06): fractal hierarchy third install via panel; deduped 12-03/12-04/SK1 layers first; remainder is the new seat test, attachment ladder, V29 A1/A2 and seat line, no retired duplicate can house it; provenance §45",
+      "changes": {
+        "skills/ficc-voice/FICCVoice.md": [
+          60558,
+          62236
+        ]
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "reason": "FC87 (user 2026-12-06): fractal hierarchy third install via panel; deduped 12-03/12-04/SK1 layers first; remainder is the new seat test, attachment ladder, V29 A1/A2 and seat line, no retired duplicate can house it; provenance §45",
+      "changes": {
+        "skills/ficc-voice/FICCOutline.md": [
+          57999,
+          60110
+        ]
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "reason": "FC87 (user 2026-12-06): fractal hierarchy third install via panel; deduped 12-03/12-04/SK1 layers first; remainder is the new seat test, attachment ladder, V29 A1/A2 and seat line, no retired duplicate can house it; provenance §45",
+      "changes": {
+        "skills/ficc-voice/FICCStructure.md": [
+          41242,
+          42841
+        ]
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "reason": "FC87 review fixes FX1 (2026-12-06): O84/O57 seat-line and N0 Z-SEAT? scope, A01 boundary-word restoration (dual-read X-2); trimmed S08, V38, I12 first, no retired duplicate houses the rest; provenance §45",
+      "changes": {
+        "skills/ficc-voice/FICCOutline.md": [
+          60110,
+          60131
+        ]
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "reason": "FC87 review fixes FX1 (2026-12-06): O84/O57 seat-line and N0 Z-SEAT? scope, A01 boundary-word restoration (dual-read X-2); trimmed S08, V38, I12 first, no retired duplicate houses the rest; provenance §45",
+      "changes": {
+        "skills/ficc-voice/references/clarity-acceptance.md": [
+          8141,
+          8205
         ]
       }
     }

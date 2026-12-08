@@ -1,5 +1,29 @@
 # Changelog
 
+## 2.2.0 (2026-12-07)
+
+Built from the author's tree of 2026-12-07. Strengthens fractal paragraph hierarchy, reader-first qualification and coherent repair routing, adds a menu of unfolding forms and two optional docx helpers, and tightens ex-ante instruction and scripts. Release tree: 71 files (three added: `references/unfolding-patterns.md`, `scripts/figure_notes.py`, `scripts/docx_math.py`).
+
+**Fractal hierarchy, unfolding menu and note entries**
+- New reference: `references/unfolding-patterns.md` (FC84, 2026-12-06 panel), a menu of four unfolding forms (U1–U4) for sections or paragraph groups and six subordinate forms (F1–F6) inside a paragraph; seats record their pick in the result sheet (`写法：U…；F…`), and checks verify execution rather than the pick.
+- `FICCStructure.md` S08, S14, S18, S74: the three seat questions (`担／接／宿`), explicit host-argument admission for subordinate paragraphs (`段k.j`, never basis-only or reconciliation-only), and the split between causal/funding/dependency edges (linking source sentence required) and non-causal inferences (anchored premises required).
+- `FICCOutline.md` O08, O10, O51, O57, O58, O84 and `ficc-hand/references/handoff.md`: reader stakes anchored via `@brief:Lx` (an editorial task consequence alone is insufficient); fourth fact state `入注` (note entry, carrying a destination in figure/table notes or `附录·口径与注解`) while O51 retains a one-sentence decision-relevant boundary in the host body with a pointer; seat lines (`座次行`) and `〔守不念〕` fences kept out of the prose.
+- `FICCVoice.md` I3, I10, I12, C08, C10, V26, V29, C23, V38 and §4.2: V29 splits subordinates cleanly into A1 (argument step), A2 (material limit fused into a name-table term or clause first, local back-reference bounded to one paragraph), B (short parenthesis, escalating broken cores or `--patch-check` events through V39) and C (notes/appendix); V26 separates provenance clarity from organizing the argument by source; C23's counterfactual test is checker-only rather than a required checklist in the lead.
+
+**Coherent repairs and prior instruction first**
+- `SKILL.md`, `references/clarity-acceptance.md` A01–A02, `references/dispatch-notes.md` and the five agent cards: T0 picks the repair unit before dispatching — `sentence patch`, authorized `host-paragraph draft` (checked with `changed_sentences.py` and B-grade net-CJK delta `<= 0`), or `outline return` — instead of forcing semantic fixes into welded parentheses; `固定写法` stays limited to exact terms and O51 negation/disjunction/scope fragments.
+- Prior instruction first (FC82), options over one rule (FC84) and the reader's chain of thought (FC87): `SKILL.md` §4 items 20–22 (item 20 also notes the separate learning system `ficc-ledger`, not included in this package per FC85; item 22 links S08, S14, V29, O51, O57, A02 and `unfolding-patterns.md`); the outline heading refuter now also reads `outline_slice.py claims` (level-1/2 claims, M rows and question-card criteria); `references/lead-patterns.md` and rule files complete the English terminology pass (FC83).
+- `references/glossary.md`: adds `入注`, `担／接／宿`, `座次行`, `守不写`, `〔守不念〕`, `承段k“…”` and `从属／展开（写法）`.
+
+**Scripts and optional docx helpers**
+- `scripts/outline_slice.py` 1.7.0–1.10.1: new `claims`, `work-words` (ex-ante list of outline working words) and `pack` (writer node slice with seat lines and `〔守不念〕`); `check-0to1` adds `入注` ownership (`Z-FACT?`) and warning-only checks `Z-PARAQ?`, `Z-FIGNAME?`, `Z-WORD?`, `Z-SEAT?`, `Z-FENCE?`, `Z-OPEN?`.
+- `scripts/voice_check.py`: `--exempt` and `工作词待处置` review rows (outline working words moved from hard H1 to mandatory-disposition review rows per FC82); `--outline` and `层次线索` (`layer_clues`, report-only: `一句多括号`, `段首器具主语`, `段首分写`, `戒语复述候选`); `--patch-check BEFORE AFTER` (report-only patch readability delta, schema `ficc.patch_readability.v1`, `P-PAREN-LENGTH`, `P-PAREN-DENSITY`, `P-OPEN-*`, `P-H10`, `P-HEAVY-NUM`, `P-PARA-CAP`, `P-LEAD-REVERSAL`).
+- `scripts/inline_guards.py` 1.4.0+: `tension` cross-node tension detector and `scan --base-issues`; clause-scoped `G-ASSUME` (hard on unmarked assumptions) and strict citation-clause guards.
+- New optional docx scripts (`references/format-and-maintenance.md`, `scripts/README.md`): `scripts/figure_notes.py` (sets figure/table titles and notes in a contrasting typeface; requires `python-docx`) and `scripts/docx_math.py` (converts raw TeX in non-pandoc docx files into Word OMML equations; requires `python-docx` and `pandoc`). Core scripts and `install.sh` self-tests remain stdlib-only.
+- `scripts/budget.json`: updated caps and history entries for the FC82/FC83/FC84/FC87 passes (no cap increase on the 2026-12-07 fidelity pass).
+
+**Release rules**: `PROV_PROTECT` preserves `before/after`; new rules C43–C49 and W52–W54 remove task-directory names, task script paths and internal plan/packet names and tidy `scripts/README.md` (heading level and `inline_guards.py` self-test count); W30 and W42 follow the updated `scripts/README.md`. The leak scan adds a wave COMMON packet guard (`[A-Z]-COMMON`).
+
 ## 2.1.1 (2026-12-04)
 
 Built from the author's tree of 2026-12-04. Wording of the rules only: no rule, number, threshold or rule id changed.

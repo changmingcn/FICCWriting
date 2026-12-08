@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""voice_check.py v4.10.2 (2026-12-03) -- FICCVoice fingerprint report.
+"""voice_check.py v4.12.0 (2026-12-05) -- FICCVoice fingerprint report.
 
 Default mode keeps six hard checks (H1-H6) and the existing result schema;
-semantic_reviews holds H7, the H10 hint and 重段待处置 in both modes (v4.7).
+semantic_reviews holds H7, the H10 hint and 重段待处置 in both modes (v4.7), and
+工作词待处置, the outline working words in prose (v4.12; H1 in v4.11).
 With --clarity, H2-H4 are semantic-review candidates, not hard failures;
 only H1, H5 and H6 set exit code 1.  The heuristics do not prove clarity.
 H7 (cross-paragraph repetition: trigger A long verbatim run, trigger B an
@@ -29,13 +30,24 @@ The v4 hazard list (隐患清单) remains report-only: 承前省略, 句首代�
 
 Usage:
   voice_check.py <file.md> [--clarity] [--lecture] [--json] [--names OUTLINE.md] [--hazards-only]
-                 [--para-stats] [--max-para-cjk N]
+                 [--para-stats] [--max-para-cjk N] [--exempt WORD ...] [--outline OUTLINE.md]
   voice_check.py --selftest [--clarity] [--letters PATH]
   voice_check.py --baseline [--letters PATH] [--extra FILE ...] [--per-doc]
 
 Checks (H2-H4 are hard only in the compatibility default):
   H1 internal working labels in the prose: 【S12】, [src:, 〔〕 holding a file
-     name or a line marker (〔nine-sections.md〕, 〔L120〕, 〔L12-L30〕, 〔x#L5〕, 〔第3行〕)
+     name or a line marker (〔nine-sections.md〕, 〔L120〕, 〔L12-L30〕, 〔x#L5〕, 〔第3行〕);
+     (v4.11 also held the outline's working words; v4.12 moved them to 工作词待处置)
+  工作词待处置 (semantic_reviews, both modes, v4.12; user ruling 2026-12-05: the
+     writer is told the words before writing, the check after writing reports)
+     one row per line holding an outline working word 根判断 主判断 开篇第N问
+     问题卡 写全处 回指 段行 限栏 摘要层 旧稿 (outline_slice.H1_WORK_WORDS; 自主判断,
+     阶段行情, 问题卡在, 保留表决, 撤回指令 pass), in the H1 scope (body prose,
+     table cells, appendix; JSON key 'words').  Mandatory disposition before
+     delivery (write the name table's 本篇写法 or say it in plain words), listed
+     under its own labelled line, never the exit code.  A word inside a term the
+     --names outline's name table publishes (本篇写法 column) passes; without an
+     outline, --exempt WORD … lets named words pass
   H2 opening that announces the plan (first two paragraphs)
   H3 one-point-per-line tag list (>=3 consecutive marked lines, each <=20 zi)
   H4 paired / antithetical headings
@@ -99,7 +111,16 @@ Checks (H2-H4 are hard only in the compatibility default):
   骨架 (v4.10, --clarity only; JSON "skeleton") the headings and the first sentence of
      every body paragraph, level by level, with the paragraph count of each section:
      read it after the cold read.  定义句 and 括注过长过密 (hazard list, --clarity only) are
-     clues for notes that interrupt the argument.  None of them touches the exit code
+     clues for notes that interrupt the argument.  层次线索 (v4.13, --clarity only; JSON
+     "layer_clues"; fractal-layer panel D6) a sentence with three or more brackets, a
+     paragraph whose first sentence opens on a tool word (份额, 口径, 分母, 规矩, 本文, 下文,
+     本节, 我们自数), a paragraph whose first sentence only lays the text out (段首分写, v4.13.1:
+     分写, 先……再 with a layout verb 写/讲/说/看/谈/论/交代/介绍/分析/展开, or 先……再 after a
+     text subject 本文/本节/下面/下文/以下; a content 先……再 such as 先流入……再转向 is none),
+     and, with --outline OUTLINE.md (default: the --names outline, v4.13.1), a sentence
+     holding the X of the outline's 不写成X／不读成X／不等于X or a 禁写／下游禁改边界 cell
+     value (4 or more characters) next to a negation (不是,
+     不等于, 不说明, 不排, 不写): a fence recited to the reader.  None of them touches the exit code
 Current review: FICCVoice.md V02/V11/V13/V25/V37-V40, rule C01
 and references/clarity-acceptance.md.  H1 also follows FICCOutline.md 4.2;
 H5 follows references/format-and-maintenance.md 1 (user ruling 2026-10-12:
@@ -118,9 +139,10 @@ import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from outline_slice import PART_SKIP_RE  # noqa: E402  (v4.8.1: the one 附录/出处 part test, shared with the gates)
+from outline_slice import H1_WORK_RE, exempt_at, published_terms  # noqa: E402  (v4.11: the outline working words)
 
-VERSION = '4.10.2'
-VERSION_DATE = '2026-12-03'
+VERSION = '4.13.1'
+VERSION_DATE = '2026-12-06'
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL_DIR = os.path.dirname(HERE)
 CORPUS_DIR = os.path.join(SKILL_DIR, 'references', 'corpus')
@@ -168,7 +190,8 @@ METRICS = [
 LECTURE_SILENT = {'wo', 'paren'}
 SEMANTIC_REVIEW_CODES = {'H2', 'H3', 'H4', 'H7', 'H9'}  # hard in default mode, review under --clarity (H7: both)
 HEAVY_PARA_CODE = '重段待处置'
-HINT_CODES = {'H10', HEAVY_PARA_CODE, 'C08-cjk'}  # review hints in both modes (v4.7), never hard
+WORK_CODE = '工作词待处置'  # v4.12 (user ruling 2026-12-05: instruct before writing, report after): outline working words
+HINT_CODES = {'H10', HEAVY_PARA_CODE, 'C08-cjk', WORK_CODE}  # review hints in both modes (v4.7), never hard
 FLAG_MIN_COUNT = 3  # "一篇里出现一两处是文章" -- one or two hits never get a flag
 
 # ---------------------------------------------------------------------------
@@ -402,6 +425,7 @@ def snippet(s, n=60):
 
 
 def h1_hits(c):
+    """H1 labels in one line (v4.12: the outline working words moved to work_hits, a review row)."""
     hits = []
     m = H1_TAG_RE.search(c)
     if m:
@@ -414,6 +438,36 @@ def h1_hits(c):
         if H1_FILE_RE.search(inner) or H1_LINE_RE.search(inner):
             hits.append(bm.group(0))
     return hits
+
+
+def work_hits(c, exempt=()):
+    """v4.12: the outline working words (H1_WORK_RE) in one line, each once; a word inside an exempt term (the name
+    table's 本篇写法, --exempt) passes."""
+    out = []
+    for m in H1_WORK_RE.finditer(c):
+        if m.group(0) not in out and not exempt_at(c, m.start(), m.end(), exempt):
+            out.append(m.group(0))
+    return out
+
+
+def check_work_words(lines, wlines, exempt=()):
+    """工作词待处置 (v4.12): one review row per line holding outline working words, in H1's scope (body prose lines,
+    then table cells and appendix lines with their span).  Never hard; the apply or acceptance seat disposes of each
+    one (the name table's 本篇写法, or plain words) before delivery."""
+    out = []
+    for L in [L for L in lines if L.kind == 'prose'] + [L for L in span_lines(wlines) if L.kind in ('table', 'prose')]:
+        ws = work_hits(L.content, exempt)
+        if not ws:
+            continue
+        row = {'code': WORK_CODE, 'line': L.no, 'quote': L.quote, 'words': ws, 'text': snippet(L.content)}
+        if L.kind == 'table' or L.appx:
+            row['span'] = span_of(L)
+            row['desc'] = ('附录表格单元格' if L.appx else '表格单元格') if L.kind == 'table' else '附录'
+        else:
+            row['desc'] = '正文'
+        row['desc'] += '出现提纲工作词：' + '、'.join(ws)
+        out.append(row)
+    return out
 
 
 def check_h1(lines):
@@ -1450,7 +1504,7 @@ def snr_hazards(lines):
         n = len(PARA_NUM_RE.findall(s))
         if n >= SNR_NUM_MAX:
             hits.append('%d 个数字串' % n)
-        k = len(SNR_PAREN_RE.findall(s))
+        k = len(parenthetical_spans(s))
         if k >= SNR_PAREN_MAX:
             hits.append('%d 处括注' % k)
         if SNR_SOURCE_RE.match(s):
@@ -1529,6 +1583,310 @@ def render_skeleton(r):
     return '\n'.join(out)
 
 
+def parenthetical_spans(text):
+    """Outermost balanced ASCII/full-width pairs; offsets include delimiters, lengths do not.
+
+    No length ceiling. Mismatched closing delimiters invalidate the open pair.
+    """
+    spans, stack = [], []
+    pairs = {')': '(', '）': '（'}
+    for i, ch in enumerate(text):
+        if ch in '(（':
+            stack.append((ch, i))
+        elif ch in pairs and stack:
+            if stack[-1][0] != pairs[ch]:
+                stack = []
+                continue
+            _, start = stack.pop()
+            if not stack:
+                value = text[start + 1:i]
+                spans.append(dict(start=start, end=i + 1, text=value, raw_length=len(value),
+                                  non_ws_length=len(re.sub(r'\s', '', value)), cjk_length=cjk(value)))
+    return spans
+
+
+def citation_parenthetical(value):
+    """Whole-bracket citations/pointers only; a source/date cannot hide a substantive caveat."""
+    value = value.strip()
+    if cjk(value) > NOTE_SRC_CJK:
+        return False
+    if re.search(r'假设|假定|推算|估算|自算|口径|分母|分子|可比|比例|不(?:是|可|能|含|计)|未(?:给|含)|'
+                 r'仅|只[含计限]|截至|截止|之前|之后|以前|以后|若|如果|条件|除外|意味着|'
+                 r'\b(?:assum\w*|if|unless|only|excluding|comparab\w*|denominator|not|estimate\w*)\b',
+                 value, re.I):
+        return False
+    if re.fullmatch(r'(?:(?:参|详|另)?见\s*)' + NOTE_REF
+                    + r'|(?:附?[图表]\s*' + NOTE_NUM + r')|原文(?:第?\s*' + NOTE_NUM
+                    + r'\s*[页段章节条])?|同上|下同', value):
+        return True
+    if re.fullmatch(NOTE_DAY, value):
+        return True
+    date = r'(?:' + NOTE_DATE + r'|\d{4}[-/.]\d{1,2}|\d{4}(?:年|\s*Q[1-4]))'
+    match = re.fullmatch(r'(?:据|(?:资料|数据)?来源[：:]\s*)?(.+?)[，,\s]+(' + date + r')', value)
+    label = match.group(1).strip() if match else None
+    if label is None:
+        # Undated source pointers still require a compact source/document label.
+        match = re.fullmatch(r'据(.+)|(.+?(?:申报|原文))(?:\s*第?\s*' + NOTE_NUM + r'\s*[页段章节条])?', value)
+        label = next((x for x in match.groups() if x), '') if match else ''
+    if not label or len(label) > 80 or not re.fullmatch(r'[\w\s.&’\x27/\-]+', label):
+        return False
+    if re.match(r'[含除限]', label) or re.search(
+            r'排除|遗漏|剔除|包含|样本|这组|本组|该组|数据|的|了|被|把|将|没有|'
+            r'合并年报|存量债券|境外子公司|联营企业|新发行人|财务恶化|小公司', label):
+        return False
+    if re.search(r'存在|差异|覆盖|预测|继续|下降|上升|显示|表明|认为|表示|导致|增长|保持|需要|必须|'
+                 r'\b(?:cover\w*|differ\w*|populations?|series|predict\w*|forecast\w*|because|although|'
+                 r'show\w*|indicat\w*|remain\w*|increase\w*|decline\w*|is|are|was|were|will|has|have|does|do|can|may)\b', label, re.I):
+        return False
+    words = re.findall(r'[A-Za-z]+', label)
+    if any(w.islower() and w not in ('of', 'the', 'and', 'for') for w in words):
+        return False
+    if len(words) >= 4 and not re.search(r'\b(?:Bank|Fund|Institute|Institution|Organization|Organisation|'
+                                        r'Commission|Bureau|Department|Ministry|University|Research|Securities|Ratings)\b', label):
+        return False
+    # Chinese names need a source/document suffix or an English brand; bare prose is not a label.
+    return (not cjk(label) or bool(re.fullmatch(
+        r'(?:.{1,18}(?:银行|基金|组织|公司|证券|委员会|统计局|管理局|小组|研究部|研究院|研究所|'
+        r'交易所|财报|季报|年报|申报|原文|报告)|美联储|财政部)', label)))
+
+
+def _readability_key(text):
+    """Stable content for alignment; a new long aside must not erase its host anchor."""
+    for span in reversed(parenthetical_spans(text)):
+        text = text[:span['start']] + text[span['end']:]
+    return re.sub(r'\s+', '', text)
+
+
+def _readability_nodes(outline_text):
+    if not outline_text:
+        return {}
+    import outline_slice
+    result = {}
+    for nid, f in outline_slice.fields_json(outline_text)['nodes'].items():
+        for title in (f.get('title'), re.sub(r'^N\d+(?:\.\d+)*\s*', '', f.get('heading') or '')):
+            if title:
+                result.setdefault(head_core(title), []).append(nid)
+    return result
+
+
+def readability_profile(text, node=None, outline_text=None, nodemap=None, max_para_cjk=None):
+    """Pure paragraph profile, retaining physical line ranges and heading/node anchors.
+
+    nodemap is the assemble schema {nodes: {N0: [start, end], ...}} (or its nodes dict).
+    Body exclusions follow argument_lines/classify, with auxiliary heading branches excluded.
+    """
+    lines = argument_lines(classify(text))
+    titles = _readability_nodes(outline_text)
+    if nodemap is not None and not isinstance(nodemap, dict):
+        raise ValueError('nodemap must be an object with node line ranges')
+    spans = nodemap.get('nodes', nodemap) if nodemap is not None else {}
+    if not isinstance(spans, dict):
+        raise ValueError('nodemap must be an object with node line ranges')
+    for key, value in spans.items():
+        if not (isinstance(value, (list, tuple)) and len(value) == 2
+                and all(isinstance(x, int) and not isinstance(x, bool) and x > 0 for x in value) and value[0] <= value[1]):
+            raise ValueError('invalid nodemap range for %s' % key)
+    contexts, heads, aux_level = {}, [], None
+    heading_counts = {}
+    for line in lines:
+        if line.kind == 'heading' and line.level != 1:
+            while heads and heads[-1][0] >= line.level:
+                heads.pop()
+            heads.append((line.level, line.title))
+            hkey = tuple(t for _, t in heads)
+            heading_counts[hkey] = heading_counts.get(hkey, 0) + 1
+            if aux_level is not None and line.level <= aux_level:
+                aux_level = None
+            if re.match(r'^(?:N\d+(?:\.\d+)*\s*)?(?:附录|出处|参考文献|参考资料|资料清单|口径与注解|注解)', line.title):
+                aux_level = line.level
+        title = heads[-1][1] if heads else ''
+        explicit = re.match(r'^(N\d+(?:\.\d+)*)\b', title)
+        inferred = titles.get(head_core(title), []) if title else []
+        mapped = [k for k, (a, b) in spans.items() if a <= line.no <= b]
+        nid = node or (mapped[0] if len(mapped) == 1 else None) or (explicit.group(1) if explicit else None)
+        nid = nid or (inferred[0] if len(set(inferred)) == 1 else None) or ('N0' if not heads else None)
+        anchor = ('node', nid) if nid else ('heading', tuple(t for _, t in heads))
+        contexts[line.no] = (nid, anchor, aux_level is not None, len(mapped) > 1, tuple(t for _, t in heads))
+    result = []
+    for p in body_paragraphs(lines):
+        nid, anchor, auxiliary, ambiguous, hkey = contexts[p['line']]
+        ambiguous = ambiguous or heading_counts.get(hkey, 0) > 1
+        if auxiliary:
+            continue
+        p = dict(p)
+        t = H5_CODE_RE.sub(' ', p['text'])
+        ss = para_sentence_list(t)
+        first = ss[0] if ss else t
+        ps = [s for s in parenthetical_spans(t) if not citation_parenthetical(s['text'])]
+        p.update(node=nid, anchor=anchor, ambiguous=ambiguous, key=_readability_key(t),
+                 parens=ps, first=first, metrics={
+                     'P-PAREN-DENSITY': len(ps), 'P-OPEN-NUM': len(PARA_NUM_RE.findall(first)),
+                     'P-OPEN-PAREN': len(parenthetical_spans(first)),
+                     'P-OPEN-STYLE': int(bool(SNR_SOURCE_RE.match(first) or SNR_ROADMAP_RE.match(first)
+                                              or LAYER_OPEN_RE.search(first))),
+                     'P-H10': len(ss), 'P-HEAVY-NUM': len(PARA_NUM_RE.findall(t)), 'P-PARA-CAP': cjk(t)})
+        result.append(p)
+    return result
+
+
+def _readability_ranges(paras):
+    return [[p['line'], p['end_line']] for p in paras]
+
+
+def _readability_similarity(a, b):
+    a, b = _readability_key(a), _readability_key(b)
+    return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio() if a and b else 0.0
+
+
+def _reversal_chapters(paras):
+    """Count separately stated chapter-linked conditions, not chapter mentions in one condition."""
+    chapters, conditions = set(), 0
+    chapter = r'第\s*([一二三四五六七八九十百\d]+)\s*(?:章|节|部分)'
+    pattern = re.compile(r'(?:第\s*[一二三四五六七八九十百\d]+\s*(?:章|节|部分)[^，,。；;]{0,20})?'
+                         r'若(?:(?!若)[^。！？；;])*?(?:则|就|改判|推翻)')
+    for p in paras:
+        if p['node'] != 'N0':
+            continue
+        for match in pattern.finditer(p['text']):
+            linked = re.findall(chapter, match.group(0))
+            if linked:
+                conditions += 1
+                chapters.update(linked)
+    return set(range(conditions if len(chapters) >= 2 else min(conditions, 1)))
+
+
+def compare_readability(before, after, node=None, outline_text=None, nodemap=None, max_para_cjk=None):
+    """Pure, report-only changed-region comparison. Uncertain alignments always require review.
+
+    Unique unchanged paragraphs may move. Remaining runs align by heading/node, then paragraph and
+    sentence content; splits/merges use their contributing paragraphs, never global warning counts.
+    """
+    import hashlib
+    if nodemap is not None and not isinstance(nodemap, dict):
+        raise ValueError('nodemap must be an object')
+    maps = nodemap or {}
+    for side in ('before', 'after'):
+        if side in maps and not isinstance(maps[side], dict):
+            raise ValueError('nodemap %s must be an object' % side)
+    bp = readability_profile(before, node, outline_text, maps.get('before', maps) if 'after' not in maps else maps.get('before'), max_para_cjk)
+    ap = readability_profile(after, node, outline_text, maps.get('after', maps) if 'before' not in maps else maps.get('after'), max_para_cjk)
+    events, unmatched = [], []
+    thresholds = {'P-PAREN-DENSITY': 3, 'P-OPEN-NUM': 4, 'P-OPEN-PAREN': 2, 'P-OPEN-STYLE': 1,
+                  'P-H10': 11, 'P-HEAVY-NUM': 30}
+    if max_para_cjk is not None:
+        thresholds['P-PARA-CAP'] = max_para_cjk + 1
+
+    def unknown(bs, aa, why):
+        unmatched.append(dict(node=(aa or bs)[0]['node'], before_lines=_readability_ranges(bs),
+                              after_lines=_readability_ranges(aa), reason=why))
+
+    def emit(code, bval, aval, bs, aa, threshold, excerpt=None):
+        events.append(dict(code=code, change='worsened' if bval >= threshold else 'introduced',
+                           node=aa[0]['node'], before_lines=_readability_ranges(bs), after_lines=_readability_ranges(aa),
+                           metric=dict(before=bval, after=aval, threshold=threshold),
+                           excerpt=(excerpt or aa[0]['text'])[:240], route='host-or-note-review'))
+
+    def compare(bs, a, carried_asides):
+        for s in a['parens']:
+            prev = carried_asides.get(id(s))
+            if prev and prev['text'] == s['text']:
+                continue
+            bval, aval = (prev['non_ws_length'] if prev else 0), s['non_ws_length']
+            if aval >= 20 and aval > bval:
+                emit('P-PAREN-LENGTH', bval, aval, bs, [a], 20, s['text'])
+        for code, threshold in thresholds.items():
+            candidates = bs
+            if code.startswith('P-OPEN-'):
+                # A split's new paragraph opening is compared with the old sentence at that position.
+                candidates = [p for p in bs if _readability_similarity(p['first'], a['first']) >= .5]
+            bval = max((p['metrics'][code] for p in candidates), default=0)
+            aval = a['metrics'][code]
+            if aval >= threshold and aval > bval:
+                emit(code, bval, aval, bs, [a], threshold)
+
+    anchors = list(dict.fromkeys(p['anchor'] for p in bp + ap))
+    for anchor in anchors:
+        bs = [p for p in bp if p['anchor'] == anchor]
+        aa = [p for p in ap if p['anchor'] == anchor]
+        bt, at = [p['text'] for p in bs], [p['text'] for p in aa]
+        if bt == at:
+            continue
+        duplicate = any(bt.count(t) > 1 or at.count(t) > 1 for t in set(bt + at))
+        if duplicate or any(p['ambiguous'] for p in bs + aa):
+            unknown(bs, aa, 'ambiguous duplicate paragraph or overlapping node ranges')
+        # Match unique unchanged paragraphs, including physical line movement/reordering.
+        carried = {t for t in bt if bt.count(t) == 1 and at.count(t) == 1}
+        left = [p for p in bs if p['text'] not in carried]
+        right = [p for p in aa if p['text'] not in carried]
+        if not left and not right:
+            continue
+        # Equal skeletons identify a paragraph whose aside changed, even when the aside is >200 chars.
+        pairs = []
+        for a in right:
+            ranked = sorted([(_readability_similarity(b['text'], a['text']), i) for i, b in enumerate(left)], reverse=True)
+            related = [left[i] for score, i in ranked if score >= .3]
+            if len(left) == 1 and related:
+                pairs.append((related, a))
+            elif len(right) == 1 and related:
+                pairs.append((related, a))
+            elif ranked and ranked[0][0] >= .3:
+                contributors = [b for b in related if any(_readability_similarity(x, y) >= .75
+                                for x in para_sentence_list(b['text']) for y in para_sentence_list(a['text']))]
+                if len(ranked) > 1 and abs(ranked[0][0] - ranked[1][0]) < .08:
+                    unknown(related, [a], 'ambiguous paragraph/sentence alignment')
+                pairs.append((contributors or [left[ranked[0][1]]], a))
+            else:
+                unknown([], [a], 'unmatched added or rewritten paragraph')
+                pairs.append(([], a))
+        covered = {id(b) for group, _ in pairs for b in group}
+        missing = [b for b in left if id(b) not in covered]
+        if missing:
+            unknown(missing, [], 'unmatched removed paragraph')
+        # Allocate each old occurrence once over the whole split/merge group. Exact
+        # content wins first; host-sentence affinity decides which duplicate carries it.
+        def host(p, s):
+            start = max([p['text'].rfind(c, 0, s['start']) for c in '。！？'] + [-1]) + 1
+            ends = [p['text'].find(c, s['end']) for c in '。！？']
+            end = min([e for e in ends if e >= 0] or [len(p['text'])])
+            return p['text'][start:end]
+        edges = []
+        for group, a in pairs:
+            for s in a['parens']:
+                for b in group:
+                    for old in b['parens']:
+                        sim = difflib.SequenceMatcher(None, s['text'], old['text'], autojunk=False).ratio()
+                        if sim >= .5:
+                            edges.append((s['text'] == old['text'], _readability_similarity(host(a, s), host(b, old)),
+                                          sim, s, old))
+        carried_asides, consumed = {}, set()
+        for _, _, _, s, old in sorted(edges, key=lambda e: e[:3], reverse=True):
+            if id(s) not in carried_asides and id(old) not in consumed:
+                carried_asides[id(s)] = old
+                consumed.add(id(old))
+        for group, a in pairs:
+            compare(group, a, carried_asides)
+    # The lead can span several paragraphs and can be an N0 file with no H2.
+    bl, al = [p for p in bp if p['node'] == 'N0'], [p for p in ap if p['node'] == 'N0']
+    bc, ac = len(_reversal_chapters(bl)), len(_reversal_chapters(al))
+    if ac >= 2 and ac > bc:
+        emit('P-LEAD-REVERSAL', bc, ac, bl, al, 2)
+    return dict(schema='ficc.patch_readability.v1', before_sha256=hashlib.sha256(before.encode('utf-8')).hexdigest(),
+                after_sha256=hashlib.sha256(after.encode('utf-8')).hexdigest(),
+                status='review_required' if events or unmatched else 'clean', events=events,
+                unmatched_regions=unmatched, exit_code=0)
+
+
+def render_patch_check(result):
+    out = ['patch readability: %s; %d event(s), %d unmatched region(s); report-only, exit 0' %
+           (result['status'], len(result['events']), len(result['unmatched_regions']))]
+    for e in result['events']:
+        out.append('%s %s %s %s -> %s: %s; %s' % (e['code'], e['change'], e['node'] or '-',
+                   e['before_lines'], e['after_lines'], e['metric'], e['route']))
+    for u in result['unmatched_regions']:
+        out.append('unmatched %s -> %s: %s' % (u['before_lines'], u['after_lines'], u['reason']))
+    return '\n'.join(out)
+
+
 def note_hazards(lines):
     out = []
     for p in body_paragraphs(argument_lines(lines)):
@@ -1537,15 +1895,7 @@ def note_hazards(lines):
             a = max([t.rfind(c, 0, m.start()) for c in '。！？'] + [-1]) + 1
             out.append({'line': p['line'], 'kind': '定义句', 'text': snippet(t[a:], HZ_SNIP), 'hit': m.group(0),
                         'note': HAZARD_NOTES['定义句'], 'quote': False})
-        spans, stack = [], []
-        for i, ch in enumerate(t):                     # outermost （…） pairs
-            if ch == '（':
-                stack.append(i)
-            elif ch == '）' and stack:
-                s = stack.pop()
-                if not stack:
-                    spans.append(t[s + 1:i])
-        spans = [x for x in spans if cjk(x) > NOTE_SRC_CJK or not NOTE_SRC_RE.match(x.strip())]
+        spans = [x['text'] for x in parenthetical_spans(t) if not citation_parenthetical(x['text'])]
         long_ = [x for x in spans if cjk(x) > NOTE_PAREN_CJK]
         why = ['%d 汉字的括注' % cjk(x) for x in long_] + (['一段 %d 处括注' % len(spans)]
                                                        if len(spans) >= NOTE_PAREN_MAX else [])
@@ -1711,9 +2061,9 @@ def lead_clues(lines, outline_text=None):
     if len(parts) >= 3:
         out['parts_unpointed'] = [{'k': k, 'line': no, 'title': t} for k, no, t in parts if not lead_points_to(text, k)]
     for p in lead:
-        for m in LEAD_ASIDE_RE.finditer(p['text']):
-            if not lead_aside_pointer(m.group(1) or m.group(2)):
-                out['asides'].append({'line': p['line'], 'text': snippet(m.group(0), 40)})
+        for span in parenthetical_spans(p['text']):
+            if not lead_aside_pointer(span['text']):
+                out['asides'].append({'line': p['line'], 'text': snippet(p['text'][span['start']:span['end']], 40)})
         for i, s in enumerate(para_sentence_list(p['text']), 1):
             nums = lead_numbers(s)
             if len(nums) >= 2:
@@ -2064,12 +2414,138 @@ def render_appendix_refs(r):
     return '\n'.join(out)
 
 
-def analyze(text, name, lecture=False, baseline=None, names=None, clarity=False, max_para_cjk=None, outline_text=None):
+# 层次线索 (--clarity, v4.13 2026-12-06; fractal-layer panel D6): report only, exit code unchanged
+LAYER_PAREN_MIN = 3                                   # one sentence with this many brackets (two is the approved 10-13 form)
+LAYER_TOOL_WORDS = ('份额', '口径', '分母', '规矩', '本文', '下文', '本节', '我们自数')
+LAYER_FENCE_X_RE = re.compile(r'(?:不写成|不读成|不等于)\s*[“"「『]?([^，,。；;｜|）)、／/“”"「」『』\n]+)')
+LAYER_NEG_RE = re.compile(r'不是|不等于|不说明|不排|不写')
+LAYER_GUARD_CELL_RE = re.compile(r'(?:禁写|下游禁改边界)\s*[：:]\s*([^｜|\n]+)')   # v4.13.1: the canonical guard fields
+LAYER_OPEN_VERB = r'(?:写|讲|说|看|谈|论|交代|介绍|分析|展开)'   # FX2 (N1): the text's own layout, never 进/转/给/答/列
+LAYER_OPEN_TEXT = r'(?:本文|本节|本章|本部分|这一节|这一部分|下面|下文|以下)'
+LAYER_OPEN_RE = re.compile(r'分写|先[^。；;｜]{0,40}?再\s*来?' + LAYER_OPEN_VERB + '|' + LAYER_OPEN_TEXT
+                           + r'[^。；;｜]{0,20}?先[^。；;｜]{0,40}?再')
+LAYER_KINDS = ('一句多括号', '段首器具主语', '段首分写', '戒语复述候选')
+
+
+def outline_fences(outline_text):
+    """The X of every 不写成X／不读成X／不等于X in an outline, then each value of a 禁写 or 下游禁改边界 cell (v4.13.1:
+    their canonical homes; split at ；／, quotes and 〔守不念〕 dropped): 4 or more non-space characters, once each."""
+    got = [m.group(1) for m in LAYER_FENCE_X_RE.finditer(outline_text or '')]
+    for m in LAYER_GUARD_CELL_RE.finditer(outline_text or ''):
+        got += re.split(r'[；;／/]', m.group(1).replace('〔守不念〕', ''))
+    out = []
+    for x in got:
+        x = x.strip().strip('“”"「」『』 ')
+        if len(re.sub(r'\s', '', x)) >= 4 and not x.startswith('<') and x not in out:
+            out.append(x)
+    return out
+
+
+def outer_brackets(s):
+    """The number of outermost （…） or (…) pairs in S."""
+    return len(parenthetical_spans(s))
+
+
+def layer_clues(lines, fence_outline=None):
+    """层次线索: [{line, kind, text, hit}] over the body paragraphs (captions, 口径/来源/注 lines aside) and the counts."""
+    fences = outline_fences(fence_outline) if fence_outline else []
+    nf = [(x, re.sub(r'\s+', '', x)) for x in fences]
+    items = []
+    for p in body_paragraphs(argument_lines(lines)):
+        ss = [hz_clean(x) for x in para_sentence_list(p['text'])]
+        first = (ss[0] if ss else '').lstrip('“"「『*　 ')
+        tool = next((w for w in LAYER_TOOL_WORDS if first.startswith(w)), None)
+        if tool:
+            items.append({'line': p['line'], 'kind': '段首器具主语', 'text': snippet(first, HZ_SNIP), 'hit': tool})
+        lay = LAYER_OPEN_RE.search(first)
+        if lay:
+            items.append({'line': p['line'], 'kind': '段首分写', 'text': snippet(first, HZ_SNIP), 'hit': lay.group(0)})
+        for s in ss:
+            n = outer_brackets(s)
+            if n >= LAYER_PAREN_MIN:
+                items.append({'line': p['line'], 'kind': '一句多括号', 'text': snippet(s, HZ_SNIP), 'hit': '%d 处括号' % n})
+            neg = LAYER_NEG_RE.search(s)
+            flat = re.sub(r'\s+', '', s)
+            for x, fx in nf:
+                if neg and fx in flat:
+                    items.append({'line': p['line'], 'kind': '戒语复述候选', 'text': snippet(s, HZ_SNIP),
+                                  'hit': '“%s”＋“%s”' % (x, neg.group(0))})
+    return {'counts': dict((k, sum(1 for i in items if i['kind'] == k)) for k in LAYER_KINDS), 'items': items,
+            'outline': bool(fence_outline), 'fences': len(fences)}
+
+
+def render_layer_clues(r):
+    lc = r.get('layer_clues') or {}
+    c = lc.get('counts', {})
+    out = ['层次线索（--clarity，只报不拦、不改退出码；从属是否成句、段首是否担上级判断的一个方面，由冷读与结构检查判）：'
+           '一句三个以上括号 %d｜段首主语是器具词 %d｜段首只排文（分写、先……再……）%d｜%s' % (
+               c.get('一句多括号', 0), c.get('段首器具主语', 0), c.get('段首分写', 0),
+               ('戒语复述候选 %d（提纲戒语 %d 条）' % (c.get('戒语复述候选', 0), lc.get('fences', 0))) if lc.get('outline')
+               else '戒语复述未查（未给 --outline 或 --names）')]
+    out += ['  L%d 〔%s〕%s｜%s' % (i['line'], i['kind'], i['hit'], i['text']) for i in lc.get('items', [])]
+    return '\n'.join(out)
+
+
+def selftest_layer():
+    print('== v4.13 层次线索自检（只在 --clarity 下出，只报不拦）')
+    outline = ('- 段3：样本里资管最大｜接前：段2·并列（样本份额不读成占全部存量，不与段1 并读）\n'
+               '- 图：图2｜段2后｜据：自画；样本份额不是全体，最大净增不等于边际定价者\n- 消歧：同名｜E1｜禁写：“被动基金占一半”\n'
+               '- 段2：主动基金在加｜接前：段1·递进（不写成“主动基金约占四分之一”；不等于持有）\n')
+    cases = [('一句多括号', 1, '甲（一）、乙（二）、丙（三）都在涨。'), ('一句多括号', 0, '甲（一）、乙（二）都在涨。丙（三）在涨。'),
+             ('一句多括号', 1, '甲（一（内））、乙(二)、丙（三）都在涨。'),
+             ('段首器具主语', 1, '口径上，甲按合并口径计。乙在涨。'), ('段首器具主语', 1, '本文把甲叫作乙。'),
+             ('段首器具主语', 1, '**份额**在涨。'), ('段首器具主语', 0, '甲的份额在涨。本文不谈乙。'),
+             ('戒语复述候选', 1, '样本份额不是占全部存量的份额。'), ('戒语复述候选', 0, '样本份额占全部存量的一半。'),
+             ('戒语复述候选', 1, '最大净增不等于边际定价者。'), ('戒语复述候选', 0, '主动基金约占四分之一。'),
+             ('戒语复述候选', 1, '被动基金占一半不是事实。'),
+             ('段首分写', 1, '两类资金分写。甲在涨。'), ('段首分写', 1, '下面先看规模，再看结构。甲在涨。'),
+             ('段首分写', 0, '甲先降再升。乙在涨。'),
+             ('段首分写', 0, '资金先流入货币基金，再转向银行理财。乙在涨。'),           # FX2 (N1): content, not layout
+             ('段首分写', 0, '央行先降准，再进一步下调政策利率。乙在涨。'),
+             ('段首分写', 0, '银行先给大客户报价，再列入月度清单。乙在涨。'),
+             ('段首分写', 1, '先讲负债端，再讲资产端。甲在涨。'), ('段首分写', 1, '本节先交代口径，再算两笔账。甲在涨。')]
+    ok = outline_fences(outline) == ['占全部存量', '边际定价者', '主动基金约占四分之一', '被动基金占一半']
+    print('  %s 提纲戒语：不读成、不等于、不写成之后的字，再加禁写、下游禁改边界栏的值（≥4 字，引号去掉，两字的不取），各取一次'
+          % ('通过' if ok else '不通过'))
+    for kind, want, s in cases:
+        c, p = analyze(s, 'x', clarity=True, fence_outline=outline), analyze(s, 'x', fence_outline=outline)
+        got = c['layer_clues']['counts'][kind]
+        good = got == want and 'layer_clues' not in p and c['exit_code'] == p['exit_code']
+        ok &= good
+        print('  %s 〔%s〕期望 %d，得到 %d｜%s' % ('通过' if good else '不通过', kind, want, got, s[:40]))
+    bare = analyze('最大净增不等于边际定价者。', 'x', clarity=True)
+    good = (bare['layer_clues']['counts']['戒语复述候选'] == 0 and '戒语复述未查（未给 --outline 或 --names）' in render(bare)
+            and '层次线索' not in render(analyze('甲在涨。', 'x')) and '戒语复述候选 1（提纲戒语 4 条）' in
+            render(analyze('最大净增不等于边际定价者。', 'x', clarity=True, fence_outline=outline)))
+    ok &= good
+    print('  %s 不给提纲不查戒语、报“未查”；默认模式没有这一块；给提纲时报条数' % ('通过' if good else '不通过'))
+    import tempfile                                  # v4.13.1 (FX1 X-4): the canonical 禁写 cell, read via --names alone
+    d = tempfile.mkdtemp(prefix='vc-layer-')
+    doc, ol = os.path.join(d, 'x.md'), os.path.join(d, 'x-提纲.md')
+    with open(doc, 'w', encoding='utf-8') as fh:
+        fh.write('最大净增不等于边际定价者。\n')
+    with open(ol, 'w', encoding='utf-8') as fh:
+        fh.write('- 消歧：同名｜E1｜“最大净增”→固定写法：最大净增｜禁写：边际定价者\n')
+    buf = io.StringIO()
+    old_out, sys.stdout = sys.stdout, buf
+    try:
+        main([doc, '--clarity', '--names', ol])
+    finally:
+        sys.stdout = old_out
+    good = '戒语复述候选 1（提纲戒语 1 条）' in buf.getvalue()
+    ok &= good
+    print('  %s 只给 --names：戒语取自该提纲（禁写：边际定价者 → “最大净增不等于边际定价者。”报 1 条）' % ('通过' if good else '不通过'))
+    return ok
+
+
+def analyze(text, name, lecture=False, baseline=None, names=None, clarity=False, max_para_cjk=None, outline_text=None,
+            exempt=None, fence_outline=None):
     baseline = BASELINE if baseline is None else baseline
     lines = classify(text)
     wlines = classify(text, whole=True)  # v4.9: tables and the appendix region, read apart from the body checks
     span = span_lines(wlines)
     pstats = paragraph_stats(lines, max_para_cjk)
+    h1x = list(exempt or []) + (published_terms(outline_text) if outline_text else [])  # v4.11: published words pass
     hard = (check_h1(lines) + check_h2(lines) + check_h3(lines) + check_h4(lines)
             + check_h5(text) + check_h6(lines) + check_h1_spans(wlines))
     hard.sort(key=lambda h: (h['line'], h['code']))
@@ -2077,11 +2553,11 @@ def analyze(text, name, lecture=False, baseline=None, names=None, clarity=False,
     if clarity:
         reviews = [h for h in hard if h['code'] in SEMANTIC_REVIEW_CODES]
         hard = [h for h in hard if h['code'] not in SEMANTIC_REVIEW_CODES]
-    # H7, H10, 重段待处置 and C08-cjk are computed apart from `hard`: review entries in both modes, never hard
+    # H7, H10, 重段待处置, C08-cjk and 工作词待处置 are computed apart from `hard`: review entries in both modes, never hard
     if clarity:
         reviews += check_h9(lines)  # H9 (V57): review candidate under --clarity only
     reviews = sorted(reviews + check_h7(lines) + check_h10(pstats) + check_heavy_para(pstats)
-                     + check_para_cjk(pstats, max_para_cjk),
+                     + check_para_cjk(pstats, max_para_cjk) + check_work_words(lines, wlines, h1x),
                      key=lambda h: (h['line'], h['code']))
     paras = [L for L in lines if L.kind == 'prose']
     total = {k: 0 for k, _ in METRICS}
@@ -2130,7 +2606,8 @@ def analyze(text, name, lecture=False, baseline=None, names=None, clarity=False,
             'scope_spans': scope_spans(wlines), 'appendix_refs': appendix_refs(wlines)}
     if clarity:
         result.update(mode='clarity', lead_clues=lead_clues(lines, outline_text),  # v4.8: report only
-                      skeleton=body_skeleton(lines))                       # v4.10: report only
+                      skeleton=body_skeleton(lines),                       # v4.10: report only
+                      layer_clues=layer_clues(lines, fence_outline))       # v4.13: report only
     return result
 
 
@@ -2147,7 +2624,7 @@ def render(r, hazards=True):
     out.append('voice_check v%s｜%s｜%s' % (r['version'], r['file'], reg))
     if r.get('mode') == 'clarity':
         out.append('清晰模式：H1/H5/H6 是硬伤；H2–H4、H7、H9 与 H10（超十句）只列语义复核候选；'
-                   '重段待处置（数字串 ≥%d）另列、必须处置但不改退出码；退出码不证明清晰。' % PARA_NUM_HEAVY)
+                   '重段待处置（数字串 ≥%d）与工作词待处置另列、必须处置但不改退出码；退出码不证明清晰。' % PARA_NUM_HEAVY)
     out.append('正文 %d 汉字（查到第一个「## 附」为止；跳过围栏代码、表格行、图片行；'
                '引用块照查并标注；标题行只查 H4；H6、H7 另跳过清单行）' % r['chinese_chars'])
     if r.get('scope_spans'):
@@ -2169,6 +2646,9 @@ def render(r, hazards=True):
     out.append('')
     if r.get('lead_clues'):
         out.append(render_lead_clues(r))
+        out.append('')
+    if r.get('layer_clues'):
+        out.append(render_layer_clues(r))
         out.append('')
     if render_appendix_refs(r):
         out.append(render_appendix_refs(r))
@@ -2201,9 +2681,11 @@ def render(r, hazards=True):
     if r.get('skeleton') and hazards:
         out += [render_skeleton(r), '']
     n_heavy = sum(1 for h in r['semantic_reviews'] if h['code'] == HEAVY_PARA_CODE)
-    out.append('结论：硬伤 %d，退出码 %d；高于作者 90 分位 %d 项（两项风格清理按上述说明处理）%s。'
+    n_work = sum(1 for h in r['semantic_reviews'] if h['code'] == WORK_CODE)
+    out.append('结论：硬伤 %d，退出码 %d；高于作者 90 分位 %d 项（两项风格清理按上述说明处理）%s%s。'
                % (len(r['hard']), r['exit_code'], r['over_p90_count'],
-                  '；重段待处置 %d 段（必须处置，不改退出码）' % n_heavy if n_heavy else ''))
+                  '；重段待处置 %d 段（必须处置，不改退出码）' % n_heavy if n_heavy else '',
+                  '；工作词待处置 %d 行（必须处置，不改退出码）' % n_work if n_work else ''))
     return '\n'.join(out)
 
 
@@ -2491,9 +2973,11 @@ def hazard_count_line(r):
 
 
 def render_semantic_reviews(r):
-    """Review candidates, then 重段待处置 under its own labelled line (v4.7; both stay in semantic_reviews)."""
-    reviews = [h for h in r['semantic_reviews'] if h['code'] != HEAVY_PARA_CODE]
+    """Review candidates, then 重段待处置 and 工作词待处置 (v4.12) each under its own labelled line (v4.7; all stay in
+    semantic_reviews)."""
+    reviews = [h for h in r['semantic_reviews'] if h['code'] not in (HEAVY_PARA_CODE, WORK_CODE)]
     heavy = [h for h in r['semantic_reviews'] if h['code'] == HEAVY_PARA_CODE]
+    work = [h for h in r['semantic_reviews'] if h['code'] == WORK_CODE]
     if r.get('mode') == 'clarity':
         out = ['语义复核候选 %d（H2–H4 字面命中、H7 跨段重复（A 长串重合、B 段首复述）、H9 名词化的看法、H10 超十句段，不据此判错；见 references/clarity-acceptance.md）'
                % len(reviews)]
@@ -2503,11 +2987,16 @@ def render_semantic_reviews(r):
     def row(h):
         loc = 'L%d' % h['line'] + ('–L%d' % h['end_line'] if h.get('end_line') else '')
         q = '〔引用块〕' if h.get('quote') else ''
+        q += {'table': '〔表格〕', 'appendix': '〔附录〕'}.get(h.get('span'), '')
         return '  %s %s %s%s｜%s' % (h['code'], loc, h['desc'], q, h['text'])
     out += [row(h) for h in reviews]
     out.append('重段待处置 %d（数字串 ≥%d 的段；必须处置：改表格／拆段并重带主语、时期、口径与限定语／核验员签字的不可拆证明；'
                '不改退出码，由落稿或验收席位处置）' % (len(heavy), PARA_NUM_HEAVY))
     out += [row(h) for h in heavy]
+    if work:
+        out.append('工作词待处置 %d（提纲工作词进了成稿；必须处置：换成名字表的本篇写法，或用白话说清它指什么；'
+                   '不改退出码，由落稿或验收席位处置）' % len(work))
+        out += [row(h) for h in work]
     return '\n'.join(out)
 
 
@@ -2932,6 +3421,182 @@ def selftest_spans():
     return ok
 
 
+WORK_HITS = [('根判断及第一、三层主判断把握度均为中等。', ['根判断', '主判断']),
+             ('出现一笔，开篇第二问就要改答。', ['开篇第二问']), ('门槛见问题卡，写全处在第二章。', ['问题卡', '写全处']),
+             ('这个数回指上一节，余下的入表。', ['回指']), ('按段行写，限栏只到摘要层。', ['段行', '限栏', '摘要层']),
+             ('旧稿读到的是九月末状态。', ['旧稿']), ('将其作为主判断，后文逐项展开。', ['主判断']),
+             ('这一比例回指责任划分一节。', ['回指']), ('此项列为主判断。', ['主判断'])]
+WORK_PASS = ['银行自主判断是否续作。', '这一阶段行情由利差带动。', '问题卡在交付日。', '股东保留表决权。',
+             '撤回指令之后，收回指引区间。', 'Dell经并表SPE留表，留表放贷的贷款滞留表内。', '银团在留表与折价出让之间。', '两国来回指责。', '谈判问题卡壳。', '压根判断不了。', '这一段行文很短。', '开篇提出三个问题。']
+WORK_NAMES = ('| 名字 | 指代与口径 | 本篇写法 | 不许用 |\n|---|---|---|---|\n'
+              '| 主判断 | 全篇的主判断（本篇写法，面向读者） | 主判断 | 核心判断 |\n')
+
+
+def selftest_work_words():
+    """v4.11 (FICCVoice upgrade P4), v4.12 (user ruling 2026-12-05): the outline working words are 工作词待处置 review
+    rows in prose and in table cells, each named once, never hard and never the exit code, in both modes; near-misses
+    pass; a word the name table publishes (本篇写法) or --exempt names passes, the others still surface; a 【S12】 label
+    on the same line stays hard H1."""
+    print('== v4.12 提纲工作词（工作词待处置，只列不拦：根判断 主判断 开篇第N问 问题卡 写全处 回指 段行 限栏 摘要层 旧稿）')
+    ok = True
+
+    def words(r):
+        return [w for h in r['semantic_reviews'] if h['code'] == WORK_CODE for w in h['words']]
+    for s, want in WORK_HITS:
+        for clarity in (True, False):
+            r = analyze('# 题目\n\n' + s + '\n', 'work', clarity=clarity)
+            got = words(r)
+            good = (got == want and r['exit_code'] == 0 and not any(h['code'] == 'H1' for h in r['hard'])
+                    and WORK_CODE in render_semantic_reviews(r))
+            ok &= good
+            if clarity:
+                print('  %s 列出 %s（期望 %s，两档都不改退出码）｜%s' % ('通过' if good else '不通过', got, want, s))
+    for s in WORK_PASS:
+        r = analyze('# 题目\n\n' + s + '\n', 'work', clarity=True)
+        good = not words(r) and not any(h['code'] == 'H1' for h in r['hard']) and r['exit_code'] == 0
+        ok &= good
+        print('  %s 放过｜%s' % ('通过' if good else '不通过', s))
+    t = '# 题目\n\n主判断是钱没有停。根判断另说。\n\n| 项 | 读数 |\n|---|---|\n| 旧稿 | 九月末 |\n'
+    r0 = analyze(t, 'work', clarity=True)
+    r1 = analyze(t, 'work', clarity=True, outline_text=WORK_NAMES, exempt=['旧稿'])
+    w0 = sorted((h['line'], h.get('span') or '', '、'.join(h['words'])) for h in r0['semantic_reviews']
+                if h['code'] == WORK_CODE)
+    w1 = sorted((h['line'], h.get('span') or '', '、'.join(h['words'])) for h in r1['semantic_reviews']
+                if h['code'] == WORK_CODE)
+    good = (w0 == [(3, '', '主判断、根判断'), (7, 'table', '旧稿')] and w1 == [(3, '', '根判断')]
+            and r0['exit_code'] == 0 and r1['exit_code'] == 0)
+    ok &= good
+    print('  %s 名字表本篇写法“主判断”与 --exempt 旧稿放过，根判断照列：无豁免 %s，有豁免 %s'
+          % ('通过' if good else '不通过', w0, w1))
+    r2 = analyze('# 题目\n\n根判断写进了正文【S12】。\n', 'work', clarity=True)
+    h1 = [h['desc'] for h in r2['hard'] if h['code'] == 'H1']
+    good = (r2['exit_code'] == 1 and len(h1) == 1 and '【S12' in h1[0] and '根判断' not in h1[0]
+            and words(r2) == ['根判断'])
+    ok &= good
+    print('  %s 同一行：【S12】仍是 H1 硬伤（退出码 1），根判断只进工作词待处置：H1 %s，复核 %s'
+          % ('通过' if good else '不通过', h1, words(r2)))
+    rendered = render(r0)
+    good = ('工作词待处置 2（' in rendered and '工作词待处置 L7 表格单元格出现提纲工作词：旧稿〔表格〕' in rendered
+            and '；工作词待处置 2 行（必须处置，不改退出码）' in rendered)
+    ok &= good
+    print('  %s 文本报告：工作词待处置另列一行标签、表格行带〔表格〕，结论行计数' % ('通过' if good else '不通过'))
+    return ok
+
+
+def selftest_patch_readability():
+    results = []
+    def check(name, cond):
+        results.append(bool(cond))
+        print('  %s patch-check: %s' % ('通过' if cond else '不通过', name))
+    def delta(b, a, **kw):
+        return compare_readability(b, a, **kw)
+    def codes(b, a, **kw):
+        return {e['code'] for e in delta(b, a, **kw)['events']}
+    host = '融资约束趋紧'
+    def par(s, delimiters='（）'):
+        return host + delimiters[0] + s + delimiters[1] + '。'
+    check('19 non-ws below locator', 'P-PAREN-LENGTH' not in codes(host + '。', par('中' * 19)))
+    check('20 non-ws reaches locator', 'P-PAREN-LENGTH' in codes(host + '。', par('中' * 20)))
+    for delimiters in ('（）', '()'):
+        check('ASCII/full-width >200 and mixed text ' + delimiters,
+              'P-PAREN-LENGTH' in codes(host + '。', par('条件 IMF ' + 'x' * 205, delimiters)))
+    span = parenthetical_spans('甲（中(a) 文）乙(x（中）y)')[0]
+    check('outermost nested lengths', span['raw_length'] == 6 and span['non_ws_length'] == 5 and span['cjk_length'] == 2)
+    frozen = '我们由J.P. Morgan 7月报告两张表推算，原文没给这一比例'
+    sp = parenthetical_spans(par(frozen))[0]
+    check('frozen L122: raw33/non-ws31/CJK19', (sp['raw_length'], sp['non_ws_length'], sp['cjk_length']) == (33, 31, 19)
+          and 'P-PAREN-LENGTH' in codes(host + '。', par(frozen)))
+    check('IMF citation exemption', 'P-PAREN-LENGTH' not in codes(host + '。', par('International Monetary Fund, 2026-12-07', '()')))
+    for value in ('两组样本覆盖的市场存在差异，2026-12-07', '据J.P. Morgan预测债券收益率将继续下降',
+                  '含境外子公司与联营企业的合并年报，2026-12-07',
+                  '除新发行人以外的存量债券统计报告，2026-12-07',
+                  '本样本排除了财务恶化的公司，2026-12-07', '这组数据遗漏小公司，2026-12-07',
+                  'The series cover different issuer populations, 2026-12-07'):
+        check('substantive citation repro: ' + value, not citation_parenthetical(value)
+              and 'P-PAREN-LENGTH' in codes(host + '。', par(value)))
+    for value in ('International Monetary Fund, 2026-12-07', 'J.P. Morgan, 2026-07', 'J.P. Morgan，2026年7月',
+                  'S&P Global Ratings, 2026-12-07', '中国人民银行货币政策分析小组，2026年11月',
+                  '国家外汇管理局，2026-12-07', '中国人民银行，2026-12-07', '华泰证券研究所，2026-12-07',
+                  '美联储，2026-12-07', '财政部，2026-12-07', 'J.P. Morgan，2026-07',
+                  'SEC 10-Q, 2026-08-31', '据Bloomberg，2026-12-07', '来源：Wind，2026-12-07',
+                  '见图3', '见表2', '见附录A', '见第3章', '图3', '表2', '同上', '下同'):
+        check('positive citation/pointer: ' + value, citation_parenthetical(value)
+              and 'P-PAREN-LENGTH' not in codes(host + '。', par(value)))
+    check('dated substantive caveat stays visible', 'P-PAREN-LENGTH' in codes(host + '。', par('据IMF，2026-12-07，在我们的假设下此比较不是同口径')))
+    long = par('实质条件' * 8)
+    check('unchanged long parenthetical carried', not delta(long, '\n\n' + long)['events'])
+    check('unchanged aside in changed host carried', 'P-PAREN-LENGTH' not in codes(long, long.replace('趋紧', '仍然趋紧')))
+    before = '## 甲\n\n' + long + '\n\n## 乙\n\n企业现金流保持稳定。'
+    after = '## 甲\n\n' + host + '。\n\n## 乙\n\n企业现金流保持稳定（' + '约束条件' * 8 + '）。'
+    check('equal global counts expose local regression', 'P-PAREN-LENGTH' in codes(before, after))
+    check('opening numeric 3 to 4', 'P-OPEN-NUM' in codes('收入1、2、3亿元。', '收入1、2、3、4亿元。'))
+    check('opening parentheses 1 to 2', 'P-OPEN-PAREN' in codes('收入（一）增长。', '收入（一）（二）增长。'))
+    check('density 2 to 3', 'P-PAREN-DENSITY' in codes('甲（一）与乙（二）增长。', '甲（一）与乙（二）、丙（三）增长。'))
+    check('H10 10 to 11', 'P-H10' in codes('融资增加。' * 10, '融资增加。' * 11))
+    check('heavy numeric 29 to 30', 'P-HEAVY-NUM' in codes('收入' + '、'.join(map(str, range(29))) + '亿元。',
+                                                          '收入' + '、'.join(map(str, range(30))) + '亿元。'))
+    check('optional CJK cap', 'P-PARA-CAP' in codes('收入增长。', '收入增长而现金流下降。', max_para_cjk=5))
+    check('new roadmap opening', 'P-OPEN-STYLE' in codes('现金流下降。', '本文先写收入再写现金流。'))
+    split = '企业收入持续增长。企业现金流保持稳定。'
+    check('split aligned without unmatched', not delta(split, split.replace('。企业现金', '。\n\n企业现金'))['unmatched_regions'])
+    check('merge aligned without unmatched', not delta(split.replace('。企业现金', '。\n\n企业现金'), split)['unmatched_regions'])
+    aside = '（本次比较只覆盖已发行债券而未计入后来新增的发行人）'
+    original = '企业收入持续增长' + aside + '。银行贷款规模扩大。'
+    for reverse in (False, True):
+        parts = ['企业收入持续增长' + aside + '。', '银行贷款规模扩大' + aside + '。']
+        if reverse:
+            parts.reverse()
+        d = delta(original, '\n\n'.join(parts), node='N1')
+        lengths = [e for e in d['events'] if e['code'] == 'P-PAREN-LENGTH']
+        check('split duplicate aside assigned to original host; reversed=' + str(reverse),
+              d['status'] == 'review_required' and len(lengths) == 1 and lengths[0]['change'] == 'introduced'
+              and lengths[0]['after_lines'] == ([[1, 1]] if reverse else [[3, 3]]))
+    check('split original aside carried once', 'P-PAREN-LENGTH' not in codes(original,
+          '企业收入持续增长' + aside + '。\n\n银行贷款规模扩大。'))
+    check('unique moved paragraphs carried', delta('甲公司收入稳健。\n\n乙公司现金充足。', '乙公司现金充足。\n\n甲公司收入稳健。')['status'] == 'clean')
+    d = delta('重复段落。\n\n重复段落。', '重复段落。\n\n重复段落有所变化。')
+    check('duplicate alignment fails visible', d['status'] == 'review_required' and d['unmatched_regions'])
+    d = delta('原有融资渠道。', '完全不同的政策判断。')
+    check('unmatched rewrite fails visible', d['status'] == 'review_required' and d['unmatched_regions'] and d['exit_code'] == 0)
+    ignored = '\n\n| 表 | ' + long + ' |\n\n图1：' + long[:-1] + '\n\n来源：' + long + '\n\n```\n' + long + '\n```\n\n## 附录\n\n' + long
+    check('tables captions notes fences appendix excluded', delta('融资稳定。', '融资稳定。' + ignored)['status'] == 'clean')
+    reversal = '若第1章融资下降则改判，若第2章收入不增就推翻判断。'
+    check('standalone N0 reversal checklist', 'P-LEAD-REVERSAL' in codes('融资趋紧。', reversal, node='N0'))
+    check('single material reversal allowed', 'P-LEAD-REVERSAL' not in codes('融资趋紧。', '若第1章融资下降则改判。', node='N0'))
+    check('one condition referring to two chapters is not a checklist', 'P-LEAD-REVERSAL' not in codes('融资趋紧。',
+          '若第1章与第2章的共同前提失效则改判。', node='N0'))
+    check('chapter before conditional marker', 'P-LEAD-REVERSAL' in codes('融资趋紧。',
+          '第1章若融资下降则改判，第2章若收入不增就推翻判断。', node='N0'))
+    check('detected lead reversal without explicit node', 'P-LEAD-REVERSAL' in codes('# 标题\n\n融资趋紧。\n\n## 章节\n\n正文。', '# 标题\n\n' + reversal + '\n\n## 章节\n\n正文。'))
+    check('worsened existing parenthesis', any(e['code'] == 'P-PAREN-LENGTH' and e['change'] == 'worsened'
+          for e in delta(par('中' * 20), par('中' * 21))['events']))
+    check('same-paragraph replacement exposes new local aside', 'P-PAREN-LENGTH' in codes(
+          par('甲' * 20), par('乙' * 20)))
+    check('duplicate headings cannot silently align', delta('## 相同\n\n甲公司收入稳定。\n\n## 相同\n\n乙公司收入稳定。',
+          '## 相同\n\n甲公司收入增长。\n\n## 相同\n\n乙公司收入稳定。')['unmatched_regions'])
+    d = delta(host + '。', long, node='N1', nodemap={'nodes': {'N1': [1, 1]}})
+    check('schema hashes routes and rendering', d['schema'] == 'ficc.patch_readability.v1' and len(d['before_sha256']) == 64
+          and all(e['route'] == 'host-or-note-review' for e in d['events']) and 'report-only' in render_patch_check(d))
+    import contextlib
+    import tempfile
+    with tempfile.TemporaryDirectory(prefix='voice-nodemap-') as tmp:
+        bp, ap, mp = [os.path.join(tmp, name) for name in ('before.md', 'after.md', 'map.json')]
+        for path in (bp, ap):
+            with open(path, 'w', encoding='utf-8') as stream:
+                stream.write(host + '。')
+        for invalid in ({'before': [1, 2], 'after': {}}, {'before': {}, 'after': []},
+                        {'nodes': {'N1': [True, 2]}}, {'nodes': {'N1': [1, True]}}, {'nodes': []}):
+            with open(mp, 'w', encoding='utf-8') as stream:
+                json.dump(invalid, stream)
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                rc = main(['--patch-check', bp, ap, '--nodemap', mp, '--json'])
+            check('invalid nodemap exits 2 cleanly: ' + repr(invalid), rc == 2
+                  and 'nodemap' in err.getvalue() and 'Traceback' not in err.getvalue())
+    print('patch readability selftest: %d of %d PASS' % (sum(results), len(results)))
+    return all(results)
+
+
 def selftest(letters, clarity=False):
     ok = True
     print('== 规则自检（合成样例：H1/H5/H6 保留硬伤，H2–H4 转语义复核）' if clarity else
@@ -2971,7 +3636,12 @@ def selftest(letters, clarity=False):
     print()
     ok &= selftest_spans()
     print()
+    ok &= selftest_work_words()
+    print()
     ok &= selftest_skeleton()
+    print()
+    ok &= selftest_layer()
+    ok &= selftest_patch_readability()
     print()
     for fn in EXEMPLARS:
         p = os.path.join(CORPUS_DIR, fn)
@@ -3039,13 +3709,39 @@ def main(argv=None):
                     help='print per-paragraph sentences, CJK and number strings (also in --json "paragraphs")')
     ap.add_argument('--max-para-cjk', type=int, metavar='N',
                     help='paragraphs over N CJK characters become review candidates C08-cjk (never hard)')
+    ap.add_argument('--outline', metavar='OUTLINE.md',
+                    help='v4.13, with --clarity: the outline whose 不写成X／不读成X／不等于X fences and 禁写／下游禁改边界 '
+                         'cells are looked for in the text next to a negation (层次线索, 戒语复述候选; report only; '
+                         'default the --names outline)')
+    ap.add_argument('--patch-check', nargs=2, metavar=('BEFORE', 'AFTER'), help='report-only readability delta')
+    ap.add_argument('--node', help='explicit node context (N0 works without a heading)')
+    ap.add_argument('--nodemap', help='assemble node ranges, or {before: map, after: map}')
     ap.add_argument('--selftest', action='store_true', help='exemplars must pass; 2026.02 must be caught')
     ap.add_argument('--baseline', action='store_true', help='recompute author baseline and print it')
     ap.add_argument('--letters', default=DEFAULT_LETTERS, help='monthly-letter collection (txt)')
     ap.add_argument('--extra', nargs='*', default=None,
                     help='extra author texts for --baseline (default: references/corpus/*.md)')
     ap.add_argument('--per-doc', action='store_true', help='with --baseline: print per-document densities')
+    ap.add_argument('--exempt', nargs='+', metavar='WORD', default=[],
+                    help='v4.11: outline working words to let pass (v4.12: in the 工作词待处置 review rows), a T0 decision for a piece with no outline '
+                         '(with --names, a word the name table publishes in its 本篇写法 column passes without this); '
+                         'the words are echoed on stderr and kept in --json as h1_exempt')
     a = ap.parse_args(argv)
+    if a.patch_check:
+        if a.file or (a.max_para_cjk is not None and a.max_para_cjk < 0):
+            ap.error('--patch-check takes two files and a nonnegative paragraph cap')
+        try:
+            before, after = [read(p) for p in a.patch_check]
+            outline = read(a.outline) if a.outline else None
+            nodemap = json.loads(read(a.nodemap)) if a.nodemap else None
+            if nodemap is not None and not isinstance(nodemap, dict):
+                raise ValueError('nodemap must be an object')
+            result = compare_readability(before, after, a.node, outline, nodemap, a.max_para_cjk)
+        except (OSError, ValueError, TypeError) as exc:
+            print('patch-check: %s' % exc, file=sys.stderr)
+            return 2
+        print(json.dumps(result, ensure_ascii=False, indent=2) if a.json else render_patch_check(result))
+        return 0
     if a.selftest:
         return selftest(a.letters, clarity=a.clarity)
     if a.baseline:
@@ -3068,14 +3764,25 @@ def main(argv=None):
             return 2
         outline_text = read(a.names)
         names = parse_names(outline_text, a.names)
+    fence_outline = outline_text                     # v4.13.1: the --names outline unless --outline names another
+    if a.outline:
+        if not os.path.exists(a.outline):
+            print('找不到提纲：%s' % a.outline, file=sys.stderr)
+            return 2
+        fence_outline = read(a.outline)
     r = analyze(read(a.file), os.path.basename(a.file), lecture=a.lecture, names=names, clarity=a.clarity,
-                max_para_cjk=a.max_para_cjk, outline_text=outline_text)
+                max_para_cjk=a.max_para_cjk, outline_text=outline_text, exempt=a.exempt, fence_outline=fence_outline)
+    if a.exempt:  # review RV9/R4: an exemption beyond the name table is visible, never silent
+        r['h1_exempt'] = list(a.exempt)
+        print('voice_check: --exempt lets these outline working words pass: %s (T0 decision; record it in the task trace)'
+              % ' '.join(a.exempt), file=sys.stderr)
     if a.json and a.hazards_only:
+        r.setdefault('h1_exempt', [])
         keys = ('file', 'version', 'hazards', 'hazard_counts', 'hazard_skipped',
                 'clause_histogram', 'names_conditional_count', 'names', 'semantic_reviews', 'paragraph_summary',
-                'scope_spans', 'appendix_refs')
+                'scope_spans', 'appendix_refs', 'h1_exempt')
         if a.clarity:
-            keys += ('mode', 'lead_clues')
+            keys += ('mode', 'lead_clues', 'layer_clues')
         print(json.dumps(dict((k, r[k]) for k in keys), ensure_ascii=False, indent=2))
     elif a.json:
         print(json.dumps(r, ensure_ascii=False, indent=2))
@@ -3086,6 +3793,8 @@ def main(argv=None):
         print(render_hazards(r))
         if r.get('lead_clues'):
             print(render_lead_clues(r))
+        if r.get('layer_clues'):
+            print(render_layer_clues(r))
         if render_appendix_refs(r):
             print(render_appendix_refs(r))
     else:

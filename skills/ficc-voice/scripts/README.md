@@ -7,7 +7,7 @@ FICCVoice 的检查报告。现行写作使用 `--clarity`：H1 内部标签、H
 ## 用法
 
 ```
-python3 scripts/voice_check.py <稿子.md> --clarity [--lecture] [--json] [--names <提纲.md>] [--hazards-only]
+python3 scripts/voice_check.py <稿子.md> --clarity [--lecture] [--json] [--names <提纲.md>] [--exempt 词 …] [--hazards-only] [--outline <提纲.md>]
 python3 scripts/voice_check.py --selftest [--clarity] [--letters 合辑路径]
 python3 scripts/voice_check.py --baseline --extra <作者文本…> [--letters 合辑路径] [--per-doc]
 ```
@@ -17,6 +17,7 @@ python3 scripts/voice_check.py --baseline --extra <作者文本…> [--letters �
 - `--lecture`：讲课档。报告头标注；硬伤规则不变；「我」与括号两行不打任何标记。
 - `--json`：同样内容的机器可读输出（`hard`、`metrics`、`over_p90_count`、`exit_code` 等字段；第四版另有 `hazards`、`hazard_counts`、`hazard_skipped`、`clause_histogram`、`names_conditional_count`、`names`，见“隐患清单（第四版）”）。清晰模式新增 `mode: "clarity"`。4.5起两种模式都带 `density_hits`：`{"bushi": [{"line": 行号, "quote": 原句}], "coda": [...]}`，逐条列“不是……而是”（bushi）和“段末升华”（coda）两行的命中，条数等于这两行的原始次数，见“密度记录与两项风格清理”。`semantic_reviews` 沿用硬伤项的行号、代码、说明、原句字段：清晰模式里放 H2–H4 和 H7，H2–H4 不再出现在 `hard`；4.3 起默认模式也带这个字段，只放 H7。H7 另有 `trigger`、`pair_line`、`pair_end_line`，A 有 `length`、`overlap`，B 有 `ratio`、`contained`、`opening`、`matched`、`matched_sentence`、`echo_count`。
 - `--names <提纲.md>`：读提纲名字表的“不许用”一栏，逐处报正文和标题里的禁用说法（隐患清单第九类）；提纲文件不存在时退出码 2。
+- `--outline <提纲.md>`（4.13，2026-12-06）：配合 `--clarity`，取提纲里“不写成X／不读成X／不等于X”的X与禁写、下游禁改边界栏的值（≥4字；4.13.1起不给 `--outline` 时用 `--names` 的提纲），报正文里含X又带否定词（不是、不等于、不说明、不排、不写）的句子，记入“层次线索”一块的戒语复述候选；只报，不改退出码；文件不存在时退出码 2。“层次线索”另报一句三个以上括号、段首句只排文（分写、先……再写／讲／看，4.13.1）、段首句以器具词（份额、口径、分母、规矩、本文、下文、本节、我们自数）起头，`--json` 字段 `layer_clues`。
 - `--hazards-only`：只打印复核候选，供写手改稿时反复跑；默认列 H7 候选和原隐患清单，配合 `--clarity` 时也列 H2–H4 的语义复核候选。退出码仍由当前模式的硬伤决定。
 - `--letters` 默认 `~/ficc-letters/letters.txt`。
 
@@ -34,8 +35,11 @@ python3 scripts/voice_check.py --baseline --extra <作者文本…> [--letters �
 | H6 | 正文行里的全角分号“；” | 硬伤 | FICCVoice.md V07：正文禁用分号，改成多个短句，表格与真清单例外（用户2026-10-17裁定） |
 | H7 | 跨段重复（4.3）：A 两段逐字重合 ≥20 个汉字和数字；B 不少于 3 个段首复述同一前段 | 语义复核候选（默认模式也是） | FICCVoice.md C23 检查项，C04、C20；再提要多带一层，见 C07 |
 | H9 | 名词化的看法（4.4，4.5收窄）：读法、解读、视角、判别读数、推断加强、判断…加强、占上风、站在…一边 | 语义复核候选（只在`--clarity`下算，默认模式不报） | FICCVoice.md V57（用户2026-10-21裁定保留） |
+| 工作词待处置 | 正文、表格格子与附录里的提纲工作词（4.12；4.11时归H1） | 复核行，两种模式都一样：交付前必须处置，不改退出码 | 用户2026-12-05裁定：事前说明为主，事后检查默认只报 |
 
 H1–H6 的字面匹配方法没有改变。默认模式把 H1–H6 都记为硬伤，H7 两种模式都只进 `semantic_reviews`；现行清晰模式只把 H1/H5/H6 记入 `hard`，H2–H4、H7、H9 记入 `semantic_reviews`。4.7（2026-11-21用户决定）起H10（超十句）两种模式都只是复核提示，不再是硬伤；一段≥30个数字串另记`重段待处置`，也只进 `semantic_reviews`、不改退出码，但交付前必须处置（见文末“D8 Wave 1”一节）。实际路线图也会保留为候选，由人依据 FICCVoice.md C01 判断；脚本不会把候选自动认定为正确。核读与处置见 FICCVoice.md §4.1（V37–V40）及 `references/clarity-acceptance.md`。
+
+**提纲工作词**（4.11，2026-12-04，FICCVoice第一次升级P4认词；4.12，2026-12-05，用户裁定“事前说明为主，事后检查默认只报”后改为复核行）：认 根判断、主判断、开篇第N问、问题卡、写全处、回指、段行、限栏、摘要层、旧稿，表格格子与附录里也认。一行一条`工作词待处置`，`--json`在`semantic_reviews`里，`words`列出这行的词，文本报告另起一行标签列出；交付前必须处置（换成名字表的本篇写法，或用白话说清指什么），不改退出码。同一行里的【S12】、[src:、文件名或行号标记照旧是H1硬伤。名字表“本篇写法”一栏定为发表用词的不算（`--names`）；没有提纲时由T0决定用`--exempt 词…`放行，放行的词打到stderr并记入`--json`的`h1_exempt`，要写进任务trace。“留表”不在内：信贷稿里它是“留在表内”的金融词。内联席的标签门（`inline-seat/inline_common.py`的`DEFAULT_LABELS`）是同一张词表的孪生，改一处要改两处；回贴时这些词只记候选、不拒收。写手动笔前就拿到这张词表：`outline_slice.py work-words`列出本提纲里出现的工作词，pack_node把同一张表写进每个内联包的第5块。
 
 **H1**：`【S数字`（含 `【S12】`、`【S3, S5】`）、`〔S数字〕`、`[src:`（不分大小写）；〔〕里出现文件名（.md .txt .py .json .csv .pdf .docx 等常见扩展名）、路径（`~/`、`./`、`/Users/`）或行号标记（三位以上的 `L120`、区间 `L12-L30`、`#L5`、`：L12`、`第 3 行`）。不算：〔九节〕〔2018.11〕〔L14、L16〕（讲义线名）〔来源：2025 年 4 月份月报〕，两份指引自己就这样注出处。
 
@@ -285,11 +289,16 @@ python3 scripts/xref_check.py [--root 技能目录] [--cards 卡片目录] --sel
 ```
 python3 scripts/outline_slice.py nodes 提纲 [--check] [--closes]   # 编号、深度、标题；--check：有节点块缺**主旨**行或编号重复，返回2并点名；--closes（含--check）：核收尾：行，六种结果见下
 python3 scripts/outline_slice.py node 提纲 N3.1 N3.2        # 这些节点块的原文，按文中顺序
+python3 scripts/outline_slice.py pack 提纲 N3.1 N3.2        # 1.10.0：写手切片，节点块照node，每条顶层段行段k前加一行座次“段k｜担：“…”｜接前：…｜守不写：…〔守不念〕｜入注：锚点→去处”（都从提纲既有栏派生），消歧·禁写、下游禁改边界带〔守不念〕；图行据栏的“不能怎样读”是给读者的，进图注，不标不进守不写（1.10.1）
 python3 scripts/outline_slice.py chain 提纲 N3.2 N3.3 [--path [N]]   # 上级链：根在前，含N0，不含所传节点；默认是位置卡（1.6.0，见文末）：直接父节点全录，隔代只留N0的主旨（去掉“因”），前后兄弟各一行；--path写在编号之后
 python3 scripts/outline_slice.py names 提纲 --ids N3 N3.1   # 名字表表头加这些节点块用到的行（--text 文件 改按文件正文筛）
 python3 scripts/outline_slice.py skeleton 提纲 [N3 N3.1]    # 缩进骨架：标题、判断、分担、段0、段k与下一层段k.j的论点句（1.6.0）
 python3 scripts/outline_slice.py check-0to1 提纲 [--sources 名=路径 …] [--for-nodes N3.2 N3.3]   # 动笔前的硬闸；--for-nodes写在提纲之后，只给1.6.0以前的旧提纲用，见文末
 python3 scripts/outline_slice.py view 提纲                  # 简版视图：每个节点的标题行与〔标题〕、**主旨**、任务：、顺序：、关系：、收尾：行
+python3 scripts/outline_slice.py work-words 提纲 [--line]   # 1.8.0（2026-12-05，事前说明）：本提纲里出现的工作词（H1_WORK_WORDS各式、第N问与开篇第N问、挨着问题提示词的Qk），每个词后面是名字表里点名或禁用它的那一行的本篇写法，没有就写“no published form: say it in plain words”；落在本篇写法词条里的不算；--line打pack_node写进第5块的那一行；一个都没有就不打，退出0
+python3 scripts/outline_slice.py claims 提纲                # 1.7.0（升级P3）：一、二级节点的主旨连同因与限、全部M行“用：”固定写法、问题卡的门槛／分母／窗口格；交标题级反驳席的提纲读（dispatch-notes 5第5条、6第4条）
+# check-0to1 自1.10.0（分形层次会商D2、D4、D5）再加三道只警告的线，不改退出码：Z-SEAT?（分担要素不是本节点主旨判断栏的逐字子串；段k.j的接前没有承段k“…”引文，或引文不是段k判断栏的子串，或引了别的段）、Z-FENCE?（段行接前栏里有不读成、不写成、不等于、不是……而是、不与……并读一类戒语）、Z-OPEN?（段0讲本节怎么写：分写、先……再写／讲／看）；段k.j接前的新写法承段k“…”与旧写法段k·解说、承段k都照认。1.10.1：N0的分担要素可引主旨因栏；N0顶层段行接前读作解说报Z-SEAT?；入注去处写附录而树上没有该附录节点时不算主人，原有Z-FACT照报，另报Z-FACT?点名缺的节点
+# check-0to1 自1.7.0（升级P4）另有三道只警告的线，不改退出码：Z-PARAQ?（一个段行答两个以上开工问，或同挂“答Qk”与全篇改判条件）、Z-FIGNAME?（名字表里以表或图结尾、三字以上的名字在配图表里没有行；资产负债表、蓝图一类陈述或动词结尾不算）、Z-WORD?（第N问、Qk、根判断、主判断出现在会照写进正文的主旨、段行、M行里）
 python3 scripts/outline_slice.py --self-test
 ```
 
@@ -397,17 +406,18 @@ python3 scripts/findings_map.py --selftest
 
 本包未收录这组脚本：内联席绑在作者自己的模型路由和dynamic-workflow的适配器上（见`references/dispatch-notes.md`第7节），公开包里的写作接力用ficc-writer卡。
 
-# inline_guards.py (1.3.2, 2026-11-21: W1, W1b and the W4b review fixes; 1.3.0 the D8 0→1 draft)
+# inline_guards.py (1.4.0, 2026-12-04: W1, W1b and W4b review fixes; 1.3.0 the D8 0→1 draft; 1.4.0 tension, scan --base-issues)
 
 Deterministic fact guards for the ficc-voice writers, above all the tool-less inline seat. What a script can settle before a call is settled here; every load-bearing clause a writer returns is checked against the frozen fact source before it is published or travels on as a trace line. Standard library only; number tokens come from number_set_diff.py beside it. Full usage: `inline_guards.py --help`.
 
 ```
-python3 scripts/inline_guards.py scan BASE [--doc FULL_BASE] [--names OUTLINE] [--must-subject TEXT ...] [--json] [--out FILE]
+python3 scripts/inline_guards.py scan BASE [--doc FULL_BASE] [--names OUTLINE] [--must-subject TEXT ...] [--json] [--out FILE] [--base-issues <配置目录>/_base-issues.md]
+python3 scripts/inline_guards.py tension BASE [--json]   # 1.4.0（升级P1）：跨处张力组，移植自1120VoiceJudge的d5，按标题分节点
 python3 scripts/inline_guards.py lint FINDINGS [--draft FROZEN_DRAFT] [--base B] [--node N] [--mode refuse|warn] [--questions tieout-questions.jsonl]
 python3 scripts/inline_guards.py recompute (--sentence S | --file F) [--context C] [--profile draft|rewrite] [--base B]
 python3 scripts/inline_guards.py verify --base B --body NEW [--think THINK] [--profile draft|rewrite] [--doc FULL_BASE] [--sources C] [--names OUTLINE] [--candidates-out must-tieout-candidates.jsonl] [--relocation] [--json]
 python3 scripts/inline_guards.py release-trace ACCEPTANCE_JSON [--line TEXT ... | --all]
-python3 scripts/inline_guards.py --selftest      # 82 cases
+python3 scripts/inline_guards.py --selftest      # 116 cases
 ```
 
 - `scan`: per base sentence, its number tokens, qualifier and assumption markers (我们假定), arithmetic status (closed, unclosed → `recompute_needed`, not_formula) and the holder of each number-bearing clause (own subject, carried-over subject, cross-base binding, else `keep_subjectless`). pack_node turns these into the G rows of == 4a ==.
@@ -484,7 +494,7 @@ python3 scripts/inline_guards.py --selftest      # 82 cases
   - `rule_sections` (`{"file": "FICCVoice.md"}`, optional `duties`) builds the rule prefix from FICCVoice.md sections by duty (`RULE_DUTIES`): a leaf reads FICCVoice.md §0, §2, §3.1, §3.2 and §4, a leaf with a 段0 row (`leaf_open`, 2026-12-03) adds FICCVoice.md §1.2, a lead node adds FICCVoice.md §1, and a patch reads FICCVoice.md §0, §3.1, §3.2 and §4. Lead is N0, a parent with its own opening, or a leaf its chain's 收尾 line assigns. The prefix is shared within a duty.
   - Hard refusals, pack exit 2: a missing or empty rule section, a rule-section heading that appears twice, a missing or empty excerpt in a legacy `rule_excerpts` list, a living body leaf with no resolved 写全 fact, and an unresolvable fact anchor. apply refuses a stale tree (`tree_rev`, else `node_sha256`; exit 2), verifies against C plus the frozen derivations in both refuse and warn modes, and makes U5a (net CJK growth ≤ 0) hard on every attempt.
   - Since W3a (2026-11-21) the `inline_common.py` defaults are `rule_sections: true` (= `{"file": "FICCVoice.md"}`), `rule_excerpts: []` and `patch_rule_excerpts: []`, so a config without `rule_sections` slices FICCVoice.md by duty. A config that lists its own `rule_excerpts`/`patch_rule_excerpts` and leaves `rule_sections` out keeps the excerpt path; `false` or `null` turns sections off, and an empty excerpt list then refuses the pack (no rule-less prefix).
-- `outline_slice.py check-0to1` before relay step ③ runs as a one-pass maintain loop (references/dispatch-notes.md §6): after the relate pass, check; hard lines and open 安放异议 go to one outliner maintain pass; check again. For a seat without tools (a foreign engine) the host runs the check and pastes the raw lines into its next packet.
+- `outline_slice.py check-0to1` before relay step ③ runs as a one-pass maintain loop (references/dispatch-notes.md §6): after the relate pass, check; hard lines, open 安放异议 and every Z-WORD? line go to one outliner maintain pass (a Z-PARAQ? or Z-FIGNAME? line too when T0 sends it on, 2026-12-04); check again. For a seat without tools (a foreign engine) the host runs the check and pastes the raw lines into its next packet.
 
 # Lead-as-map changes to the scripts above (2026-11-26, panel ruling: FICCVoice.md C03, FICCOutline.md O08, O10, O76, O84)
 Every new check below reports only: none sets a new number, none reads prompt words for meaning, and the warnings and clues never change an exit code. The hard additions sit inside existing hard codes (Z-Q, Z-PARA).
@@ -567,3 +577,46 @@ An outline can now plan the paragraphs of one section as two levels: 段0 opens 
 - `voice_check.py` 4.10.1: 括注过长过密 leaves out a bracket of at most 20 Chinese characters that gives a source or a pointer (`据HSBC，11月23日`, `2026-09-30`, `见1.1`), so V27 sources are not counted as notes.
 - Self-tests: `outline_slice.py` Y8, Y9 and Y11–Y17 (146 checks), inline-seat `layer` (25 checks in `pack`, 225 in `all`), `voice_check.py --selftest` 骨架与注解线索.
 - Rollback: reinstall the previous release.
+
+# Fractal-layer changes to the scripts above (2026-12-06, panel D2, D4, D5, D6)
+- `outline_slice.py` 1.10.0 (as amended by 1.10.1), `pack OUTLINE ID …`: the writer's slice. The node blocks as `node` prints them, after one comment line, with a seat line before every top row 段k (k ≥ 1): `段k｜担：“<分担 element(s) mapped to 段k; on a parent, those of the child ids the row names>”｜接前：<the row's 接前>｜守不写：<fences>〔守不念〕｜入注：<anchor→destination, …>` (无 where the outline gives none). 守不写 = the 禁写 of the 消歧 rows whose anchor the row cites, the node's own 下游禁改边界, then the 禁写 of 消歧 rows no row cites. `〔守不念〕` (kept by the writer, never recited to the reader) also follows every 消歧 禁写 cell and the 下游禁改边界 cell. A figure row's 不能怎样读 is the reader's, for its figure note: it is never marked and never in 守不写 (1.10.1; 1.10.0 marked the fence clauses of a figure 据 cell and put them in 守不写). Library `pack_block(lines)`, the one function `pack` and pack_node use. Only the first physical line of a row is marked (a 禁写 on a continuation line is not).
+- `check-0to1`, gate i, warnings only (exit code unchanged): Z-SEAT? (a 分担 element not a verbatim part of the node's 主旨 判断 cell, the text before the first ｜, whitespace and width aside; a 段k.j 接前 with no `承段k“…”` quote, a quote of another row, or a quote not in 段k's 判断 cell), Z-FENCE? (fence wording in any 段 row's 接前, quotes aside; the node's 下游禁改边界 is the right home and is not read), Z-OPEN? (a 段0 row holding 分写 or 先……再写／讲／看…). `names_para` reads `承段k“…”` as naming 段k, so the new form passes the first-段k.j check; the old forms still read.
+- `inline-seat/pack_node.py` (B2): in living mode A1 is `pack_block` of the node block, and block 5 explains the seat line and the mark when A1 has either. An `入注` fact is resolved like 写全 (unresolvable: a note, stays a pointer) and printed in one C block per destination, `--- C 注：写进 <去处>，不进正文 ---`, with a block 5 line to write it into that note and `<unit>.notes.tsv`; the excerpts stay out of facts-sources.md and the G scan, so a number only they hold is no body number. A body leaf whose facts are all `入注` packs. pack.json `note_facts`, `seat_lines`. An `outline_slice.py` older than 1.10.0 still packs legacy mode; living mode refuses (exit 2).
+- `voice_check.py` 4.13, `--clarity` only, never the exit code: the 层次线索 block (JSON `layer_clues`): 一句多括号 (three or more outermost brackets in one sentence; two is the approved 10-13 form), 段首器具主语 (a paragraph's first sentence opening on 份额, 口径, 分母, 规矩, 本文, 下文, 本节, 我们自数), and with `--outline OUTLINE.md` 戒语复述候选 (a sentence holding the X of the outline's 不写成X／不读成X／不等于X, four characters or more, next to 不是, 不等于, 不说明, 不排 or 不写).
+- FX1 review fixes (2026-12-06; outline_slice 1.10.1, voice_check 4.13.1): `pack` no longer marks a figure row's 不能怎样读 or puts it in 守不写 (it is the reader's, for the figure note); Z-SEAT? reads N0's 判断 plus 因 and warns on an N0 top row whose 接前 reads 解说; an 入注 naming the appendix owns its fact only when the tree has that appendix node (else the Z-FACT errors stand, and Z-FACT? names the node). voice_check's 戒语 list also reads 禁写 and 下游禁改边界 cells and defaults to the `--names` outline; 层次线索 adds 段首分写. Inline seat: the writer returns each note entry in 回执 as `注：<去处>｜<文字>｜<出处锚点>`; `apply_node.py` writes `<drafts>/<node>.notes.tsv` (destination, text, anchor) at publish, check.json `note_rows`, a warning when packed 入注 facts get no note line; pack_node's block 5 carries S14's display rules when the node has a 段k.j row.
+- FX2 re-read fixes (2026-12-06; voice_check 4.13.1 amended): `apply_node.py` parses the 回执 note lines with the attempt, stages them as `attempt-K/notes.tsv` and publishes `<drafts>/<node>.notes.tsv` inside the node lock before acceptance (acceptance `notes_tsv`, `note_rows`, `notes_sha256`; the note warnings now reach acceptance too). A publication with no note line removes an earlier `notes.tsv` after copying it to `attempt-K/notes.superseded.tsv`, so a republish leaves no stale note and two interleaved publications end with acceptance and notes of the same run. Entries listed as sub-bullets under a `注：` line are read like top-level ones, a malformed one is a named warning, and fewer note lines than packed 入注 facts warn. pack_node fills the template's new 回执 line `写法：<id>` with the forms of `references/unfolding-patterns.md` (id, Chinese and English name, U forms first; pack.json `writing_menu`), so the writer seat picks from the menu without reading a file. voice_check's 段首分写 fires only on the text's own layout: 分写, 先……再 with a layout verb (写, 讲, 说, 看, 谈, 论, 交代, 介绍, 分析, 展开) or 先……再 after a text subject (本文, 本节, 本章, 下面, 下文, 以下); content such as “资金先流入货币基金，再转向银行理财” no longer fires.
+- Self-tests: `outline_slice.py` S1–S9 (164 checks since 1.10.1; the fixtures written before 1.10.0 run through `pre110`, which drops the three gate-i codes so their assertions keep testing the gates they were written for), inline-seat `b2` (also in `pack` and `all`; 252 in `all` since FX1) and `fx2` (6 checks, also in `all`; 258 in `all` since FX2), `voice_check.py --selftest` 层次线索.
+- Rollback: reinstall the previous release.
+
+# figure_notes.py（2026-12-04）
+
+Sets figure and table titles and notes apart from the body text in a finished docx (references/format-and-maintenance.md). `--help` is the module docstring; `--selftest` checks it.
+
+# docx_math.py（2026-12-04）
+
+Turns formulas a docx shows as raw TeX into Word equations, which Google Docs imports (docx files built without pandoc). `--check` counts them; `--selftest` checks the script.
+
+
+# voice_check.py --patch-check (report-only)
+
+`python3 voice_check.py --patch-check BEFORE AFTER [--json] [--outline OUTLINE] [--node N0] [--nodemap MAP] [--max-para-cjk N]`
+
+The pure `parenthetical_spans(text)` parser returns outermost balanced ASCII/full-width pairs with delimiter-inclusive offsets and delimiter-exclusive `raw_length`, `non_ws_length`, and `cjk_length`. It has no span ceiling. Citation/pointer exclusions require a whole citation or pointer; dates and source names do not exempt substantive assumptions or comparability caveats. Ordinary clarity retains its >30 CJK long-parenthetical threshold.
+
+Patch metrics apply to body paragraphs, excluding tables, images, captions, code fences, source/note lines and auxiliary appendix branches:
+
+- `P-PAREN-LENGTH`: a new or longer substantive aside with >=20 non-whitespace interior characters.
+- `P-PAREN-DENSITY`: >=3 qualifying asides in one paragraph, excluding citations/pointers.
+- `P-OPEN-NUM`, `P-OPEN-PAREN`, `P-OPEN-STYLE`: paragraph first sentence with >=4 numeric strings, >=2 outer parentheses (citations included), or a source/roadmap opening.
+- `P-H10`, `P-HEAVY-NUM`, `P-PARA-CAP`: >10 sentences, >=30 numeric strings, or >N CJK characters when a cap is supplied. Sentences and numeric strings use the ordinary paragraph-statistics definitions.
+- `P-LEAD-REVERSAL`: N0 contains conditional reversal patterns linked to >=2 distinct chapters; one material reversal condition is allowed. Explicit `--node N0` works without H2 headings.
+
+`readability_profile`, `compare_readability`, and `render_patch_check` are pure functions. Heading/node anchors, unique unchanged paragraphs and paragraph/sentence content align changed regions, including splits/merges. Metrics compare local contributors, never document totals. Unchanged warnings are carried; ambiguous duplicate paragraphs/headings and unmatched additions/removals require review. Heuristic alignment is not a semantic acceptance decision. `--outline` supplies node-title anchors; `--nodemap` accepts assemble's `{"nodes":{"N0":[start,end]}}` with inclusive physical lines, or `{"before":MAP,"after":MAP}` for differing line layouts.
+
+JSON schema `ficc.patch_readability.v1`: `schema`, `before_sha256`, `after_sha256`, `status` (`clean`/`review_required`), `events`, `unmatched_regions`, `exit_code:0`. Events contain `code`, `change` (`introduced`/`worsened`), `node`, `before_lines`/`after_lines` (lists of inclusive ranges), `metric` (`before`, `after`, `threshold`), `excerpt`, and `route:"host-or-note-review"`. Both statuses exit 0; invocation/file errors exit 2. V39 dispositions remain host rewrite, authorized note relocation or reasoned retention.
+
+When a frozen before draft exists, `apply_node.py` writes `patch-readability.json` beside the staged checks. Its path and current `readability_review` summary (status, event/unmatched counts, codes and hashes), plus `layer_clues` and `lead_clues` counts, reach `check.json` and the authoritative acceptance record. Hashes bind the compared text (source marks removed from before; after is staged body including its provenance comment). Replacements supersede the current summary while earlier attempt artifacts remain. `run_nodes.py` surfaces review status after successful apply, including supplied-answer runs; it neither retries nor escalates because of readability events.
+
+N0 patch packets retain read-only reader-purpose context and anchored `@brief:Lx` excerpts when `sources.brief` is configured. Patch bounds stay unchanged. S14 cues admit grounds/mechanism/condition/case only; basis reconciliation belongs in a note with the decision boundary retained by the host. A readable fix needing wider scope is returned with the host rewrite (`writer draft`) or note destination in the receipt.
+
+Tests: `inline-seat/selftest.py readability` exercises context packing, publication, CLI parity and replacement. `inline-seat/selftest.py offline` runs every fixture/mock group except F1's eight loopback HTTP/credential-transport checks. `all` retains the full suite, including F1; use it only where loopback transport is permitted. Voice, outline and guard selftests include the boundary and adversarial fixtures inline, without task-directory dependencies. The monthly corpus comparison can be explicitly skipped with `voice_check.py --selftest [--clarity] --letters <nonexistent-local-path>`; author exemplars still run.

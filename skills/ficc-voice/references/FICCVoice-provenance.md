@@ -99,3 +99,11 @@ Development record kept by the author; not included in the public release.
 ## 41 2026-11-25 导语改为读者的全文地图：C03重写，I7、C02、C04、C06、C23与§4.2随改
 
 ## 42 2026-11-26 导语写法菜单：C03加选排法一款，C23加对照骨架
+
+## 43 2026-12-05 事前为主（FC82）与规则文件英文化（FC83）
+
+## 44 2026-12-05 可选方案菜单，火花长期收集（FC84）
+
+## 45 2026-12-06 分形层次结构第三次装入：同级资格、从属附着、句子去处各一处归口（FC87，会商定案）
+
+## 46 2026-12-07 Approved prose and handoff refinement (FC38 / A-01)

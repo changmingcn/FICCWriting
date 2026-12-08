@@ -1,6 +1,6 @@
 # Lead patterns
 
-The menu of ways to write the lead (user, 2026-11-26: give more ways up front and let the model choose). When the outline seat builds N0 it picks one pattern by the sections' **Fit** lines, or combines two, and writes `- 排法：P<n>（理由：…）` (FICCOutline.md O76). The writer's N0 pack carries `## 选择与混用` (choosing and combining) and the chosen sections; the writer writes each paragraph to the skeleton (FICCVoice.md C03), and C23 checks against the skeleton. The example sentences are copied word for word from the author's originals. Short source names: exemplars.md = references/exemplars.md (which model text, `范本`, and which paragraph); nine-sections.md = references/corpus/nine-sections.md (full text of “九节”, which line); a few examples quote an unpublished lecture of the author; this release leaves them out and keeps their function labels. Items marked “AI draft” serve only as references or common faults; they are not model texts. What is borrowed from the examples is the arrangement and the sentence pattern; their judgments, figures and the author's experiences are not carried into the new draft (the note in exemplars.md).
+The menu of ways to write the lead (user, 2026-11-26: give more ways up front and let the model choose). When the outline seat builds N0 it picks one pattern by the sections' **Fit** lines, or combines two, and writes `- 排法：P<n>（理由：…）` (FICCOutline.md O76). The writer's N0 pack carries `## 选择与混用` (choosing and combining) and the chosen sections; the writer writes each paragraph to the skeleton (FICCVoice.md C03), and C23 checks against the skeleton. The example sentences are copied word for word from the author's originals. Short source names: exemplars.md = references/exemplars.md (which model text and which paragraph); nine-sections.md = references/corpus/nine-sections.md (full text of “九节”, which line); a few examples quote an unpublished lecture of the author; this release leaves them out and keeps their function labels. Items marked “AI draft” serve only as references or common faults; they are not model texts. What is borrowed from the examples is the arrangement and the sentence pattern; their judgments, figures and the author's experiences are not carried into the new draft (the note in exemplars.md).
 
 ## 选择与混用
 
@@ -27,13 +27,13 @@ Paragraph 4: The parts' roles. In the chain's order state the use of each part, 
 Paragraph 5: Unseen, and what would change the answer. The link still not visible through the lens; which reading, if it appears, would change the answer (such as signs that the money on the sidelines is running out), written down to the reading and the time. [unseen and what would change the answer]
 
 **Examples (author's original)**
-- Paragraph 1, entry: “某天早晨，交易台报出了一个不同寻常的价格：基差交易策略的预期收益突然开始攀升了，由以往的1.0%升至1.2%，意味着加20倍杠杆之后你的策略可以有24%的收益，怎么做？”（exemplars.md 范本一第2段）
-- Paragraph 1, closing question: “但是老手交易员很可能会一把拦住这位新手，转而多方打听：究竟发生了什么，才使得市场出现如此诡异的价格？”（exemplars.md 范本一第2段）
-- Paragraph 2, exposing the trap: “这个诱人价格，是否源于某个倒霉蛋因流动性头寸管理不善，刚刚被券商强制平仓抛出的头寸？”（exemplars.md 范本一第3段）
-- Paragraph 2, wrapping up: “就这样，看似诱人的市场机会，竟然是一个令人损失惨重的陷阱。”（exemplars.md 范本一第4段）
-- Paragraph 2, the lens: “所以说，决定中性策略（尤其是高杠杆策略）生死存亡的关键，未必是高明的模型和算法。真正起决定作用的是市场生态”（exemplars.md 范本一第5段）
-- Paragraph 2, end: the lens brought onto the whole piece: “刚才的例子说明了中性策略运作的核心逻辑——理解市场的流动性生态，往往比精进交易算法更为重要。”（nine-sections.md 第17行，（二）首段）
-- Paragraph 5, where to look for what would change the answer: “但是只要场边不缺资金，一旦出现扰动，那些观望者将蜂拥而至，迅速填平因流动性踩踏而形成的价格洼地。”（exemplars.md 范本一第6段）
+- Paragraph 1, entry: “某天早晨，交易台报出了一个不同寻常的价格：基差交易策略的预期收益突然开始攀升了，由以往的1.0%升至1.2%，意味着加20倍杠杆之后你的策略可以有24%的收益，怎么做？”（exemplars.md 1 (model text 1), paragraph 2）
+- Paragraph 1, closing question: “但是老手交易员很可能会一把拦住这位新手，转而多方打听：究竟发生了什么，才使得市场出现如此诡异的价格？”（exemplars.md 1 (model text 1), paragraph 2）
+- Paragraph 2, exposing the trap: “这个诱人价格，是否源于某个倒霉蛋因流动性头寸管理不善，刚刚被券商强制平仓抛出的头寸？”（exemplars.md 1 (model text 1), paragraph 3）
+- Paragraph 2, wrapping up: “就这样，看似诱人的市场机会，竟然是一个令人损失惨重的陷阱。”（exemplars.md 1 (model text 1), paragraph 4）
+- Paragraph 2, the lens: “所以说，决定中性策略（尤其是高杠杆策略）生死存亡的关键，未必是高明的模型和算法。真正起决定作用的是市场生态”（exemplars.md 1 (model text 1), paragraph 5）
+- Paragraph 2, end: the lens brought onto the whole piece: “刚才的例子说明了中性策略运作的核心逻辑——理解市场的流动性生态，往往比精进交易算法更为重要。”（nine-sections.md line 17, section （二）, first paragraph）
+- Paragraph 5, where to look for what would change the answer: “但是只要场边不缺资金，一旦出现扰动，那些观望者将蜂拥而至，迅速填平因流动性踩踏而形成的价格洼地。”（exemplars.md 1 (model text 1), paragraph 6）
 - Note: in the original the lens comes out only in paragraph 5 (the upper structure of “九节” does not follow the current rules). In this pattern the scene is pressed into paragraph 1, and the trap, the lens and this question's answer merge into paragraph 2.
 
 **Common faults**
@@ -56,12 +56,12 @@ Paragraph 4: The parts' roles. In the chain's order state the use of each part, 
 Paragraph 5: Unseen, and what would change the answer. The link still not visible in the framework; what the first-ranked reading that would change the answer is, and when it is published. [unseen and what would change the answer]
 
 **Examples (author's original)**
-- Paragraph 1, a framework the author set up: “在每次市场下跌的时候，被我们认为最聪明、投资能力最强的市场参与者，也就是机构投资者，表现似乎是非常愚蠢的。”（nine-sections.md 第111行，（六）散户的动物精神）
-- Paragraph 1, the role in the framework: “那么，是哪些擎天白玉柱架海紫金梁，力挽狂澜在危急时刻大力接盘买入？是我们最瞧不起的散户。”（nine-sections.md 第113行）
-- Paragraph 1, whom it hurts and how badly: “对居民资产负债表的盘剥是最残忍、后患最可怕的灾难，我们身边有很多例子，就不赘述了。”（nine-sections.md 第139行）
-- Paragraph 1, end: brought down to this piece's question: “散户这种状态能持续多久？或者说得更直白一点，什么时候散户炒股的资金会花完、接不上？”（nine-sections.md 第133行）
-- Paragraph 2, the main reason from another angle: “我们当然可以从社会现象去解释，包括自媒体泛滥、Z世代20多岁年轻人的心态等等。但我想从另一个角度解释：美国居民资产负债表现在所面临的问题。”（nine-sections.md 第119行）
-- Paragraph 5, unseen: “这种情况使得预判散户资金耗尽的时点不会那么容易。现在最多只能做一些事后跟踪。”（nine-sections.md 第135行）
+- Paragraph 1, a framework the author set up: “在每次市场下跌的时候，被我们认为最聪明、投资能力最强的市场参与者，也就是机构投资者，表现似乎是非常愚蠢的。”（nine-sections.md line 111, section （六）散户的动物精神）
+- Paragraph 1, the role in the framework: “那么，是哪些擎天白玉柱架海紫金梁，力挽狂澜在危急时刻大力接盘买入？是我们最瞧不起的散户。”（nine-sections.md line 113）
+- Paragraph 1, whom it hurts and how badly: “对居民资产负债表的盘剥是最残忍、后患最可怕的灾难，我们身边有很多例子，就不赘述了。”（nine-sections.md line 139）
+- Paragraph 1, end: brought down to this piece's question: “散户这种状态能持续多久？或者说得更直白一点，什么时候散户炒股的资金会花完、接不上？”（nine-sections.md line 133）
+- Paragraph 2, the main reason from another angle: “我们当然可以从社会现象去解释，包括自媒体泛滥、Z世代20多岁年轻人的心态等等。但我想从另一个角度解释：美国居民资产负债表现在所面临的问题。”（nine-sections.md line 119）
+- Paragraph 5, unseen: “这种情况使得预判散户资金耗尽的时点不会那么容易。现在最多只能做一些事后跟踪。”（nine-sections.md line 135）
 - Reference (AI draft, E3d): the first paragraph of the lead of “1025散户”, version of 25 November, enters from the retail framework of “九节”, and its last sentence lists three questions (the author's draft, line 5).
 
 **Common faults**
@@ -84,11 +84,11 @@ Paragraph 4: The parts' roles. In the chain's order, which stretch of the chain 
 Paragraph 5: Unseen, and what would change the answer. The link on the chain still not visible; which readings would move the place that is tight or change the answer, written down to the reading and the time. [unseen and what would change the answer]
 
 **Examples (author's original)**
-- Paragraph 1, one chain written through to the closed loop (“九节” section 2, the mutual lift in US equities): “当一个个故事指向美股无以伦比的投资价值后，大量场外配置型资金——比如退休金、保险公司，甚至欧洲、日本的资金，被吸引着进场。他们往往以大类资产配置的姿态购买大盘指数。这样又替中性策略提供了期指流动性，从而完成了闭环。”（nine-sections.md 第21行）
-- Paragraph 1, pointing out the core link: “显然，这个机制的核心是中性策略被保护的很好，作为流动性从期指、债券等市场向个股、公司债、期权等市场传递的中枢，能够源源不断的发挥作用。”（nine-sections.md 第23行）
-- Paragraph 1, where the chain connects: “所以这个血包通过货币基金直接接入美元金融体系的两条外围环绕大血管，亦即券商和离岸美元。”（nine-sections.md 第59行）
-- Paragraph 2, a size tier: “对冲基金的杠杆总量从2023年到2025年几乎翻了一番，目前通过回购和主经纪商（Prime Broker）等方式借助券商通道借的资金，都已经超过了3万亿美元。”（nine-sections.md 第79行）
-- Paragraph 3, which link is tight: “资金从联储流向核心一级交易商是第一步，但指望这些资金能迅速、顺畅地流向中小券商这些流动性的外围，帮他们筹集足够多的钱借给客户去加杠杆抄底，可能有点过于乐观。”（nine-sections.md 第103行）
+- Paragraph 1, one chain written through to the closed loop (“九节” section 2, the mutual lift in US equities): “当一个个故事指向美股无以伦比的投资价值后，大量场外配置型资金——比如退休金、保险公司，甚至欧洲、日本的资金，被吸引着进场。他们往往以大类资产配置的姿态购买大盘指数。这样又替中性策略提供了期指流动性，从而完成了闭环。”（nine-sections.md line 21）
+- Paragraph 1, pointing out the core link: “显然，这个机制的核心是中性策略被保护的很好，作为流动性从期指、债券等市场向个股、公司债、期权等市场传递的中枢，能够源源不断的发挥作用。”（nine-sections.md line 23）
+- Paragraph 1, where the chain connects: “所以这个血包通过货币基金直接接入美元金融体系的两条外围环绕大血管，亦即券商和离岸美元。”（nine-sections.md line 59）
+- Paragraph 2, a size tier: “对冲基金的杠杆总量从2023年到2025年几乎翻了一番，目前通过回购和主经纪商（Prime Broker）等方式借助券商通道借的资金，都已经超过了3万亿美元。”（nine-sections.md line 79）
+- Paragraph 3, which link is tight: “资金从联储流向核心一级交易商是第一步，但指望这些资金能迅速、顺畅地流向中小券商这些流动性的外围，帮他们筹集足够多的钱借给客户去加杠杆抄底，可能有点过于乐观。”（nine-sections.md line 103）
 - Paragraph 4, the roles on the chain: (the example quotes an unpublished lecture of the author and is left out of this release)
 - Reference (AI draft): the lead of “AI行业资金状况全景” (the author's draft, lines 3–37) draws the chain in its first paragraph and follows it with a ladder of quantities and prices; in the same lead the figure notes, table 1 and the table notes bring measurement bases, dates and cell-by-cell verdicts into the lead, which is a common fault of this pattern.
 
@@ -118,8 +118,8 @@ Paragraph 4: Open questions. Even if it is not X for now, which ultimate questio
 - Paragraph 2, the analogy brought down to the mechanism: (the example quotes an unpublished lecture of the author and is left out of this release)
 - Paragraph 3, who is least solid: (the example quotes an unpublished lecture of the author and is left out of this release)
 - Paragraph 4, an open question and its time limit: (the example quotes an unpublished lecture of the author and is left out of this release)
-- The same movement in a monthly report: “这些观点，有一个共同的特点，就是把价格、成本甚至成本的一部分当成左右市场的唯一变量。我们并不认可这些逻辑。”（exemplars.md 范本五第1段）
-- An answer sentence in “九节”: “但是，我并不认为需要担心美元的国际地位在可预见的将来遭遇到严重的、实际的危险。”（nine-sections.md 第181行）
+- The same movement in a monthly report: “这些观点，有一个共同的特点，就是把价格、成本甚至成本的一部分当成左右市场的唯一变量。我们并不认可这些逻辑。”（exemplars.md 5 (model text 5), paragraph 1）
+- An answer sentence in “九节”: “但是，我并不认为需要担心美元的国际地位在可预见的将来遭遇到严重的、实际的危险。”（nine-sections.md line 181）
 - Reference (AI draft): the lead of “1027AI” (the author's draft, lines 7–15) follows this movement, but its paragraph 1 is stuffed with readings and sources (posts, price falls, the series of lease commitments), and the answer sentence is followed by a data cut-off date.
 
 **Common faults**
@@ -148,8 +148,8 @@ Paragraph 5: The parts' roles, and what would change the answer. In the chain's 
 - Paragraph 3, most like the link that broke: (the example quotes an unpublished lecture of the author and is left out of this release)
 - Paragraph 4, a difference and what it means: (the example quotes an unpublished lecture of the author and is left out of this release)
 - Paragraph 4, an institutional difference: (the example quotes an unpublished lecture of the author and is left out of this release)
-- Paragraph 2, using the comparison to fix the point in time: “所以，何不试试把现在对AI的批评类比2006年的美国住房市场？在我看来，如果以后AI泡沫真的破灭了，在回顾当下这个时点时，可能现在最多只是到了中场。”（nine-sections.md 第225行）
-- Paragraph 4, the mechanism behind a difference: “这与2008年完全不一样，当时大量的房地产证券化以打包进ABCP滚动发行的方式借短投长，所以一旦短期资金市场凝固，马上就爆炸了。”（nine-sections.md 第155行）
+- Paragraph 2, using the comparison to fix the point in time: “所以，何不试试把现在对AI的批评类比2006年的美国住房市场？在我看来，如果以后AI泡沫真的破灭了，在回顾当下这个时点时，可能现在最多只是到了中场。”（nine-sections.md line 225）
+- Paragraph 4, the mechanism behind a difference: “这与2008年完全不一样，当时大量的房地产证券化以打包进ABCP滚动发行的方式借短投长，所以一旦短期资金市场凝固，马上就爆炸了。”（nine-sections.md line 155）
 - Reference (AI draft): the lead of “1105AIHouse” (the author's draft, lines 5–9) first sets up the property chain, then says of the AI chain “骨架几乎一样”.
 
 **Common faults**
@@ -172,11 +172,11 @@ Paragraph 3: Which side each account answers. In the mechanism's order state the
 Paragraph 4: Whether they can be read together, and what would change the answer. Write two cases apart. When information is missing for now (the accounts could be read together and only one reading is missing), write which reading it is and when it will be filled in. When the structure differs (such as the funds' formula selling against retail investors' active orders), write that they cannot be added and can only be read each on its own, and in what situation they become comparable. The last sentence writes which reading of which account would change the answer. [unseen and what would change the answer]
 
 **Examples (author's original)**
-- Paragraph 1, a conclusion that cannot be joined in one sentence: “我们看到的现象，似乎是散户击败了机构，其实未必。因为机构了解风险，也没有兴趣顶着炮火前进，所以一旦感知风暴就迅速斩仓躲到安全地带。”（nine-sections.md 第131行）
-- Paragraph 1, why they must be read apart: “很难判断，散户跟机构不一样。对机构，我们有固定的判断方法”（nine-sections.md 第135行）
-- Paragraph 2, the mechanism that keeps them apart: “但对散户，这个故事不一样。散户的资金流特征是连绵不绝：每个月甚至每个星期都有一点流入。”（nine-sections.md 第135行）
-- Paragraph 1, the same strategy read apart in two places: “在美股，正好是相反的故事。”（nine-sections.md 第21行）
-- Paragraph 3, one sentence for one kind of party: “第二类：泡沫的旁观者，比如主流基金公司的基金经理，他们与这些泡沫并没有直接利害关系。”（nine-sections.md 第219行）
+- Paragraph 1, a conclusion that cannot be joined in one sentence: “我们看到的现象，似乎是散户击败了机构，其实未必。因为机构了解风险，也没有兴趣顶着炮火前进，所以一旦感知风暴就迅速斩仓躲到安全地带。”（nine-sections.md line 131）
+- Paragraph 1, why they must be read apart: “很难判断，散户跟机构不一样。对机构，我们有固定的判断方法”（nine-sections.md line 135）
+- Paragraph 2, the mechanism that keeps them apart: “但对散户，这个故事不一样。散户的资金流特征是连绵不绝：每个月甚至每个星期都有一点流入。”（nine-sections.md line 135）
+- Paragraph 1, the same strategy read apart in two places: “在美股，正好是相反的故事。”（nine-sections.md line 21）
+- Paragraph 3, one sentence for one kind of party: “第二类：泡沫的旁观者，比如主流基金公司的基金经理，他们与这些泡沫并没有直接利害关系。”（nine-sections.md line 219）
 - Paragraph 3, separate accounts for the roles on the chain: (the example quotes an unpublished lecture of the author and is left out of this release)
 - Paragraph 4, information missing for now: the author has no original for this yet. Illustration: “散户这本账还差一个读数：下月的月度数出来，才分得清钱是新进来的，还是卖了别的腾出来的。”（示意，非原文）
 - Paragraph 4, the structure differs: the author has no original for this yet. Illustration: “基金的公式卖出和散户的主动下单不能相加，只能各自读：前者跟着规则走，后者跟着钱走；要两边都换成同一口径的资金来源，才谈得上谁接了谁。”（示意，非原文）
@@ -202,14 +202,14 @@ Paragraph 4: The parts' roles and watch items. In the chain's order which link e
 A short commentary may merge into two paragraphs: paragraph 1 the answer and main reason; paragraph 2 the conditions, the rebuttal (when there is a documented popular view) and what would change the answer.
 
 **Examples (author's original)**
-- Paragraph 1, an answer with its time: “所以，Private Credit市场确定、一定以及肯定会成为大雷，但不会在2026年。”（nine-sections.md 第157行）
-- Paragraph 1, main judgment and main reason (monthly report): “我们一直认为，资本流动是左右金融市场的最重要因素。如果观察到可持续的资金持续流入某一市场，那么这个市场肯定看好，反之亦然。”（exemplars.md 范本五第2段）
-- Paragraph 1, a tracking update says directly what the last issue misjudged: “所以2025年我们的汇率判断应该说是错了，要当成教训总结。”（nine-sections.md 第237行）
-- Paragraph 1, this issue's answer: “2026年，汇率的趋势还在，所以大概率还会继续升值。”（nine-sections.md 第245行）
-- Paragraph 2, conditions under which it holds: “总而言之，价驱使量是需要很多条件的，如果这些条件没达到，期待中的资金流动就会偏弱，甚至消失。”（exemplars.md 范本五第3段）
-- Paragraph 3, rebuttal: “例如当下很流行的中美利差倒挂问题。需要指出，单纯利差倒挂并不能引起资金流动。”（exemplars.md 范本五第4段）
-- Paragraph 4, a condition that would change the answer: “如果我们不能推演到大量投资中国国债的资金转投美国国债，那么我们就不会认为中美利差倒挂会是一个严重影响资本流动的问题。”（exemplars.md 范本五第4段）
-- Paragraph 4, a condition that would change the answer: “一旦这几个故事消亡——如果发现血包补充的速度远远赶不上消耗的速度，散户的钱真的接不上了，或者企业已经花光了自有资金、需要大手大脚借杠杆甚至借短期的杠杆——即使再多人向你鼓吹便宜资产和伟大前程也千万不可恋恋不舍，已经到了当机立断斩泡沫的时期了。”（exemplars.md 范本三末段）
+- Paragraph 1, an answer with its time: “所以，Private Credit市场确定、一定以及肯定会成为大雷，但不会在2026年。”（nine-sections.md line 157）
+- Paragraph 1, main judgment and main reason (monthly report): “我们一直认为，资本流动是左右金融市场的最重要因素。如果观察到可持续的资金持续流入某一市场，那么这个市场肯定看好，反之亦然。”（exemplars.md 5 (model text 5), paragraph 2）
+- Paragraph 1, a tracking update says directly what the last issue misjudged: “所以2025年我们的汇率判断应该说是错了，要当成教训总结。”（nine-sections.md line 237）
+- Paragraph 1, this issue's answer: “2026年，汇率的趋势还在，所以大概率还会继续升值。”（nine-sections.md line 245）
+- Paragraph 2, conditions under which it holds: “总而言之，价驱使量是需要很多条件的，如果这些条件没达到，期待中的资金流动就会偏弱，甚至消失。”（exemplars.md 5 (model text 5), paragraph 3）
+- Paragraph 3, rebuttal: “例如当下很流行的中美利差倒挂问题。需要指出，单纯利差倒挂并不能引起资金流动。”（exemplars.md 5 (model text 5), paragraph 4）
+- Paragraph 4, a condition that would change the answer: “如果我们不能推演到大量投资中国国债的资金转投美国国债，那么我们就不会认为中美利差倒挂会是一个严重影响资本流动的问题。”（exemplars.md 5 (model text 5), paragraph 4）
+- Paragraph 4, a condition that would change the answer: “一旦这几个故事消亡——如果发现血包补充的速度远远赶不上消耗的速度，散户的钱真的接不上了，或者企业已经花光了自有资金、需要大手大脚借杠杆甚至借短期的杠杆——即使再多人向你鼓吹便宜资产和伟大前程也千万不可恋恋不舍，已经到了当机立断斩泡沫的时期了。”（exemplars.md 3 (model text 3), last paragraph）
 - Note: the original of model text 5 first writes the popular view and then says “我们并不认可”, and its main judgment is in paragraph 2. In this pattern, the sentence with “我们一直认为” moves up to be the first sentence of paragraph 1, and the popular view moves to paragraph 3.
 
 **Common faults**

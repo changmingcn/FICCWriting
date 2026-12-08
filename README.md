@@ -40,7 +40,7 @@ FICCWriting/
 ## 运行要求
 
 - Claude Code（技能目录 `~/.claude/skills/`，代理卡目录 `~/.claude/agents/`）。
-- Python 3.9或更新版本，只用标准库，不需要安装第三方包。
+- Python 3.9或更新版本。核心写作与核查脚本（以及安装自检）只用标准库，不需要第三方包；2.2.0新增的两个可选Word成稿处理脚本 `figure_notes.py` 需要 `python-docx`，`docx_math.py` 另需 `pandoc`。
 - POSIX sh，用于安装和卸载脚本。
 - `skills/ficc-voice/scripts/` 下各脚本的用法见同目录的 `README.md`。各脚本多数版本改了什么，记在那份`README.md`或脚本开头的说明里。`changed_sentences.py`要调用作者shared-protocols里的`sentence_diff.py`，`number_set_diff.py`和`inline_guards.py`又调用`changed_sentences.py`。2.0.0起`sentence_diff.py`附在同一目录，这几个脚本都能直接跑。`sentence_diff.py`自己的`--out`选项只往作者任务目录（含`work.json`的目录）里写文件，别处会被拒绝，包里的脚本都不用它。
 
@@ -76,6 +76,13 @@ python3 ~/.claude/skills/ficc-voice/scripts/changed_sentences.py --selftest
 python3 ~/.claude/skills/ficc-voice/scripts/sentence_diff.py --selftest
 ```
 
+若本机已装 `python-docx`（及 `pandoc`），可另跑两个可选Word成稿脚本的自检：
+
+```sh
+python3 -P ~/.claude/skills/ficc-voice/scripts/figure_notes.py --selftest
+python3 -P ~/.claude/skills/ficc-voice/scripts/docx_math.py --selftest
+```
+
 卸载，或卸载后放回安装前的备份：
 
 ```sh
@@ -107,7 +114,7 @@ Hand（`ficc-hand`）依赖以下技能和代理卡，本仓库不包含它们�
 ## 标签与占位符
 
 - 代理卡和规则文件里的T0、T1、T1E、T3是作者给模型分档的标签。T0指主会话，其余几档标明各席位用哪一档模型，按自己的模型配置理解即可。
-- 例子出处里的1012Six、《1012散户》、《1009AI表外》等短名是作者自己文章的名字。
+- 例子出处里的1012Six、《1012散户》、《1009AI表外》、1202NVDA、1205AIFunders等短名是作者自己文章的名字。
 - `references/lead-patterns.md`和`references/examples-and-rewrites.md`里的E3a、E3d是作者《1025散户》导语的旧稿和新稿，AI稿只作参照或常见错。
 - “（作者草稿）”“（作者本机路径）”“（作者的用量审计报告）”“（审计数据表）”是公开版替换掉的本机路径和工作目录，原文件不随仓库发布。
 - `scripts/README.md`和`scripts/budget.json`里的W1、W4b、D8、Wave K之类是作者开发轮次的编号，1120、Wave-2之类是作者回归样本的名字，只作沿革记录，按字面理解即可。
@@ -119,15 +126,16 @@ Hand（`ficc-hand`）依赖以下技能和代理卡，本仓库不包含它们�
 - 中文存档：规则文件2026-10-16改为英文后，中文原版只作存档，代理不读，所以不收。1.2.0及以前，仓库在`skills/ficc-voice/references/zh/`下留了三份rationale的占位文件。2026-11-14作者把中文存档移出了技能目录，1.3.0起仓库里不再有`zh/`，三份rationale文件和`SKILL.md`第4节第13条只写明中文原版不随本版发布。`scripts/README.md`和`xref_check.py`里按`references/zh/`同名文件核对标题的那一项，1.3.0起不会触发。
 - Codex侧元数据：`skills/ficc-voice/agents/openai.yaml`。它只供另一套代理环境使用，Claude Code用不到。
 - 调度卡`ficc-conductor`：写作阶段的指挥席，2026-10-25起试用，2026-11-14起成为ficc-hand成稿任务的常设做法。主会话为写作阶段的每一波（接力、检查、收尾）各派一个新的指挥席，它从卡和任务目录里的`conductor-progress.md`起步。这张卡绑在作者自己的任务记录和交接脚本上（first-secretary，以及shared-protocols的`handoff.py`），所以不收。`skills/ficc-voice/SKILL.md`第1节、`references/dispatch-notes.md`、`ficc-hand/SKILL.md`、`FICCHand.md`第7步（交接）和`ficc-hand/references/handoff.md`提到它。没有这张卡时，交接后由主会话自己按`ficc-voice/SKILL.md`路由。
-- 内联写手席脚本`skills/ficc-voice/scripts/inline-seat/`：`references/dispatch-notes.md`第7节说的DeepSeek起草席所用的一套脚本，绑在作者自己的模型路由上（作者的模型分级登记，以及dynamic-workflow下的模型适配器，本仓库都不含），所以不收。`skills/ficc-voice/SKILL.md`第2节③④两行和短篇一段、`dispatch-notes.md`第7节、`references/format-and-maintenance.md`、`scripts/README.md`的inline-seat一节和2.0.0、2.1.0各轮改动记录提到它。没有这套脚本时，接力照常用ficc-writer卡起草和修补。它用的事实闸`scripts/inline_guards.py`随包发布，可以单独跑。
+- 内联写手席脚本`skills/ficc-voice/scripts/inline-seat/`：`references/dispatch-notes.md`第7节说的DeepSeek起草席所用的一套脚本，绑在作者自己的模型路由上（作者的模型分级登记，以及dynamic-workflow下的模型适配器，本仓库都不含），所以不收。`skills/ficc-voice/SKILL.md`第2节③④两行和短篇一段、`dispatch-notes.md`第7节、`references/format-and-maintenance.md`、`scripts/README.md`的inline-seat一节和2.0.0、2.1.0、2.2.0各轮改动记录提到它。没有这套脚本时，接力照常用ficc-writer卡起草和修补。它用的事实闸`scripts/inline_guards.py`随包发布，可以单独跑。
 - 维护说明`MAINTAINERS.md`：作者放在shared-protocols下的维护笔记，不随公开版发布。`skills/ficc-voice/`下的`references/FICCVoice-rationale.md`、`scripts/README.md`和`scripts/budget_check.py`提到它，指的是作者改规则时守的规矩，脚本不读这个文件。
 - 1.3.0撤下的三个文件：`skills/ficc-voice/references/`下的`source-style-notes.md`和`writing-checklist.md`，以及`scripts/cjk_space.py`。前两份作者已经归档，规则文件不再指向它们。`cjk_space.py`按作者2026-11-07的裁定退役，中文与英文、数字之间不留空格的约定不变，改由人工整理。
 - 2.0.0撤下的七个文件：`skills/ficc-voice/FICCCompose.md`（规则并进`FICCVoice.md`，C号不变），以及`references/`下的`compose-excerpt.md`、`relation-sheet-template.md`（关系改写在活提纲里）和四份按模式摘录`voice-excerpt-draft.md`、`voice-excerpt-polish.md`、`voice-excerpt-patch.md`、`voice-excerpt-coldread.md`（各席改按职责读`FICCVoice.md`的节）。作者已经归档，不随本版发布。`scripts/README.md`和`xref_check.py`里核对摘录的几项，文件不在时跳过。
 - 作者讲稿的例句：`references/lead-patterns.md`里有13条例句引自作者未公开的讲稿，公开版只留每条的功能说明。
+- 独立写作学习体系`ficc-ledger`：2026-12-05起单独设的观察与盘点技能（FC85），按计划收集冷读发现、可选写法候选与教训并提议升级，不影响日常成稿，绑在作者本机任务目录、状态目录与定时任务上，不随本仓库发布。`skills/ficc-voice/SKILL.md`第4节第20、21条、`references/clarity-acceptance.md` A01、`references/dispatch-notes.md`第7节第11条与`scripts/budget.json`提到它；没有它时，日常写作和冷读照常跑，冷读里的可选“写得好”行按一般备注理解即可。
 
 ## 版本与许可证
 
-当前版本2.1.1（2026-12-04），见 `VERSION` 和 `CHANGELOG.md`。主版本号在2.0.0升到2，是因为写作规则从四本合成三本，旧版里指向`FICCCompose.md`的做法要改读`FICCVoice.md`。
+当前版本2.2.0（2026-12-07），见 `VERSION` 和 `CHANGELOG.md`。主版本号在2.0.0升到2，是因为写作规则从四本合成三本，旧版里指向`FICCCompose.md`的做法要改读`FICCVoice.md`。
 
 许可证分两部分，详见 `LICENSE`：
 

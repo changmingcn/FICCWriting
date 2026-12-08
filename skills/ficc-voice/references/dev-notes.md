@@ -161,3 +161,7 @@ Development record kept by the author; not included in the public release.
 ## 70 2026-12-04 层次结构强化（分形）：叶级分担、段0、段k.j、V29单一三分与双端骨架闸
 
 ## 71 2026-12-04 正文英文化第二轮：提纲字段、表名、状态词改用英文名
+
+## 72 2026-12-06 分形层次第三次装入：担接宿三问、前提检查、V29拆出步与座上之限、段k.j准入、座次行与〔守不念〕
+
+## 73 2026-12-07 Reader stakes, subordinate admission and coherent repair units

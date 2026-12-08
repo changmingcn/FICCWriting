@@ -652,3 +652,10 @@ Outline slots, tables, question-card fields and values: the literal stays in the
 | 各部作用／未见与改判 | parts' roles / unseen and what would change the answer | of the lead's five things |
 | 落点 | landing | where the answer falls |
 | 悬问／参照案例／分账 | open question / reference case / answer by account | |
+| 入注 | note entry | fourth fact state (FICCOutline.md O51) |
+| 担／接／宿 | bears / links / hosts | the three seat questions (FICCStructure.md S08) |
+| 座次行 | seat line | printed by `pack` before each top paragraph row (FICCOutline.md O57) |
+| 守不写 | kept out of the text | seat-line field: banned wording, no-change boundary (a figure's 不能怎样读 goes to its note) |
+| 〔守不念〕 | kept, never recited | marks what the writer keeps and never restates to the reader (FICCOutline.md O57) |
+| 承段k“…” | carries on from paragraph row k, quoting its words | prior link of paragraph row k.j (FICCStructure.md S14) |
+| 从属／展开（写法） | subordinate forms / unfolding forms | references/unfolding-patterns.md, F1–F6 and U1–U4 |
